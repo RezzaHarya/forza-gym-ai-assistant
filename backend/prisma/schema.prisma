@@ -1,0 +1,63 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum MuscleGroup {
+  LEGS
+  CHEST
+  BACK
+  FULL_BODY
+}
+
+enum AdminRole {
+  ADMIN
+}
+
+model Equipment {
+  id                Int                 @id @default(autoincrement())
+  name              String              @unique @db.VarChar(60)
+  nameNormalized    String              @unique @map("name_normalized") @db.VarChar(60)
+  quantity          Int                 @default(1)
+  muscleGroup       MuscleGroup?        @map("muscle_group")
+  isAvailable       Boolean             @default(true) @map("is_available")
+  exerciseReferences ExerciseReference[]
+  createdAt         DateTime            @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime            @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@map("equipments")
+}
+
+model ExerciseReference {
+  id           Int          @id @default(autoincrement())
+  exerciseName String       @map("exercise_name") @db.VarChar(100)
+  muscleGroup  MuscleGroup? @map("muscle_group")
+  equipmentId  Int          @map("equipment_id")
+  description  String       @db.Text
+  equipment    Equipment    @relation(fields: [equipmentId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt    DateTime     @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@unique([exerciseName, equipmentId])
+  @@map("exercise_references")
+}
+
+model Admin {
+  id           Int       @id @default(autoincrement())
+  username     String    @unique @db.VarChar(40)
+  email        String?   @unique @db.VarChar(120)
+  passwordHash String    @map("password_hash") @db.VarChar(255)
+  role         AdminRole @default(ADMIN)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  @@map("admins")
+}

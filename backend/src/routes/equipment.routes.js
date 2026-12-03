@@ -1,0 +1,10 @@
+const express = require("express");
+const router = express.Router();
+const requireAdmin = require("../middleware/auth");
+const controller = require("../controllers/equipment.controller");
+const { validateCreateEquipment, validateUpdateEquipment, validateEquipmentId } = require("../schemas/equipment.schema");
+router.use(requireAdmin);
+router.get("/", controller.list);
+router.post("/", validateCreateEquipment, controller.create);
+router.put("/:id", validateEquipmentId, validateUpdateEquipment, controller.update);
+module.exports = router;

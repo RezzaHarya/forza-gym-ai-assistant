@@ -1,13 +1,18 @@
 from dataclasses import dataclass
-from typing import Dict, List, Optional
+import logging
+import math
+from pathlib import Path
+from typing import Optional
 
-from app.config import MUSCLE_GROUP_LABELS
+from app.config import CLASSIFIER_MIN_CONFIDENCE, MODEL_PATH, MUSCLE_GROUP_LABELS
 from app.guardrails import check_guardrails
 from app.preprocessing import PreprocessResult
 
-# Sementara pakai keyword matching dulu sebelum dataset DS v1 masuk buat training model ML
-MUSCLE_KEYWORDS: Dict[str, List[str]] = {
-    "legs": [
+logger = logging.getLogger(__name__)
+
+# Fallback kalau file model .joblib belum di-generate
+MUSCLE_KEYWORDS: dict[str, list[str]] = {
+    "quadriceps": [
         "leg day", "leg", "legs", "kaki", "paha", "betis",
         "glutes", "bokong", "squat", "leg press", "quads", "hamstring", "calf", "lunges",
     ],
@@ -15,7 +20,7 @@ MUSCLE_KEYWORDS: Dict[str, List[str]] = {
         "chest day", "chest", "dada", "bench press", "push up",
         "pushup", "pec", "pectoral", "incline", "chest fly",
     ],
-    "back": [
+    "lats": [
         "back day", "back", "punggung", "lat pulldown", "pulldown",
         "pull up", "pullup", "row", "rowing", "lats", "deadlift",
     ],
@@ -23,11 +28,9 @@ MUSCLE_KEYWORDS: Dict[str, List[str]] = {
         "shoulder day", "shoulder", "shoulders", "bahu",
         "deltoid", "delt", "lateral raise", "overhead press", "shoulder press",
     ],
-    "arms": [
-        "arm day", "arm", "arms", "lengan", "bicep",
-        "tricep", "curl", "tricep pushdown", "hammer curl", "forearm",
-    ],
-    "core": ["core", "perut", "plank", "crunch", "sit up", "situp", "leg raise", "oblique"],
+    "biceps": ["arm day", "bicep", "biceps", "curl", "hammer curl", "lengan"],
+    "triceps": ["tricep", "triceps", "tricep pushdown", "dip", "lengan belakang"],
+    "abdominals": ["core", "perut", "plank", "crunch", "sit up", "situp", "leg raise", "oblique"],
     "cardio": [
         "cardio", "treadmill", "sepeda statis", "lari",
         "jogging", "stamina", "endurance", "hiit", "elliptical",
@@ -39,6 +42,10 @@ MUSCLE_KEYWORDS: Dict[str, List[str]] = {
 }
 
 GENERIC_FULL_BODY_WORDS = {"pemula", "latihan", "workout", "fitness"}
+OUT_OF_SCOPE_MESSAGE = (
+    "Maaf, asisten ini khusus membantu saran latihan gym di Forza GYM. "
+    "Coba tuliskan target otot atau latihan yang diinginkan, misalnya 'leg day' atau 'latihan dada pemula'."
+)
 
 
 @dataclass
@@ -52,27 +59,46 @@ class ClassificationResult:
     classifier_version: str
 
 
+# Ubah raw score LinearSVC ke kisaran 0-1 biar bisa dipakai sebagai confidence
+def _softmax_confidence(scores: list[float]) -> float:
+    if not scores:
+        return 0.5
+    max_s = max(scores)
+    exps = [math.exp(s - max_s) for s in scores]
+    total = sum(exps)
+    return round(max(exps) / total, 4) if total > 0 else 0.5
+
+
+def _reject(code: str, message: str, confidence: float, version: str) -> ClassificationResult:
+    return ClassificationResult(
+        is_in_scope=False,
+        rejection_code=code,
+        rejection_message=message,
+        muscle_group=None,
+        muscle_group_label=None,
+        confidence=confidence,
+        classifier_version=version,
+    )
+
+
 class RuleBasedMuscleClassifier:
-    version = "rule_based_week1_stub"
+    version = "rule_based_fallback"
+    is_ml_model = False
 
     def predict(self, preprocessed: PreprocessResult) -> ClassificationResult:
         guardrail = check_guardrails(preprocessed)
         if not guardrail.allowed:
-            return ClassificationResult(
-                is_in_scope=False,
-                rejection_code=guardrail.rejection_code or "OUT_OF_SCOPE",
-                rejection_message=guardrail.rejection_message
-                or "Maaf, permintaan ini di luar topik latihan gym.",
-                muscle_group=None,
-                muscle_group_label=None,
-                confidence=0.95,
-                classifier_version=self.version,
+            return _reject(
+                guardrail.rejection_code or "OUT_OF_SCOPE",
+                guardrail.rejection_message or OUT_OF_SCOPE_MESSAGE,
+                0.95,
+                self.version,
             )
 
         text = f" {preprocessed.normalized_text} "
         cleaned = f" {preprocessed.cleaned_query} "
 
-        scores: Dict[str, float] = {}
+        scores: dict[str, float] = {}
         for group, keywords in MUSCLE_KEYWORDS.items():
             score = 0.0
             for kw in keywords:
@@ -85,28 +111,86 @@ class RuleBasedMuscleClassifier:
                 scores[group] = score
 
         if not scores:
-            return ClassificationResult(
-                is_in_scope=False,
-                rejection_code="OUT_OF_SCOPE",
-                rejection_message=(
-                    "Maaf, asisten ini khusus untuk saran menu latihan di Forza GYM. "
-                    "Coba tulis fokus latihannya, misal 'leg day' atau 'latihan punggung'."
-                ),
-                muscle_group=None,
-                muscle_group_label=None,
-                confidence=0.0,
-                classifier_version=self.version,
-            )
+            return _reject("OUT_OF_SCOPE", OUT_OF_SCOPE_MESSAGE, 0.2, self.version)
 
-        best_group = max(scores, key=scores.get)
-        confidence = round(min(0.95, max(0.60, scores[best_group] / sum(scores.values()))), 2)
+        best_group, best_score = max(scores.items(), key=lambda kv: kv[1])
+        total = sum(scores.values())
+        confidence = round(min(0.95, max(0.55, best_score / total)), 2)
 
         return ClassificationResult(
             is_in_scope=True,
             rejection_code=None,
             rejection_message=None,
             muscle_group=best_group,
-            muscle_group_label=MUSCLE_GROUP_LABELS[best_group],
+            muscle_group_label=MUSCLE_GROUP_LABELS.get(best_group, best_group),
             confidence=confidence,
             classifier_version=self.version,
         )
+
+
+# Wrapper model ML hasil training (.joblib) buat klasifikasi kelompok otot
+class MLMuscleClassifier:
+    is_ml_model = True
+
+    def __init__(self, artifact_path: Path):
+        import joblib
+
+        bundle = joblib.load(artifact_path)
+        if isinstance(bundle, dict) and "pipeline" in bundle:
+            self.pipeline = bundle["pipeline"]
+            self.version = str(bundle.get("model_version", "ml_tfidf_v1"))
+        else:
+            self.pipeline = bundle
+            self.version = "ml_tfidf_v1"
+
+    def _predict_with_confidence(self, cleaned_query: str) -> tuple[str, float]:
+        label = str(self.pipeline.predict([cleaned_query])[0]).strip().lower()
+        if hasattr(self.pipeline, "predict_proba"):
+            probs = self.pipeline.predict_proba([cleaned_query])[0]
+            confidence = round(float(max(probs)), 4)
+        elif hasattr(self.pipeline, "decision_function"):
+            raw = self.pipeline.decision_function([cleaned_query])[0]
+            scores = [float(x) for x in raw] if hasattr(raw, "__iter__") else [float(raw), -float(raw)]
+            confidence = _softmax_confidence(scores)
+        else:
+            confidence = 0.75
+        return label, confidence
+
+    def predict(self, preprocessed: PreprocessResult) -> ClassificationResult:
+        guardrail = check_guardrails(preprocessed)
+        if not guardrail.allowed:
+            return _reject(
+                guardrail.rejection_code or "OUT_OF_SCOPE",
+                guardrail.rejection_message or OUT_OF_SCOPE_MESSAGE,
+                0.95,
+                self.version,
+            )
+
+        query_text = preprocessed.cleaned_query or preprocessed.normalized_text
+        if not query_text:
+            return _reject("OUT_OF_SCOPE", OUT_OF_SCOPE_MESSAGE, 0.0, self.version)
+
+        label, confidence = self._predict_with_confidence(query_text)
+        if label in ("none", "out_of_scope") or confidence < CLASSIFIER_MIN_CONFIDENCE:
+            return _reject("OUT_OF_SCOPE", OUT_OF_SCOPE_MESSAGE, confidence, self.version)
+
+        return ClassificationResult(
+            is_in_scope=True,
+            rejection_code=None,
+            rejection_message=None,
+            muscle_group=label,
+            muscle_group_label=MUSCLE_GROUP_LABELS.get(label, label),
+            confidence=confidence,
+            classifier_version=self.version,
+        )
+
+
+# Load model ML saat startup, kalau file belum ada otomatis fallback ke rule-based
+def create_classifier(model_path: Optional[str] = None):
+    target = Path(model_path or MODEL_PATH)
+    if target.is_file():
+        try:
+            return MLMuscleClassifier(target)
+        except (OSError, ValueError, ImportError, ModuleNotFoundError) as exc:
+            logger.warning("Model ML gagal di-load dari %s (%s), pakai fallback rule-based dulu", target, exc)
+    return RuleBasedMuscleClassifier()

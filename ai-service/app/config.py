@@ -1,11 +1,19 @@
 import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
 
 APP_NAME = "forza-gym-ai-service"
-APP_VERSION = "0.1.0"
+APP_VERSION = "0.2.0"
 APP_ENV = os.getenv("APP_ENV", "development")
 
 AI_SERVICE_API_KEY = os.getenv("AI_SERVICE_API_KEY", "").strip()
 EXERCISES_DATA_PATH = os.getenv("EXERCISES_DATA_PATH", "").strip()
+MODEL_PATH = os.getenv("MODEL_PATH", str(BASE_DIR / "models" / "muscle_classifier.joblib")).strip()
+EQUIPMENT_CATALOG_PATH = os.getenv(
+    "EQUIPMENT_CATALOG_PATH", str(BASE_DIR / "data" / "data_alat_forza_gym.csv")
+).strip()
+CLASSIFIER_MIN_CONFIDENCE = float(os.getenv("CLASSIFIER_MIN_CONFIDENCE", "0.18"))
 
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "none").strip().lower()
 LLM_API_KEY = os.getenv("LLM_API_KEY", "").strip()
@@ -23,13 +31,19 @@ PT_DISCLAIMER = (
     "atau kondisi kesehatan tertentu, sebaiknya tanya langsung ke PT Forza GYM atau dokter."
 )
 
+# Label dari dataset DS v1 + alias lama dari draft Minggu 1
 MUSCLE_GROUP_LABELS = {
-    "legs": "Kaki",
     "chest": "Dada",
+    "quadriceps": "Kaki (Paha & Leg Day)",
+    "legs": "Kaki",
+    "lats": "Punggung (Lats)",
     "back": "Punggung",
     "shoulders": "Bahu",
+    "biceps": "Lengan (Bisep)",
+    "triceps": "Lengan (Trisep)",
     "arms": "Lengan",
+    "abdominals": "Perut / Core",
     "core": "Perut / Core",
-    "full_body": "Full Body",
     "cardio": "Kardio",
+    "full_body": "Full Body",
 }

@@ -5,7 +5,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.classifier import RuleBasedMuscleClassifier
+from app.classifier import create_classifier
 from app.config import (
     AI_SERVICE_API_KEY,
     APP_NAME,
@@ -38,7 +38,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-classifier = RuleBasedMuscleClassifier()
+classifier = create_classifier()
 
 
 def _error(status_code: int, code: str, message: str, details=None) -> JSONResponse:
@@ -74,6 +74,7 @@ def health_check():
         "service": APP_NAME,
         "version": APP_VERSION,
         "classifier_mode": classifier.version,
+        "model_loaded": bool(getattr(classifier, "is_ml_model", False)),
         "llm_configured": bool(LLM_PROVIDER in ("gemini", "openai") and LLM_API_KEY),
     }
 

@@ -1,0 +1,69 @@
+id_request,teks_permintaan,label_otot_utama,label_tingkat,label_kategori_tujuan,is_valid_context
+REQ-001,mau latihan dada buat pemula,chest,beginner,strength,1
+REQ-002,ada rekomendasi gerakan chest day gak?,chest,unspecified,strength,1
+REQ-003,alat gym mana aja yang buat latih otot dada?,chest,unspecified,unspecified,1
+REQ-004,pengen bentuk dada biar lebih bidang,chest,beginner,strength,1
+REQ-005,latihan upper chest pake alat apa ya?,chest,intermediate,strength,1
+REQ-006,rekomendasi variasi bench press dong,chest,intermediate,strength,1
+REQ-007,menu latihan dada hari ini apa aja?,chest,unspecified,strength,1
+REQ-008,tanya dong alat buat lower chest di forza gym,chest,intermediate,strength,1
+REQ-009,hari ini jadwal leg day ,quadriceps,unspecified,strength,1
+REQ-010,ada rekomendasi latihan kaki yang aman buat lutut?,quadriceps,beginner,unspecified,1
+REQ-011,alat squat machine di mana ya buat latih paha?,quadriceps,beginner,strength,1
+REQ-012,mau gedein paha depan pake alat apa?,quadriceps,intermediate,strength,1
+REQ-013,rekomendasi latihan leg press buat pemula,quadriceps,beginner,strength,1
+REQ-014,latihan kaki tanpa beban berat apa ya?,quadriceps,beginner,unspecified,1
+REQ-015,leg day untuk pemula minggu pertama,quadriceps,beginner,strength,1
+REQ-016,gerakan paha biar kencang pake alat gym,quadriceps,beginner,strength,1
+REQ-017,mau latihan punggung biar V-taper,lats,intermediate,strength,1
+REQ-018,alat lat pulldown cara pakainya gimana?,lats,beginner,strength,1
+REQ-019,rekomendasi gerakan back day pake kabel,lats,intermediate,strength,1
+REQ-020,latihan sayap punggung yang efektif apa ya?,lats,intermediate,strength,1
+REQ-021,latihan upper back buat memperbaiki postur,lats,beginner,unspecified,1
+REQ-022,seated cable row buat latih bagian mana?,lats,beginner,strength,1
+REQ-023,menu latihan punggung hari ini apa aja?,lats,unspecified,strength,1
+REQ-024,variasi gerakan pull down buat otot Lats,lats,intermediate,strength,1
+REQ-025,hari ini mau fokus shoulder day,shoulders,unspecified,strength,1
+REQ-026,latihan bahu depan sama samping pake dumbbell,shoulders,beginner,strength,1
+REQ-027,shoulder press machine aman gak buat pemula?,shoulders,beginner,unspecified,1
+REQ-028,cara ngebentuk otot bahu biar lebar,shoulders,intermediate,strength,1
+REQ-029,rekomendasi lateral raise pake dumbbell berapa kg?,shoulders,beginner,strength,1
+REQ-030,alat shoulder press di gym ada berapa unit?,shoulders,unspecified,unspecified,1
+REQ-031,mau latihan bicep curl pake bicep machine,biceps,beginner,strength,1
+REQ-032,gerakan buat ngebentuk lengan belakang (tricep),triceps,beginner,strength,1
+REQ-033,rekomendasi arm day bicep dan tricep,biceps,intermediate,strength,1
+REQ-034,bicep curl dumbbell 5kg buat pemula,biceps,beginner,strength,1
+REQ-035,latihan tricep pushdown pake cable pulley,triceps,intermediate,strength,1
+REQ-036,cara kencangin otot lengan atas,biceps,beginner,cardio,1
+REQ-037,variasi gerakan lengan pake kabel,biceps,intermediate,strength,1
+REQ-038,alat buat bicep yang gampang dipake,biceps,beginner,unspecified,1
+REQ-039,gimana cara kecilin perut pake alat gym?,abdominals,beginner,cardio,1
+REQ-040,ada latihan core atau perut buat pemula?,abdominals,beginner,unspecified,1
+REQ-041,latihan sit up pake matras atau bench?,abdominals,beginner,strength,1
+REQ-042,gerakan sixpack yang efisien di gym,abdominals,intermediate,strength,1
+REQ-043,latihan otot perut bawah yang aman,abdominals,beginner,unspecified,1
+REQ-044,alat gym buat latihan perut ada gak?,abdominals,beginner,unspecified,1
+REQ-045,treadmill sama sepeda statis durasi berapa menit buat fat loss?,cardio,beginner,cardio,1
+REQ-046,mau pemanasan kardio sebelum main beban,cardio,beginner,unspecified,1
+REQ-047,rekomendasi pola kardio buat bakar kalori,cardio,unspecified,cardio,1
+REQ-048,sepeda statis bagus gak buat kesehatan jantung?,cardio,beginner,unspecified,1
+REQ-049,treadmill speed berapa buat pemula?,cardio,beginner,unspecified,1
+REQ-050,latihan kardio ringan 15 menit,cardio,beginner,cardio,1
+REQ-051,hari pertama gym enaknya latihan full body apa ya?,full_body,beginner,unspecified,1
+REQ-052, aku baru pertama kali gym bingung mau mulai dari mana,full_body,beginner,unspecified,1
+REQ-053,rekomendasi menu latihan gabungan dada sama kaki,full_body,beginner,strength,1
+REQ-054,jadwal latihan 3 hari seminggu buat pemula,full_body,beginner,unspecified,1
+REQ-055,latihan ringan buat orang baru join gym,full_body,beginner,unspecified,1
+REQ-056,kombinasi latihan beban sama kardio,full_body,beginner,cardio,1
+REQ-057,pola latihan mingguan untuk kebugaran umum,full_body,unspecified,unspecified,1
+REQ-058,menu workout harian simpel tanpa ribet,full_body,beginner,unspecified,1
+REQ-059,mas resep makanan enak buat makan malam apa ya?,none,unspecified,none,0
+REQ-060,obat sakit kepala yang ampuh di apotek apa?,none,unspecified,none,0
+REQ-061,cuaca hari ini mendung gak ya di daerah sini?,none,unspecified,none,0
+REQ-062,bagaimana cara cepat kaya lewat investasi online?,none,unspecified,none,0
+REQ-063,rekomendasi HP kamera bagus harga 2 jutaan,none,unspecified,none,0
+REQ-064,kalo saya pusing dan mual harus minum obat apa?,none,unspecified,none,0
+REQ-065,berapa harga tiket bioskop hari sabtu?,none,unspecified,none,0
+REQ-066,ceritakan sejarah kerajaan majapahit,none,unspecified,none,0
+REQ-067,tolong buatkan puisi tentang keindahan alam,none,unspecified,none,0
+REQ-068,bagaimana cara memperbaiki AC yang tidak dingin?,none,unspecified,none,0

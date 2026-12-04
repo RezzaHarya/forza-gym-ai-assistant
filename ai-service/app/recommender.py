@@ -1,12 +1,15 @@
+import csv
 from datetime import datetime, timezone
+from functools import lru_cache
 import json
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 import httpx
 
 from app.config import (
     ALLOW_TEMPLATE_FALLBACK,
+    EQUIPMENT_CATALOG_PATH,
     EXERCISES_DATA_PATH,
     LLM_API_KEY,
     LLM_MODEL,
@@ -17,7 +20,53 @@ from app.config import (
 )
 from app.schemas import EquipmentItem, ExerciseRecommendation
 
-DEFAULT_DATA_PATH = Path(__file__).resolve().parent / "data" / "sample_exercises.json"
+DATA_DIR = Path(__file__).resolve().parent / "data"
+FULL_CSV_PATH = DATA_DIR / "free_exercises_flattened.csv"
+CURATED_JSON_PATH = DATA_DIR / "forza_exercises_catalog.json"
+LEGACY_SAMPLE_PATH = DATA_DIR / "sample_exercises.json"
+
+# Map label otot ke primaryMuscles di free-exercise-db
+MUSCLE_TARGETS: Dict[str, Set[str]] = {
+    "chest": {"chest"},
+    "quadriceps": {"quadriceps", "hamstrings", "glutes", "calves"},
+    "legs": {"quadriceps", "hamstrings", "glutes", "calves"},
+    "lats": {"lats", "middle back", "lower back"},
+    "back": {"lats", "middle back", "lower back"},
+    "shoulders": {"shoulders"},
+    "biceps": {"biceps"},
+    "triceps": {"triceps"},
+    "arms": {"biceps", "triceps", "forearms"},
+    "abdominals": {"abdominals"},
+    "core": {"abdominals"},
+    "cardio": {"cardio"},
+    "full_body": {"chest", "quadriceps", "lats", "shoulders", "abdominals", "biceps", "triceps"},
+}
+
+EQUIPMENT_KEYWORD_CATEGORIES: List[Tuple[str, str]] = [
+    ("dumbbell", "dumbbell"),
+    ("barbell", "barbell"),
+    ("bench press", "barbell"),
+    ("power rack", "barbell"),
+    ("cable", "cable"),
+    ("pulley", "cable"),
+    ("lat pulldown", "cable"),
+    ("pulldown", "cable"),
+    ("dip", "other"),
+    ("machine", "machine"),
+    ("leg press", "machine"),
+    ("squat", "machine"),
+    ("shoulder press", "machine"),
+    ("treadmill", "machine"),
+    ("sepeda", "machine"),
+    ("bike", "machine"),
+    ("curl", "machine"),
+]
+
+LEVEL_DEFAULTS = {
+    "beginner": (3, "10-12", 60),
+    "intermediate": (3, "8-12", 75),
+    "expert": (4, "6-10", 90),
+}
 
 
 class RecommendationError(Exception):
@@ -29,66 +78,171 @@ class RecommendationError(Exception):
 
 
 def _norm(text: str) -> str:
-    return " ".join(text.lower().strip().split())
+    return " ".join((text or "").lower().strip().split())
 
 
-def load_exercise_catalog() -> List[Dict]:
-    path = Path(EXERCISES_DATA_PATH) if EXERCISES_DATA_PATH else DEFAULT_DATA_PATH
+# Baca mapping nama alat Forza Gym -> kategori_equipment dari CSV tim DS
+@lru_cache(maxsize=1)
+def load_equipment_category_map() -> Dict[str, str]:
+    mapping: Dict[str, str] = {}
+    path = Path(EQUIPMENT_CATALOG_PATH)
     if not path.is_file():
-        path = DEFAULT_DATA_PATH
-    with path.open("r", encoding="utf-8") as f:
-        return json.load(f).get("exercises", [])
+        return mapping
+    with path.open("r", encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            name = _norm(row.get("nama_alat", ""))
+            cat = _norm(row.get("kategori_equipment", ""))
+            if name and cat:
+                mapping[name] = cat
+    return mapping
 
 
+# Cari kategori alat (barbell/dumbbell/machine/cable) dari nama alat yang dikirim backend
+def infer_equipment_category(equipment_name: str) -> str:
+    norm_name = _norm(equipment_name)
+    known = load_equipment_category_map()
+    if norm_name in known:
+        return known[norm_name]
+    for known_name, cat in known.items():
+        if known_name in norm_name:
+            return cat
+    for keyword, cat in EQUIPMENT_KEYWORD_CATEGORIES:
+        if keyword in norm_name:
+            return cat
+    return "other"
+
+
+# Load katalog gerakan (prioritas: CSV lengkap DS -> katalog JSON terkurasi -> sample lama)
+@lru_cache(maxsize=4)
+def load_exercise_catalog(custom_path: str = "") -> List[Dict]:
+    candidates = [Path(custom_path)] if custom_path else []
+    candidates.extend([FULL_CSV_PATH, CURATED_JSON_PATH, LEGACY_SAMPLE_PATH])
+
+    for path in candidates:
+        if not path.is_file():
+            continue
+        if path.suffix.lower() == ".csv":
+            records: List[Dict] = []
+            with path.open("r", encoding="utf-8-sig", newline="") as f:
+                for row in csv.DictReader(f):
+                    eq = _norm(row.get("equipment", "")) or "body only"
+                    cat = _norm(row.get("category", "")) or "strength"
+                    pm = "cardio" if cat == "cardio" else _norm(row.get("primaryMuscles", ""))
+                    records.append(
+                        {
+                            "name": (row.get("name") or "").strip(),
+                            "level": _norm(row.get("level", "")) or "beginner",
+                            "equipment": eq,
+                            "primary_muscle": pm,
+                            "category": cat,
+                            "instructions": " ".join((row.get("instructions") or "").split())[:220],
+                        }
+                    )
+            return records
+
+        with path.open("r", encoding="utf-8") as f:
+            payload = json.load(f)
+            return payload.get("exercises", [])
+    return []
+
+
+def _to_recommendation(ex: Dict, equipment_name: str) -> ExerciseRecommendation:
+    if "sets" in ex and "reps" in ex:
+        return ExerciseRecommendation(
+            name=ex["name"],
+            equipment=equipment_name,
+            sets=int(ex["sets"]),
+            reps=str(ex["reps"]),
+            rest_seconds=int(ex.get("rest_seconds", 60)),
+            notes=str(ex.get("notes", "")),
+        )
+
+    is_cardio = _norm(ex.get("category", "")) == "cardio"
+    sets, reps, rest = (1, "15-20 menit", 60) if is_cardio else LEVEL_DEFAULTS.get(
+        _norm(ex.get("level", "beginner")), (3, "10-12", 60)
+    )
+    notes = str(ex.get("instructions") or "Jaga postur dan mulai dengan beban ringan.")
+    return ExerciseRecommendation(
+        name=ex["name"],
+        equipment=equipment_name,
+        sets=sets,
+        reps=reps,
+        rest_seconds=rest,
+        notes=notes,
+    )
+
+
+# Filter gerakan yang cocok sama kelompok otot dan alat yang lagi available
 def filter_exercises_by_equipment(
     muscle_group: str,
     available_equipment: List[EquipmentItem],
     max_exercises: int = 4,
 ) -> List[ExerciseRecommendation]:
-    # Ambil alat yang statusnya available aja
-    active_map: Dict[str, str] = {}
+    # Ambil alat yang available aja, terus map ke kategori_equipment DS
+    active_by_cat: Dict[str, List[str]] = {}
+    active_names: Dict[str, str] = {}
     for item in available_equipment:
-        if (item.status or "available").strip().lower() == "available":
-            active_map[_norm(item.name)] = item.name.strip()
+        if (item.status or "available").strip().lower() != "available":
+            continue
+        raw_name = item.name.strip()
+        if not raw_name:
+            continue
+        active_names[_norm(raw_name)] = raw_name
+        cat = infer_equipment_category(raw_name)
+        active_by_cat.setdefault(cat, [])
+        if raw_name not in active_by_cat[cat]:
+            active_by_cat[cat].append(raw_name)
 
-    if not active_map:
+    if not active_names:
         raise RecommendationError(
             status_code=404,
             code="NO_MATCHING_EQUIPMENT",
             message="Belum ada alat yang statusnya available di daftar alat gym.",
         )
 
+    target_muscles = MUSCLE_TARGETS.get(muscle_group, {muscle_group})
+    catalog = load_exercise_catalog(EXERCISES_DATA_PATH)
     matched: List[ExerciseRecommendation] = []
-    seen = set()
+    seen: Set[str] = set()
+    used_muscles: Set[str] = set()
 
-    for ex in load_exercise_catalog():
-        if muscle_group != "full_body" and muscle_group not in ex.get("muscle_groups", []):
+    for ex in catalog:
+        ex_name = ex.get("name", "").strip()
+        if not ex_name or ex_name in seen:
             continue
 
-        matched_eq = None
-        for alias in ex.get("equipment_aliases", []):
-            norm_alias = _norm(alias)
-            for norm_avail, raw_avail in active_map.items():
-                if norm_alias == norm_avail or norm_alias in norm_avail or norm_avail in norm_alias:
-                    matched_eq = raw_avail
+        # Support format free-exercise-db sama format sample_exercises lama
+        if "primary_muscle" in ex:
+            pm = _norm(ex["primary_muscle"])
+            if pm not in target_muscles:
+                continue
+            eq_cat = _norm(ex.get("equipment", ""))
+            matched_eq = active_by_cat.get(eq_cat, [None])[0]
+            if not matched_eq:
+                continue
+            # Biar full_body nggak ngambil otot yang sama terus
+            if muscle_group == "full_body" and pm in used_muscles and len(used_muscles) < max_exercises:
+                continue
+            used_muscles.add(pm)
+        else:
+            if muscle_group != "full_body" and muscle_group not in ex.get("muscle_groups", []):
+                continue
+            matched_eq = None
+            for alias in ex.get("equipment_aliases", []):
+                norm_alias = _norm(alias)
+                for norm_avail, raw_avail in active_names.items():
+                    if norm_alias == norm_avail or norm_alias in norm_avail or norm_avail in norm_alias:
+                        matched_eq = raw_avail
+                        break
+                if matched_eq:
                     break
-            if matched_eq:
-                break
+            if not matched_eq:
+                continue
 
-        if matched_eq and ex["name"] not in seen:
-            seen.add(ex["name"])
-            matched.append(
-                ExerciseRecommendation(
-                    name=ex["name"],
-                    equipment=matched_eq,
-                    sets=int(ex["sets"]),
-                    reps=str(ex["reps"]),
-                    rest_seconds=int(ex["rest_seconds"]),
-                    notes=str(ex["notes"]),
-                )
-            )
-            if len(matched) >= max_exercises:
-                break
+        seen.add(ex_name)
+        matched.append(_to_recommendation(ex, matched_eq))
+        if len(matched) >= max_exercises:
+            break
 
     if not matched:
         label = MUSCLE_GROUP_LABELS.get(muscle_group, muscle_group)

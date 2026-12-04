@@ -1,0 +1,75 @@
+{
+  "generated_at": "2026-12-04T16:02:35.132814+00:00",
+  "dataset_version": "dataset_permintaan_latihan_v1 (dummy)",
+  "dataset_audit": {
+    "total_rows": 68,
+    "exact_duplicates_sha256": 0,
+    "near_duplicates_k2_jaccard_065": 0,
+    "class_distribution": {
+      "none": 10,
+      "chest": 8,
+      "full_body": 8,
+      "lats": 8,
+      "quadriceps": 8,
+      "abdominals": 6,
+      "biceps": 6,
+      "cardio": 6,
+      "shoulders": 6,
+      "triceps": 2
+    },
+    "imbalance_ratio": 5.0,
+    "train_split_rows": 51,
+    "train_augmented_rows": 87,
+    "test_split_rows": 17,
+    "imbalance_handling": "class_weight='balanced' + train-only synonym augmentation (zero test leakage)"
+  },
+  "best_model": "tfidf_linear_svc_tuned_aug",
+  "selection_reason": "Pilih tfidf_linear_svc_tuned_aug karena Test Macro-F1 (0.6767) dan Weighted-F1 (0.6787) paling tinggi di test set yang sama, ukurannya juga ringan (<1 MB) jadi aman buat RAM free tier.",
+  "comparison_table": [
+    {
+      "model_key": "tfidf_linear_svc_tuned_aug",
+      "description": "LinearSVC (C=1.0, balanced, train-only aug)",
+      "train_samples": 87,
+      "test_samples": 17,
+      "test_accuracy": 0.7059,
+      "test_macro_f1": 0.6767,
+      "test_weighted_f1": 0.6787,
+      "cv2_macro_f1": 0.491
+    },
+    {
+      "model_key": "tfidf_logreg_baseline",
+      "description": "LogisticRegression (C=1.0, balanced, no aug)",
+      "train_samples": 51,
+      "test_samples": 17,
+      "test_accuracy": 0.7059,
+      "test_macro_f1": 0.6656,
+      "test_weighted_f1": 0.6571,
+      "cv2_macro_f1": 0.4814
+    },
+    {
+      "model_key": "tfidf_logreg_tuned_aug",
+      "description": "LogisticRegression (C=4.0, balanced, train-only aug)",
+      "train_samples": 87,
+      "test_samples": 17,
+      "test_accuracy": 0.6471,
+      "test_macro_f1": 0.587,
+      "test_weighted_f1": 0.5676,
+      "cv2_macro_f1": 0.4967
+    },
+    {
+      "model_key": "tfidf_multinomial_nb_aug",
+      "description": "MultinomialNB (alpha=0.2, train-only aug)",
+      "train_samples": 87,
+      "test_samples": 17,
+      "test_accuracy": 0.4706,
+      "test_macro_f1": 0.4667,
+      "test_weighted_f1": 0.4608,
+      "cv2_macro_f1": 0.4302
+    }
+  ],
+  "known_limitations": [
+    "Dataset v1 masih berupa data dummy berukuran kecil (68 baris untuk 10 kelas).",
+    "Kelas triceps baru memiliki 2 sampel sehingga evaluasi holdout & CV masih terbatas hingga dataset v2 dari tim DS selesai.",
+    "Model final diekspor setelah refit pada seluruh dataset v1 dan perlu dilatih ulang saat dataset v2 masuk."
+  ]
+}

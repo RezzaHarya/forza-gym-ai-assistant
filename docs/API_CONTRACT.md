@@ -1,6 +1,6 @@
 # Kontrak API Layanan AI (Forza GYM - Tim A26-CS179)
 
-Dokumen ini jadi acuan komunikasi antara `backend/` (FS), `ai-service/` (Gen AI), dan `data-science/` (DS). Versi awal (`v1-draft`) untuk disepakati di Minggu 1.
+Dokumen ini jadi acuan komunikasi antara `backend/` (FS), `ai-service/` (Gen AI), dan `data-science/` (DS). Update `v1.1` (Minggu 2): label kelompok otot diselaraskan dengan Data Dictionary DS v1 (`dataset_permintaan_latihan_v1`).
 
 Catatan penting: `frontend/` tidak memanggil `ai-service/` atau API LLM secara langsung. Semua request lewat `backend/`.
 
@@ -16,16 +16,19 @@ Catatan penting: `frontend/` tidak memanggil `ai-service/` atau API LLM secara l
 
 Dipakai bareng oleh dataset DS, model di `ai-service/`, dan database di `backend/`:
 
-| Kode | Label | Contoh Input |
+| Kode (DS v1) | Label | Contoh Input |
 | :--- | :--- | :--- |
-| `legs` | Kaki | "leg day", "hari kaki", "latihan paha" |
+| `quadriceps` | Kaki (Paha & Leg Day) | "leg day", "hari kaki", "latihan paha" |
 | `chest` | Dada | "chest day", "latihan dada", "bench press" |
-| `back` | Punggung | "back day", "latihan punggung", "lat pulldown" |
+| `lats` | Punggung (Lats) | "back day", "latihan punggung", "lat pulldown" |
 | `shoulders` | Bahu | "shoulder day", "latihan bahu" |
-| `arms` | Lengan | "arm day", "bicep tricep" |
-| `core` | Perut / Core | "latihan perut", "abs", "plank" |
-| `full_body` | Full Body | "full body", "pemula" |
-| `cardio` | Kardio | "kardio", "treadmill", "bakar lemak" |
+| `biceps` | Lengan (Bisep) | "bicep curl", "arm day" |
+| `triceps` | Lengan (Trisep) | "tricep pushdown", "lengan belakang" |
+| `abdominals` | Perut / Core | "latihan perut", "abs", "sixpack" |
+| `full_body` | Full Body | "full body", "baru pertama gym" |
+| `cardio` | Kardio | "kardio", "treadmill", "sepeda statis" |
+
+Catatan: label `none` pada dataset DS dipetakan ke error `422 OUT_OF_SCOPE`. Alias lama (`legs`, `back`, `arms`, `core`) tetap dikenali di `recommender.py` supaya backward-compatible.
 
 ## 3. Endpoint
 
@@ -36,8 +39,9 @@ Buat cek status server (dipakai hosting dan backend).
 {
   "status": "ok",
   "service": "forza-gym-ai-service",
-  "version": "0.1.0",
-  "classifier_mode": "rule_based_week1_stub",
+  "version": "0.2.0",
+  "classifier_mode": "tfidf_linear_svc_tuned_aug_v1",
+  "model_loaded": true,
   "llm_configured": false
 }
 ```
@@ -60,11 +64,11 @@ Response `200`:
     "original_query": "Saya member baru, hari ini mau hari kaki",
     "cleaned_query": "member baru leg day",
     "tokens": ["member", "baru", "leg", "day"],
-    "muscle_group": "legs",
-    "muscle_group_label": "Kaki",
-    "confidence": 0.9,
+    "muscle_group": "quadriceps",
+    "muscle_group_label": "Kaki (Paha & Leg Day)",
+    "confidence": 0.68,
     "is_in_scope": true,
-    "classifier_version": "rule_based_week1_stub"
+    "classifier_version": "tfidf_linear_svc_tuned_aug_v1"
   }
 }
 ```

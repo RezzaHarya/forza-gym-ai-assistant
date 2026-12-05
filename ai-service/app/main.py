@@ -12,6 +12,7 @@ from app.config import (
     APP_VERSION,
     LLM_API_KEY,
     LLM_PROVIDER,
+    PT_DISCLAIMER,
 )
 from app.preprocessing import preprocess_text
 from app.recommender import RecommendationError, generate_workout_menu
@@ -42,6 +43,8 @@ classifier = create_classifier()
 
 
 def _error(status_code: int, code: str, message: str, details=None) -> JSONResponse:
+    if PT_DISCLAIMER not in message:
+        message = f"{message} {PT_DISCLAIMER}"
     return JSONResponse(
         status_code=status_code,
         content={

@@ -10,10 +10,12 @@ import sys
 from typing import Dict, List, Tuple
 
 import joblib
+import sklearn
+from sklearn.base import clone
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, f1_score
-from sklearn.model_selection import StratifiedKFold, cross_validate, train_test_split
+from sklearn.model_selection import StratifiedKFold, train_test_split
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.svm import LinearSVC
@@ -24,7 +26,7 @@ if str(AI_SERVICE_DIR) not in sys.path:
 
 from app.preprocessing import preprocess_text  # noqa: E402
 
-DATASET_PATH = AI_SERVICE_DIR / "app" / "data" / "dataset_permintaan_latihan_v1.csv"
+DATASET_PATH = AI_SERVICE_DIR / "app" / "data" / "dataset_permintaan_latihan_v2.csv"
 MODELS_DIR = AI_SERVICE_DIR / "app" / "models"
 MODEL_OUTPUT_PATH = MODELS_DIR / "muscle_classifier.joblib"
 METRICS_OUTPUT_PATH = MODELS_DIR / "metrics.json"
@@ -139,88 +141,62 @@ def build_candidates() -> List[Tuple[str, str, bool, Pipeline]]:
 def main() -> None:
     with DATASET_PATH.open("r", encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
-
     audit = audit_dataset(rows)
     texts = [preprocess_text(r["teks_permintaan"]).cleaned_query for r in rows]
     labels = [r["label_otot_utama"].strip().lower() for r in rows]
-
-    # Split dulu sebelum augmentasi biar data test nggak bocor
-    x_train, x_test, y_train, y_test = train_test_split(
-        texts, labels, test_size=0.25, random_state=42, stratify=labels
-    )
+    if len(set(texts)) != len(texts):
+        raise ValueError("Duplicate preprocessed text: resolve before splitting")
+    indices = list(range(len(rows)))
+    train_idx, test_idx = train_test_split(indices, test_size=0.25, random_state=42, stratify=labels)
+    x_train = [texts[i] for i in train_idx]
+    y_train = [labels[i] for i in train_idx]
+    x_test = [texts[i] for i in test_idx]
+    y_test = [labels[i] for i in test_idx]
     x_train_aug, y_train_aug = augment_train_only(x_train, y_train)
-
-    min_class_count = min(Counter(labels).values())
-    n_splits = max(2, min(5, min_class_count))
-    cv_splitter = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=42)
-
-    results = []
-    pipelines_by_key = {}
+    cv_splitter = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+    results, pipelines = [], {}
     for key, desc, use_aug, pipe in build_candidates():
+        fold_scores = []
+        for fit_idx, val_idx in cv_splitter.split(x_train, y_train):
+            fx, fy = [x_train[i] for i in fit_idx], [y_train[i] for i in fit_idx]
+            if use_aug:
+                fx, fy = augment_train_only(fx, fy)
+            fold_model = clone(pipe).fit(fx, fy)
+            fold_scores.append(float(f1_score([y_train[i] for i in val_idx],
+                fold_model.predict([x_train[i] for i in val_idx]), average="macro", zero_division=0)))
         xt, yt = (x_train_aug, y_train_aug) if use_aug else (x_train, y_train)
         pipe.fit(xt, yt)
-        preds = pipe.predict(x_test)
-        cv = cross_validate(pipe, texts, labels, cv=cv_splitter, scoring=["f1_macro", "accuracy"])
-        results.append(
-            {
-                "model_key": key,
-                "description": desc,
-                "train_samples": len(xt),
-                "test_samples": len(x_test),
-                "test_accuracy": round(float(accuracy_score(y_test, preds)), 4),
-                "test_macro_f1": round(float(f1_score(y_test, preds, average="macro", zero_division=0)), 4),
-                "test_weighted_f1": round(float(f1_score(y_test, preds, average="weighted", zero_division=0)), 4),
-                f"cv{n_splits}_macro_f1": round(float(cv["test_f1_macro"].mean()), 4),
-            }
-        )
-        pipelines_by_key[key] = (use_aug, pipe)
-
-    results.sort(key=lambda r: (r["test_macro_f1"], r["test_weighted_f1"]), reverse=True)
+        pipelines[key] = pipe
+        results.append({"model_key": key, "description": desc, "train_samples": len(xt),
+                        "test_samples": len(x_test), "cv5_macro_f1": sum(fold_scores)/5})
+    # Selection uses training CV only; the untouched test set is for reporting.
+    results.sort(key=lambda r: r["cv5_macro_f1"], reverse=True)
     best = results[0]
-    best_use_aug, best_pipe = pipelines_by_key[best["model_key"]]
-
-    # Refit model terbaik ke semua data v1 buat dipakai di API
-    full_x, full_y = augment_train_only(texts, labels) if best_use_aug else (texts, labels)
-    best_pipe.fit(full_x, full_y)
-
+    for result in results:
+        pred = pipelines[result["model_key"]].predict(x_test)
+        result.update(test_accuracy=round(float(accuracy_score(y_test,pred)), 4),
+                      test_macro_f1=round(float(f1_score(y_test,pred,average="macro",zero_division=0)),4),
+                      test_weighted_f1=round(float(f1_score(y_test,pred,average="weighted",zero_division=0)),4))
+        result["cv5_macro_f1"] = round(result["cv5_macro_f1"], 6)
+    # Export the evaluated pipeline itself, not a refit on test examples.
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
-    joblib.dump(
-        {
-            "pipeline": best_pipe,
-            "model_version": f"{best['model_key']}_v1",
-            "trained_at": datetime.now(timezone.utc).isoformat(),
-            "dataset_version": DATASET_PATH.name,
-        },
-        MODEL_OUTPUT_PATH,
-    )
-
-    audit["train_split_rows"] = len(x_train)
-    audit["train_augmented_rows"] = len(x_train_aug)
-    audit["test_split_rows"] = len(x_test)
-    audit["imbalance_handling"] = "class_weight='balanced' + train-only synonym augmentation (zero test leakage)"
-
-    metrics_payload = {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-        "dataset_version": "dataset_permintaan_latihan_v1 (dummy)",
-        "dataset_audit": audit,
-        "best_model": best["model_key"],
-        "selection_reason": (
-            f"Pilih {best['model_key']} karena Test Macro-F1 ({best['test_macro_f1']}) dan "
-            f"Weighted-F1 ({best['test_weighted_f1']}) paling tinggi di test set yang sama, "
-            "ukurannya juga ringan (<1 MB) jadi aman buat RAM free tier."
-        ),
-        "comparison_table": results,
-        "known_limitations": [
-            "Dataset v1 masih berupa data dummy berukuran kecil (68 baris untuk 10 kelas).",
-            "Kelas triceps baru memiliki 2 sampel sehingga evaluasi holdout & CV masih terbatas hingga dataset v2 dari tim DS selesai.",
-            "Model final diekspor setelah refit pada seluruh dataset v1 dan perlu dilatih ulang saat dataset v2 masuk.",
-        ],
-    }
-    METRICS_OUTPUT_PATH.write_text(
-        json.dumps(metrics_payload, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    print(f"Saved best model ({best['model_key']}) to {MODEL_OUTPUT_PATH}")
-    print(f"Saved metrics report to {METRICS_OUTPUT_PATH}")
+    digest = hashlib.sha256(DATASET_PATH.read_bytes()).hexdigest()
+    stamp = datetime.now(timezone.utc).isoformat()
+    split = {"random_state":42,"test_size":0.25,"train_ids":[rows[i]["id_request"] for i in train_idx],
+             "test_ids":[rows[i]["id_request"] for i in test_idx]}
+    joblib.dump({"pipeline":pipelines[best["model_key"]],"model_version":f"{best['model_key']}_v2",
+                 "trained_at":stamp,"dataset_version":DATASET_PATH.name,"dataset_sha256":digest,
+                 "sklearn_version":sklearn.__version__,"test_ids":split["test_ids"]},MODEL_OUTPUT_PATH)
+    audit.update(train_split_rows=len(x_train),train_augmented_rows=len(x_train_aug),test_split_rows=len(x_test),
+                 imbalance_handling="Balanced classes; existing class_weight and train-only augmentation retained as candidate settings.")
+    payload={"generated_at":stamp,"dataset_version":DATASET_PATH.name,"dataset_sha256":digest,
+             "sklearn_version":sklearn.__version__,"dataset_audit":audit,"split":split,
+             "best_model":best["model_key"],"selection_reason":f"Highest training-only 5-fold CV macro F1: {best['cv5_macro_f1']:.6f}; holdout excluded from selection.",
+             "comparison_table":results,"known_limitations":["600 synthetic rows, not real member requests.",
+             "Stratified row split; similar templates may cross folds or holdout. No source-family grouping available.",
+             "Scores describe raw classifier, not guardrails or end-to-end recommendation quality."]}
+    METRICS_OUTPUT_PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding="utf-8")
+    print(json.dumps(results,indent=2)); print("Selected:",best["model_key"])
 
 
 if __name__ == "__main__":

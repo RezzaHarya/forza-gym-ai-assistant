@@ -1,6 +1,6 @@
 # Kontrak API Layanan AI (Forza GYM - Tim A26-CS179)
 
-Dokumen ini jadi acuan komunikasi antara `backend/` (FS), `ai-service/` (Gen AI), dan `data-science/` (DS). Update `v1.1` (Minggu 2): label kelompok otot diselaraskan dengan Data Dictionary DS v1 (`dataset_permintaan_latihan_v1`).
+Dokumen ini jadi acuan komunikasi antara `backend/` (FS), `ai-service/` (Gen AI), dan `data-science/` (DS). Update `v1.1` (Minggu 2): label kelompok otot diselaraskan dengan Data Dictionary DS (dataset permintaan aktif `dataset_permintaan_latihan_v2.csv`).
 
 Catatan penting: `frontend/` tidak memanggil `ai-service/` atau API LLM secara langsung. Semua request lewat `backend/`.
 
@@ -16,7 +16,7 @@ Catatan penting: `frontend/` tidak memanggil `ai-service/` atau API LLM secara l
 
 Dipakai bareng oleh dataset DS, model di `ai-service/`, dan database di `backend/`:
 
-| Kode (DS v1) | Label | Contoh Input |
+| Kode (DS V2) | Label | Contoh Input |
 | :--- | :--- | :--- |
 | `quadriceps` | Kaki (Paha & Leg Day) | "leg day", "hari kaki", "latihan paha" |
 | `chest` | Dada | "chest day", "latihan dada", "bench press" |
@@ -40,7 +40,7 @@ Buat cek status server (dipakai hosting dan backend).
   "status": "ok",
   "service": "forza-gym-ai-service",
   "version": "0.2.0",
-  "classifier_mode": "tfidf_linear_svc_tuned_aug_v1",
+  "classifier_mode": "tfidf_linear_svc_tuned_aug_v2",
   "model_loaded": true,
   "llm_configured": false
 }
@@ -68,7 +68,7 @@ Response `200`:
     "muscle_group_label": "Kaki (Paha & Leg Day)",
     "confidence": 0.68,
     "is_in_scope": true,
-    "classifier_version": "tfidf_linear_svc_tuned_aug_v1"
+    "classifier_version": "tfidf_linear_svc_tuned_aug_v2"
   }
 }
 ```
@@ -171,6 +171,8 @@ Semua error pakai bentuk JSON yang sama:
 | `502` | `AI_UPSTREAM_ERROR` | Koneksi ke API LLM gagal |
 | `504` | `AI_SERVICE_TIMEOUT` | API LLM timeout |
 | `500` | `INTERNAL_ERROR` | Error tak terduga di server |
+
+Catatan Checkpoint 2: struktur respons dan HTTP code tetap sama. Pesan error menyertakan disclaimer PT; menu sukses tetap menyimpan disclaimer di `data.disclaimer`. HTTP 429/504 diteruskan jika fallback dinonaktifkan; dengan fallback aktif, respons menu 200 menggunakan `template_fallback_after_llm_error`.
 
 ## 5. Aturan Perubahan
 

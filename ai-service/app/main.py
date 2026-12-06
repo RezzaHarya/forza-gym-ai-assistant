@@ -3,7 +3,7 @@ from typing import Optional
 from fastapi import FastAPI, Header, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 
 from app.classifier import create_classifier
 from app.config import (
@@ -68,6 +68,12 @@ async def handle_validation_error(_request: Request, exc: RequestValidationError
 @app.exception_handler(Exception)
 async def handle_unexpected_error(_request: Request, _exc: Exception):
     return _error(500, "INTERNAL_ERROR", "Ada kendala di server AI, coba beberapa saat lagi.")
+
+
+# Arahkan root path ke dokumentasi Swagger biar URL utama tidak 404
+@app.get("/", include_in_schema=False)
+def root_redirect():
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/health", tags=["System"])

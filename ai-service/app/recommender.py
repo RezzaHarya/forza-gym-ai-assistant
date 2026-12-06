@@ -2,10 +2,13 @@ import csv
 from datetime import datetime, timezone
 from functools import lru_cache
 import json
+import logging
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
 import httpx
+
+logger = logging.getLogger(__name__)
 
 from app.config import (
     ALLOW_TEMPLATE_FALLBACK,
@@ -291,12 +294,16 @@ def _call_proprietary_llm(
     try:
         with httpx.Client(timeout=timeout_seconds) as client:
             if provider == "gemini":
-                target_model = model or "gemini-2.0-flash"
+                target_model = (model or "gemini-3.5-flash-lite").removeprefix("models/")
                 url = (
                     f"https://generativelanguage.googleapis.com/v1beta/models/"
-                    f"{target_model}:generateContent?key={api_key}"
+                    f"{target_model}:generateContent"
                 )
-                resp = client.post(url, json={"contents": [{"parts": [{"text": prompt}]}]})
+                resp = client.post(
+                    url,
+                    headers={"x-goog-api-key": api_key},
+                    json={"contents": [{"parts": [{"text": prompt}]}]},
+                )
             elif provider == "openai":
                 target_model = model or "gpt-4o-mini"
                 resp = client.post(
@@ -374,9 +381,11 @@ def generate_workout_menu(
         try:
             summary = _call_proprietary_llm(prompt, provider, api_key, LLM_MODEL, LLM_TIMEOUT_SECONDS)
             return f"llm_{provider}", generated_at, summary, exercises, PT_DISCLAIMER
-        except RecommendationError:
+        except RecommendationError as err:
             if not allow_fallback:
                 raise
+            # Catat status error LLM di log server tanpa menampilkan API key
+            logger.warning("LLM fallback dipicu (%s %s): %s", err.status_code, err.code, err.message)
             fallback_summary = (
                 f"Berikut {len(exercises)} saran gerakan {label} pakai alat yang tersedia "
                 "di Forza GYM (pakai templat referensi lokal karena layanan LLM sedang sibuk)."

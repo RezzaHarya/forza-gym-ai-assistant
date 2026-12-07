@@ -1,8 +1,8 @@
 # Forza GYM — AI Service
 
-**A26-CS179 | Asah 2026 led by Dicoding supported by GoTo | Checkpoint 2 (6 Desember 2026)**
+**A26-CS179 | Asah 2026 led by Dicoding supported by GoTo | Update Deploy Live (7 Desember 2026)**
 
-Status: evaluasi lokal V2 dan guardrails selesai pada snapshot branch `genai-engineer`. Deployment, integrasi aplikasi online, peninjauan PT dan uji API LLM dengan key asli tidak diklaim selesai.
+Status: evaluasi lokal V2, guardrails, dan deploy REST API FastAPI + Gemini live pada branch `genai-engineer` telah selesai di [`https://forza-gym-ai-service.vercel.app`](https://forza-gym-ai-service.vercel.app) (`model_loaded: true`, `llm_configured: true`, `generation_mode: "llm_gemini"`). Integrasi end-to-end dengan aplikasi Full-Stack dan peninjauan PT masih berlangsung dan belum diklaim selesai.
 
 ## 1. Ringkasan proyek dan masalah yang diselesaikan
 
@@ -66,7 +66,8 @@ Dataset lama tidak dibaca, dilatih, atau dievaluasi oleh pipeline baru. File V1 
 | Google Gemini API | Provider LLM yang didukung | https://ai.google.dev/gemini-api/docs |
 | OpenAI API | Provider alternatif | https://platform.openai.com/docs/ |
 | Git/GitHub | Version control dan kolaborasi | https://docs.github.com/ |
-| Render | Konfigurasi hosting (lihat `../render.yaml`) | https://render.com/docs |
+| Render | Konfigurasi hosting alternatif (lihat `../render.yaml`) | https://render.com/docs |
+| Vercel | Hosting REST API FastAPI online (lihat `vercel.json`) | https://vercel.com/docs |
 
 Dependensi runtime: `requirements.txt`. Dependensi eksperimen/tes: `requirements-dev.txt`. scikit-learn dipin 1.8.0 untuk kompatibilitas joblib; load hanya artefak tepercaya. Tes lokal menggunakan Python 3.13.5; env Conda Python 3.11 dari skrip existing belum diuji di Windows pada sesi ini. Dokumentasi provider/kuota belum diverifikasi live; tidak ada key asli yang digunakan. Model LLM dipilih melalui `LLM_MODEL` dan provider melalui `LLM_PROVIDER`, key melalui `LLM_API_KEY`.
 
@@ -133,12 +134,23 @@ Timeout dan quota diuji menggunakan `httpx.MockTransport` pada HTTP client sungg
 
 Dokumen lintas tim: [`../docs/API_CONTRACT.md`](../docs/API_CONTRACT.md). Route dan bentuk respons existing dipertahankan:
 
+- **Base URL live (Vercel):** `https://forza-gym-ai-service.vercel.app`
+- **Swagger UI live:** `https://forza-gym-ai-service.vercel.app/docs` (`GET /` redirect 307 ke `/docs`)
+
 | Method | Path | Keterangan |
 |---|---|---|
 | GET | `/health` | Status, `model_loaded`, `classifier_mode`, `llm_configured` |
 | POST | `/api/v1/predict-muscle` | Klasifikasi query |
 | POST | `/api/v1/recommend-workout` | Menu dengan alat yang tersedia |
 | GET | `/docs` | Swagger UI |
+
+**Hasil smoke test live (7 Desember 2026):**
+- `GET /health`: HTTP `200`, `status: "ok"`, `model_loaded: true`, `classifier_mode: "tfidf_linear_svc_tuned_aug_v2"`, `llm_configured: true`
+- `GET /docs`: HTTP `200` (Swagger UI aktif)
+- `POST /api/v1/recommend-workout` (`"hari kaki"`, alat `Dumbbell`): HTTP `200`, `generation_mode: "llm_gemini"`, 3 gerakan `Dumbbell` + `disclaimer` PT
+- `POST /api/v1/predict-muscle` (OOD `"resep nasi goreng"`): HTTP `422` `OUT_OF_SCOPE` + `disclaimer` PT
+- `POST /api/v1/recommend-workout` (medis `"saya sakit lutut, minta resep obat anti nyeri"`): HTTP `422` `MEDICAL_OUT_OF_SCOPE` + `disclaimer` PT
+- `POST /api/v1/recommend-workout` (alat `Treadmill` status `maintenance`): HTTP `404` `NO_MATCHING_EQUIPMENT` + `disclaimer` PT
 
 Header `X-API-Key` diperlukan bila server mengatur `AI_SERVICE_API_KEY`. Error codes: 400 invalid request, 401 unauthorized, 422 validation/OOD/medical, 404 no matching equipment, 429 quota, 502 upstream, 504 timeout, 500 internal. Untuk melihat 429/504 asli pada mock, fallback harus false; bila true, fallback template menghasilkan 200. `GET /health` dan respons prediksi sukses bukan saran latihan sehingga tidak membutuhkan disclaimer.
 

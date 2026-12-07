@@ -7,7 +7,7 @@ Catatan penting: `frontend/` tidak memanggil `ai-service/` atau API LLM secara l
 ## 1. Info Dasar
 
 - Base URL lokal: `http://localhost:8000`
-- Base URL deploy: isi setelah deploy awal selesai
+- Base URL deploy: `https://forza-gym-ai-service.vercel.app` (Swagger UI: `https://forza-gym-ai-service.vercel.app/docs`)
 - Format body: `application/json`
 - Swagger UI: `GET /docs`
 - Header opsional (kalau `AI_SERVICE_API_KEY` diisi di env): `X-API-Key: <key>`

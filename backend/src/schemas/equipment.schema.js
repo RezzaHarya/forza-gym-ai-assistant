@@ -1,6 +1,6 @@
 const Joi = require("joi");
 
-const muscleGroups = ["LEGS", "CHEST", "BACK", "FULL_BODY"];
+const muscleGroups = ["LEGS", "CHEST", "BACK", "FULL_BODY", "CARDIO", "QUADRICEPS", "LATS", "SHOULDERS", "BICEPS", "TRICEPS"];
 const createEquipmentSchema = Joi.object({
   name: Joi.string().trim().replace(/\s+/g, " ").min(1).max(60).required(),
   muscle_group: Joi.string().valid(...muscleGroups).required(),

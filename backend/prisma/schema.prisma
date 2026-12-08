@@ -17,6 +17,12 @@ enum MuscleGroup {
   CHEST
   BACK
   FULL_BODY
+  CARDIO
+  QUADRICEPS
+  LATS
+  SHOULDERS
+  BICEPS
+  TRICEPS
 }
 
 enum AdminRole {

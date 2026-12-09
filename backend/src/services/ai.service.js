@@ -1,7 +1,98 @@
-async function requestRecommendation(prompt, equipment) {
-  const url=process.env.GEN_AI_SERVICE_URL;
-  if(!url){ const e=new Error("Layanan AI belum dikonfigurasi."); e.status=503; e.code="AI_UNAVAILABLE"; throw e; }
-  const controller=new AbortController(); const timeout=setTimeout(()=>controller.abort(),15000);
-  try { const response=await fetch(url,{method:"POST",headers:{"content-type":"application/json",...(process.env.GEN_AI_API_KEY?{authorization:`Bearer ${process.env.GEN_AI_API_KEY}`}:{})},body:JSON.stringify({prompt,equipment}),signal:controller.signal}); if(!response.ok){const e=new Error("Layanan AI gagal memproses permintaan.");e.status=503;e.code="AI_UNAVAILABLE";throw e;} return await response.json(); } catch(error){if(error.name==="AbortError"){const e=new Error("Layanan AI melewati batas waktu 15 detik.");e.status=503;e.code="AI_TIMEOUT";throw e;}throw error;} finally{clearTimeout(timeout);}
+const DEFAULT_ERROR_MESSAGES = {
+  401: "Autentikasi ke layanan AI gagal.",
+  404: "Tidak ada alat tersedia yang cocok dengan permintaan.",
+  422: "Permintaan tidak dapat diproses oleh layanan AI.",
+  429: "Kuota layanan AI sedang habis. Coba lagi nanti.",
+  502: "Layanan AI gagal menghubungi model.",
+  504: "Layanan AI melewati batas waktu.",
+};
+
+function upstreamError(status, code, message, details = null) {
+  const error = new Error(message);
+  error.status = status;
+  error.code = code;
+  error.details = details;
+  error.expose = true;
+  return error;
 }
-module.exports={requestRecommendation};
+
+async function requestRecommendation(query, availableEquipment, maxExercises = 4) {
+  const url = process.env.GEN_AI_SERVICE_URL;
+  if (!url) {
+    throw upstreamError(
+      503,
+      "AI_SERVICE_UNAVAILABLE",
+      "URL layanan AI belum dikonfigurasi.",
+    );
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 30000);
+  const headers = {
+    Accept: "application/json",
+    "Content-Type": "application/json",
+  };
+
+  // The key is optional. If enabled on the AI service, configure the same
+  // secret in the backend environment; never expose it to the frontend.
+  if (process.env.GEN_AI_API_KEY) {
+    headers["X-API-Key"] = process.env.GEN_AI_API_KEY;
+  }
+
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        query,
+        available_equipment: availableEquipment,
+        max_exercises: maxExercises,
+      }),
+      signal: controller.signal,
+    });
+
+    const payload = await response.json().catch(() => null);
+
+    if (!response.ok) {
+      const apiError = payload?.error ?? {};
+      const status = response.status;
+      throw upstreamError(
+        status,
+        apiError.code ?? payload?.code ?? `AI_HTTP_${status}`,
+        apiError.message ?? DEFAULT_ERROR_MESSAGES[status] ??
+          "Layanan AI gagal memproses permintaan.",
+        apiError.details ?? payload?.detail ?? null,
+      );
+    }
+
+    if (!payload || typeof payload !== "object") {
+      throw upstreamError(
+        502,
+        "AI_INVALID_RESPONSE",
+        "Layanan AI mengembalikan response yang bukan JSON valid.",
+      );
+    }
+
+    return payload;
+  } catch (error) {
+    if (error.name === "AbortError") {
+      throw upstreamError(
+        504,
+        "AI_SERVICE_TIMEOUT",
+        "Layanan AI melewati batas waktu 30 detik.",
+      );
+    }
+
+    if (error.status) throw error;
+
+    throw upstreamError(
+      502,
+      "AI_UPSTREAM_ERROR",
+      "Backend tidak dapat terhubung ke layanan AI.",
+    );
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+module.exports = { requestRecommendation };

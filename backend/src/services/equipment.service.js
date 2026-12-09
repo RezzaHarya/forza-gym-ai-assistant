@@ -37,4 +37,19 @@ async function updateEquipment(id, input) {
     return { id: row.id, name: row.name, muscle_group: row.muscleGroup, quantity: row.quantity, is_available: row.isAvailable, createdAt: row.createdAt, updatedAt: row.updatedAt };
   } catch (error) { if (error.code === "P2002") throw duplicateError(); throw error; }
 }
-module.exports = { listEquipments, createEquipment, updateEquipment };
+async function deleteEquipment(id) {
+  try {
+    await prisma.equipment.delete({ where: { id } });
+    return { id };
+  } catch (error) {
+    if (error.code === "P2025") throw missingError();
+    if (error.code === "P2003") {
+      const inUse = new Error("Alat tidak dapat dihapus karena masih dipakai oleh referensi gerakan.");
+      inUse.status = 409;
+      inUse.code = "EQUIPMENT_IN_USE";
+      throw inUse;
+    }
+    throw error;
+  }
+}
+module.exports = { listEquipments, createEquipment, updateEquipment, deleteEquipment };

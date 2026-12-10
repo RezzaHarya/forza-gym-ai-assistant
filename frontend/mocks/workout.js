@@ -1,0 +1,52 @@
+export const sampleWorkout = {
+  recommendation_status: "ready",
+  in_scope: true,
+  fallback_used: false,
+  title: "Leg day · langkah awal yang kuat",
+  level: "PEMULA",
+  estimated_duration_minutes: 40,
+  exercise_count: 4,
+  muscle_target: "Kaki",
+  warm_up: {
+    duration_minutes: 7,
+    instructions: "Jalan ringan dan mobilitas pinggul serta lutut.",
+  },
+  exercises: [
+    {
+      name: "Leg press",
+      equipment: "Leg Press",
+      sets: 3,
+      reps: 10,
+      rest_seconds: 90,
+      notes: "Jangan mengunci lutut.",
+    },
+    {
+      name: "Dumbbell Romanian deadlift",
+      equipment: "Dumbbell",
+      sets: 3,
+      reps: 10,
+      rest_seconds: 90,
+      notes: "Jaga punggung tetap netral.",
+    },
+    {
+      name: "Seated leg curl",
+      equipment: "Leg Curl",
+      sets: 2,
+      reps: 12,
+      rest_seconds: 60,
+      notes: "Gerakkan dengan terkontrol.",
+    },
+    {
+      name: "Leg extension",
+      equipment: "Leg Extension",
+      sets: 2,
+      reps: 12,
+      rest_seconds: 60,
+      notes: "Pilih beban ringan.",
+    },
+  ],
+  cool_down: {
+    duration_minutes: 5,
+    instructions: "Peregangan ringan, tanpa memaksa.",
+  },
+};

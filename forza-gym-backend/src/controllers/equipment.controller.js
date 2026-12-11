@@ -1,0 +1,10 @@
+const equipmentService = require("../services/equipment.service");
+const exerciseImportService = require("../services/exercise-import.service");
+async function list(req, res, next) { try { const data = await equipmentService.listEquipments(); res.json({ status: "success", data, meta: { total: data.length } }); } catch (error) { next(error); } }
+async function catalog(req, res, next) { try { const data = await equipmentService.listPublicCatalog(); res.json({ status: "success", data, meta: { total: data.length } }); } catch (error) { next(error); } }
+async function previewImport(req, res, next) { try { const data = await exerciseImportService.preview(req.body.csv_text); res.json({ status: "success", data }); } catch (error) { next(error); } }
+async function importReferences(req, res, next) { try { const data = await exerciseImportService.importCsv(req.body.csv_text); res.json({ status: "success", message: "Impor referensi gerakan selesai.", data }); } catch (error) { next(error); } }
+async function create(req, res, next) { try { const data = await equipmentService.createEquipment(req.body); res.status(201).json({ status: "success", message: "Alat berhasil ditambahkan.", data }); } catch (error) { next(error); } }
+async function update(req, res, next) { try { const data = await equipmentService.updateEquipment(req.params.id, req.body); res.json({ status: "success", message: "Alat berhasil diperbarui.", data }); } catch (error) { next(error); } }
+async function remove(req, res, next) { try { const data = await equipmentService.deleteEquipment(req.params.id); res.json({ status: "success", message: "Alat berhasil dihapus.", data }); } catch (error) { next(error); } }
+module.exports = { list, catalog, previewImport, importReferences, create, update, remove };

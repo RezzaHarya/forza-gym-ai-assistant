@@ -1,0 +1,21 @@
+const express = require("express");
+const router = express.Router();
+const requireAdmin = require("../middleware/auth");
+const controller = require("../controllers/equipment.controller");
+const { validateCreateEquipment, validateUpdateEquipment, validateEquipmentId } = require("../schemas/equipment.schema");
+const Joi = require("joi");
+const validateCsv = (req, res, next) => {
+  const { error, value } = Joi.object({ csv_text: Joi.string().min(1).max(1024 * 1024).required() }).unknown(false).validate(req.body, { abortEarly: false });
+  if (error) return res.status(400).json({ status: "error", error: { code: "CSV_INVALID", message: "Isi CSV tidak valid.", details: error.details.map((item) => item.message) } });
+  req.body = value;
+  next();
+};
+router.get("/catalog", controller.catalog);
+router.use(requireAdmin);
+router.get("/", controller.list);
+router.post("/import/preview", validateCsv, controller.previewImport);
+router.post("/import", validateCsv, controller.importReferences);
+router.post("/", validateCreateEquipment, controller.create);
+router.put("/:id", validateEquipmentId, validateUpdateEquipment, controller.update);
+router.delete("/:id", validateEquipmentId, controller.remove);
+module.exports = router;

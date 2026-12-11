@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: forza-gym-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npx prisma generate
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEN_AI_SERVICE_URL
+        sync: false
+      - key: GEN_AI_API_KEY
+        sync: false

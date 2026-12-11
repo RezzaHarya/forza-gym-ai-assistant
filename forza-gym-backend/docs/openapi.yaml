@@ -1,0 +1,155 @@
+openapi: 3.1.0
+info:
+  title: Forza GYM API
+  version: 1.0.0
+  description: API untuk katalog member, administrasi inventaris, impor referensi gerakan, dan rekomendasi latihan.
+servers:
+  - url: http://localhost:4000
+tags:
+  - name: Auth
+  - name: Equipments
+  - name: Workouts
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200': { description: API aktif }
+  /api/v1/auth/csrf:
+    get:
+      tags: [Auth]
+      summary: Terbitkan token CSRF dan cookie
+      responses:
+        '200': { description: Token tersedia }
+  /api/v1/auth/register:
+    post:
+      tags: [Auth]
+      summary: Daftarkan admin
+      security: [{ csrfCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties: { email: { type: string, format: email }, password: { type: string, minLength: 10, maxLength: 72 } }
+      responses:
+        '201': { description: Admin dibuat }
+        '409': { description: Email telah terdaftar }
+  /api/v1/auth/login:
+    post:
+      tags: [Auth]
+      summary: Login admin
+      security: [{ csrfCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [identifier, password]
+              properties: { identifier: { type: string }, password: { type: string } }
+      responses:
+        '200': { description: Login berhasil dan cookie sesi diterbitkan }
+        '401': { description: Kredensial salah }
+        '429': { description: Rate limit login }
+  /api/v1/auth/me:
+    get:
+      tags: [Auth]
+      summary: Identitas sesi admin aktif
+      security: [{ adminSession: [] }]
+      responses:
+        '200': { description: Sesi valid }
+        '401': { description: Sesi tidak ada atau tidak valid }
+  /api/v1/auth/logout:
+    post:
+      tags: [Auth]
+      summary: Hapus sesi admin
+      security: [{ adminSession: [], csrfCookie: [], csrfHeader: [] }]
+      responses:
+        '200': { description: Logout berhasil }
+  /api/v1/equipments/catalog:
+    get:
+      tags: [Equipments]
+      summary: Katalog alat tersedia untuk member
+      responses:
+        '200': { description: Alat tersedia dan referensi gerakannya }
+  /api/v1/equipments:
+    get:
+      tags: [Equipments]
+      summary: Daftar inventaris admin
+      security: [{ adminSession: [] }]
+      responses:
+        '200': { description: Daftar inventaris }
+        '401': { description: Sesi admin diperlukan }
+    post:
+      tags: [Equipments]
+      summary: Tambah alat
+      security: [{ adminSession: [], csrfCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, muscle_group]
+              properties: { name: { type: string, maxLength: 60 }, muscle_group: { type: string } }
+      responses:
+        '201': { description: Alat dibuat }
+        '409': { description: Nama alat duplikat }
+  /api/v1/equipments/import/preview:
+    post:
+      tags: [Equipments]
+      summary: Validasi dan pratinjau CSV tanpa menulis database
+      security: [{ adminSession: [], csrfCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [csv_text]
+              properties: { csv_text: { type: string, maxLength: 1048576, description: 'CSV dengan header exercise_name,muscle_group,equipment_name,description' } }
+      responses:
+        '200': { description: Jumlah baris valid/ditolak dan rincian kesalahan }
+        '400': { description: CSV/header tidak valid }
+        '401': { description: Sesi admin diperlukan }
+  /api/v1/equipments/import:
+    post:
+      tags: [Equipments]
+      summary: Impor baris CSV valid ke exercise_references
+      security: [{ adminSession: [], csrfCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [csv_text]
+              properties: { csv_text: { type: string, maxLength: 1048576 } }
+      responses:
+        '200': { description: Ringkasan baris berhasil dan ditolak }
+        '401': { description: Sesi admin diperlukan }
+        '409': { description: Konflik duplikasi saat transaksi }
+  /api/v1/workouts/recommend:
+    post:
+      tags: [Workouts]
+      summary: Minta rekomendasi latihan melalui Express
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [prompt]
+              properties: { prompt: { type: string, maxLength: 500 } }
+      responses:
+        '200': { description: Menu latihan atau status di luar topik }
+        '429': { description: Batas permintaan }
+        '503': { description: Layanan rekomendasi tidak tersedia }
+components:
+  securitySchemes:
+    adminSession: { type: apiKey, in: cookie, name: forza_admin_session }
+    csrfCookie: { type: apiKey, in: cookie, name: forza_csrf }
+    csrfHeader: { type: apiKey, in: header, name: X-CSRF-Token }

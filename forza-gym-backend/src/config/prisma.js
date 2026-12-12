@@ -1,6 +1,6 @@
 // Prisma 7 generates TypeScript into ../../generated/prisma. Run the app with
 // tsx so this CommonJS module can load the generated TypeScript client.
-const { PrismaClient } = require("../../generated/prisma/client");
+const { PrismaClient } = require('@prisma/client');
 const { PrismaPg } = require("@prisma/adapter-pg");
 const { Pool } = require("pg");
 

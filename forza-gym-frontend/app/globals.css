@@ -1559,6 +1559,10 @@ button {
   top: 18px;
   left: auto;
   right: 22px;
+  min-height: 38px;
+  width: fit-content;
+  padding: 0 14px;
+  font-size: 10px;
   max-width: calc(100% - 44px);
   white-space: nowrap;
 }

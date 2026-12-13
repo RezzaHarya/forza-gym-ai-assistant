@@ -2425,3 +2425,40 @@ h3,
     min-height: 32px;
   }
 }
+
+.profile-username-hint {
+  margin: -5px 0 0;
+  color: #9999a3;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.profile-form-error,
+.profile-form-success {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.profile-form-error {
+  color: #ff8295;
+}
+.profile-form-success {
+  color: #8de0b2;
+}
+
+@media (max-width: 650px) {
+  .login-back.button-area {
+    top: 18px;
+    left: auto;
+    right: 22px;
+    max-width: calc(100% - 44px);
+    white-space: nowrap;
+    z-index: 2;
+  }
+}
+
+/* Use Poppins consistently for text, controls, headings, and numerals. */
+html,
+body,
+body * {
+  font-family: "Poppins", sans-serif !important;
+}

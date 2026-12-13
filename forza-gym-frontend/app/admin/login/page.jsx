@@ -66,7 +66,6 @@ export default function LoginPage() {
           Kembali ke halaman member
         </Link>
         <div className="login-form-wrap">
-          <span className="eyebrow">AREA ADMIN&nbsp; / &nbsp;/admin/login</span>
           <h2>
             Selamat datang
             <br />

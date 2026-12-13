@@ -92,4 +92,41 @@ async function findAdminById(id) {
   });
 }
 
-module.exports = { verifyCredentials, registerAdmin, findAdminById };
+async function updateAdminUsername(id, username) {
+  const adminId = Number(id);
+  const normalizedUsername = username.trim().toLowerCase();
+  const existing = await prisma.admin.findFirst({
+    where: {
+      id: { not: adminId },
+      username: { equals: normalizedUsername, mode: "insensitive" },
+    },
+    select: { id: true },
+  });
+
+  if (existing) {
+    const duplicate = new Error("Username sudah digunakan. Pilih username lain.");
+    duplicate.status = 409;
+    duplicate.code = "ADMIN_USERNAME_EXISTS";
+    duplicate.expose = true;
+    throw duplicate;
+  }
+
+  try {
+    return await prisma.admin.update({
+      where: { id: adminId },
+      data: { username: normalizedUsername },
+      select: { id: true, username: true, email: true, role: true },
+    });
+  } catch (error) {
+    if (error.code === "P2002") {
+      const duplicate = new Error("Username sudah digunakan. Pilih username lain.");
+      duplicate.status = 409;
+      duplicate.code = "ADMIN_USERNAME_EXISTS";
+      duplicate.expose = true;
+      throw duplicate;
+    }
+    throw error;
+  }
+}
+
+module.exports = { verifyCredentials, registerAdmin, findAdminById, updateAdminUsername };

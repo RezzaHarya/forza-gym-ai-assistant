@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
-
 :root {
   --bg: #0f0f10;
   --surface: #19191d;
@@ -697,7 +695,6 @@ button {
   max-width: 1360px;
   padding: 21px 44px 55px;
   margin: auto;
-  font-family: Poppins, sans-serif;
 }
 .admin-breadcrumb {
   font-size: 9px;
@@ -749,17 +746,16 @@ button {
   gap: 9px;
 }
 .metric-card div span {
-  font-family: Poppins, sans-serif;
-  font-size: 12px;
+  font-size: 9px;
   color: #b9b9c1;
 }
 .metric-card div b {
-  font: 700 12px Poppins, sans-serif;
+  font: 800 23px Manrope;
 }
 .metric-card > small {
   grid-column: 2;
   color: #9999a2;
-  font-size: 10px;
+  font-size: 8px;
 }
 .metric-card.metric-note {
   display: block;
@@ -790,7 +786,7 @@ button {
   padding: 18px 17px;
 }
 .inventory-form h2 {
-  font: 600 17px Poppins, sans-serif;
+  font: 700 17px Manrope;
   margin: 10px 0 5px;
 }
 .inventory-form > p {
@@ -847,7 +843,7 @@ button {
   padding: 17px 17px 14px;
 }
 .list-heading h2 {
-  font: 600 16px Poppins, sans-serif;
+  font: 700 16px Manrope;
   margin: 0;
 }
 .list-heading span {
@@ -1452,7 +1448,7 @@ button {
     gap: 5px;
   }
   .metric-card div b {
-    font-size: 12px;
+    font-size: 20px;
   }
   .metric-card > small {
     font-size: 7px;
@@ -1764,15 +1760,6 @@ h3,
 .admin-user {
   display: block;
 }
-.admin-shell,
-.admin-shell button,
-.admin-shell input,
-.admin-shell textarea,
-.admin-shell select,
-.inventory-form h2,
-.inventory-list h2 {
-  font-family: Poppins, sans-serif;
-}
 .profile-menu {
   position: relative;
 }
@@ -1937,40 +1924,8 @@ h3,
 .account-modal {
   width: min(460px, 100%);
 }
-.profile-display-form {
-  display: grid;
-  gap: 12px;
-  margin-top: 18px;
-}
-.profile-display-form label {
-  display: grid;
-  gap: 7px;
-  color: #e8e8ec;
-  font-size: 11px;
-  font-weight: 600;
-}
-.profile-display-form label span {
-  display: inline;
-  color: #9999a3;
-  font-weight: 400;
-}
-.profile-display-form input {
-  width: 100%;
-  min-height: 43px;
-  padding: 0 12px;
-  border: 1px solid #393940;
-  border-radius: 9px;
-  outline: none;
-  background: #111114;
-  color: #f4f4f6;
-  font-size: 12px;
-}
-.profile-display-form input:focus {
-  border-color: #ff8295;
-  box-shadow: 0 0 0 3px #ff82951f;
-}
 .account-details {
-  margin: 6px 0 4px;
+  margin: 18px 0;
   border-top: 1px solid #38383f;
 }
 .account-details div {
@@ -2424,41 +2379,4 @@ h3,
   .equipment-row .delete-button {
     min-height: 32px;
   }
-}
-
-.profile-username-hint {
-  margin: -5px 0 0;
-  color: #9999a3;
-  font-size: 10px;
-  line-height: 1.5;
-}
-.profile-form-error,
-.profile-form-success {
-  margin: 0;
-  font-size: 11px;
-  line-height: 1.5;
-}
-.profile-form-error {
-  color: #ff8295;
-}
-.profile-form-success {
-  color: #8de0b2;
-}
-
-@media (max-width: 650px) {
-  .login-back.button-area {
-    top: 18px;
-    left: auto;
-    right: 22px;
-    max-width: calc(100% - 44px);
-    white-space: nowrap;
-    z-index: 2;
-  }
-}
-
-/* Use Poppins consistently for text, controls, headings, and numerals. */
-html,
-body,
-body * {
-  font-family: "Poppins", sans-serif !important;
 }

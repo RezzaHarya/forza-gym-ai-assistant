@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, CircleUserRound, LogOut, X } from "lucide-react";
-import { checkSession, updateAdminUsername } from "@/services/auth";
+import { checkSession } from "@/services/auth";
 
 export function Brand({ compact = false }) {
   return (
@@ -38,17 +38,10 @@ export function AdminHeader({ onLogout }) {
   const [profileOpen, setProfileOpen] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
   const [currentAdmin, setCurrentAdmin] = useState(null);
-  const [usernameDraft, setUsernameDraft] = useState("");
-  const [profileError, setProfileError] = useState("");
-  const [profileMessage, setProfileMessage] = useState("");
-  const [savingProfile, setSavingProfile] = useState(false);
   const profileRef = useRef(null);
 
   useEffect(() => {
-    checkSession().then((admin) => {
-      setCurrentAdmin(admin);
-      setUsernameDraft(admin?.username || "");
-    }).catch(() => {});
+    checkSession().then(setCurrentAdmin).catch(() => {});
     function closeOnOutsideClick(event) {
       if (!profileRef.current?.contains(event.target)) setProfileOpen(false);
     }
@@ -85,7 +78,7 @@ export function AdminHeader({ onLogout }) {
               <CircleUserRound size={19} />
               <span>
                 <b>ADMIN</b>
-                <small>{currentAdmin?.username || "Forza GYM"}</small>
+                <small>Forza GYM</small>
               </span>
               <ChevronDown
                 size={15}
@@ -104,9 +97,6 @@ export function AdminHeader({ onLogout }) {
                   role="menuitem"
                   onClick={() => {
                     setProfileOpen(false);
-                    setUsernameDraft(currentAdmin?.username || "");
-                    setProfileError("");
-                    setProfileMessage("");
                     setShowProfile(true);
                   }}
                 >
@@ -143,57 +133,19 @@ export function AdminHeader({ onLogout }) {
               className="modal-close"
               type="button"
               onClick={() => setShowProfile(false)}
-              aria-label="Tutup edit profil"
+              aria-label="Tutup data diri"
             >
               <X size={18} />
             </button>
             <span className="modal-icon"><CircleUserRound size={20} /></span>
-            <h2 id="account-title">Edit profil</h2>
-            <p className="account-intro">Ubah username admin. Perubahan disimpan ke akun dan database, dan username baru dapat digunakan untuk login.</p>
-            <form
-              className="profile-display-form"
-              onSubmit={async (event) => {
-                event.preventDefault();
-                setSavingProfile(true);
-                setProfileError("");
-                setProfileMessage("");
-                try {
-                  const updatedAdmin = await updateAdminUsername(usernameDraft.trim());
-                  setCurrentAdmin(updatedAdmin);
-                  setUsernameDraft(updatedAdmin.username);
-                  setProfileMessage("Username berhasil disimpan ke database.");
-                } catch (error) {
-                  setProfileError(error.response?.data?.error?.message || error.response?.data?.message || "Username gagal disimpan. Periksa koneksi, lalu coba lagi.");
-                } finally {
-                  setSavingProfile(false);
-                }
-              }}
-            >
-              <label>
-                Username untuk login
-                <input
-                  type="text"
-                  minLength={3}
-                  maxLength={40}
-                  pattern="[A-Za-z0-9][A-Za-z0-9_.-]*"
-                  required
-                  autoComplete="username"
-                  value={usernameDraft}
-                  onChange={(event) => setUsernameDraft(event.target.value)}
-                  placeholder="Masukkan username baru"
-                />
-              </label>
-              <p className="profile-username-hint">Gunakan 3–40 karakter: huruf, angka, titik, garis bawah, atau tanda hubung.</p>
-              {profileError && <p className="profile-form-error" role="alert">{profileError}</p>}
-              {profileMessage && <p className="profile-form-success" role="status">{profileMessage}</p>}
-              <dl className="account-details">
-                <div><dt>Email</dt><dd>{currentAdmin?.email || "—"}</dd></div>
-                <div><dt>Role</dt><dd>{currentAdmin?.role || "ADMIN"}</dd></div>
-              </dl>
-              <button className="button button-primary account-close" type="submit" disabled={savingProfile}>
-                {savingProfile ? "Menyimpan..." : "Simpan perubahan"}
-              </button>
-            </form>
+            <h2 id="account-title">Data akun</h2>
+            <p className="account-intro">Informasi akun administrator yang sedang digunakan.</p>
+            <dl className="account-details">
+              <div><dt>Username</dt><dd>{currentAdmin?.username || "—"}</dd></div>
+              <div><dt>Email</dt><dd>{currentAdmin?.email || "—"}</dd></div>
+              <div><dt>Role</dt><dd>{currentAdmin?.role || "ADMIN"}</dd></div>
+            </dl>
+            <button className="button button-primary account-close" type="button" onClick={() => setShowProfile(false)}>Selesai</button>
           </section>
         </div>
       )}

@@ -38,9 +38,25 @@ export function AdminHeader({ onLogout }) {
   const [profileOpen, setProfileOpen] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
   const [currentAdmin, setCurrentAdmin] = useState(null);
+  const [profileSettings, setProfileSettings] = useState({ displayName: "Forza GYM", displayEmail: "" });
+  const [profileDraft, setProfileDraft] = useState({ displayName: "Forza GYM", displayEmail: "" });
   const profileRef = useRef(null);
 
   useEffect(() => {
+    try {
+      const savedProfile = window.localStorage.getItem("forza-admin-profile-display");
+      if (savedProfile) {
+        const parsedProfile = JSON.parse(savedProfile);
+        const nextProfile = {
+          displayName: typeof parsedProfile.displayName === "string" ? parsedProfile.displayName : "Forza GYM",
+          displayEmail: typeof parsedProfile.displayEmail === "string" ? parsedProfile.displayEmail : "",
+        };
+        setProfileSettings(nextProfile);
+        setProfileDraft(nextProfile);
+      }
+    } catch {
+      // Ignore invalid or unavailable local browser storage.
+    }
     checkSession().then(setCurrentAdmin).catch(() => {});
     function closeOnOutsideClick(event) {
       if (!profileRef.current?.contains(event.target)) setProfileOpen(false);
@@ -78,7 +94,7 @@ export function AdminHeader({ onLogout }) {
               <CircleUserRound size={19} />
               <span>
                 <b>ADMIN</b>
-                <small>Forza GYM</small>
+                  <small>{profileSettings.displayName || "Forza GYM"}</small>
               </span>
               <ChevronDown
                 size={15}
@@ -89,7 +105,7 @@ export function AdminHeader({ onLogout }) {
               <div className="profile-dropdown" role="menu">
                 <div className="profile-summary">
                   <b>{currentAdmin?.username || "Admin"}</b>
-                  <span>{currentAdmin?.email || "Akun admin"}</span>
+                  <span>{profileSettings.displayEmail || currentAdmin?.email || "Akun admin"}</span>
                   <small>Role: {currentAdmin?.role || "ADMIN"}</small>
                 </div>
                 <button
@@ -97,6 +113,10 @@ export function AdminHeader({ onLogout }) {
                   role="menuitem"
                   onClick={() => {
                     setProfileOpen(false);
+                    setProfileDraft({
+                      displayName: profileSettings.displayName || "Forza GYM",
+                      displayEmail: profileSettings.displayEmail || currentAdmin?.email || "",
+                    });
                     setShowProfile(true);
                   }}
                 >
@@ -138,14 +158,51 @@ export function AdminHeader({ onLogout }) {
               <X size={18} />
             </button>
             <span className="modal-icon"><CircleUserRound size={20} /></span>
-            <h2 id="account-title">Data akun</h2>
-            <p className="account-intro">Informasi akun administrator yang sedang digunakan.</p>
-            <dl className="account-details">
-              <div><dt>Username</dt><dd>{currentAdmin?.username || "—"}</dd></div>
-              <div><dt>Email</dt><dd>{currentAdmin?.email || "—"}</dd></div>
-              <div><dt>Role</dt><dd>{currentAdmin?.role || "ADMIN"}</dd></div>
-            </dl>
-            <button className="button button-primary account-close" type="button" onClick={() => setShowProfile(false)}>Selesai</button>
+            <h2 id="account-title">Edit profil</h2>
+            <p className="account-intro">Atur tampilan profil di browser ini. Perubahan tidak mengubah akun login atau database.</p>
+            <form
+              className="profile-display-form"
+              onSubmit={(event) => {
+                event.preventDefault();
+                const nextProfile = {
+                  displayName: profileDraft.displayName.trim() || "Forza GYM",
+                  displayEmail: profileDraft.displayEmail.trim(),
+                };
+                setProfileSettings(nextProfile);
+                try {
+                  window.localStorage.setItem("forza-admin-profile-display", JSON.stringify(nextProfile));
+                } catch {
+                  // The profile remains usable for this session if storage is unavailable.
+                }
+                setShowProfile(false);
+              }}
+            >
+              <label>
+                Nama tampilan
+                <input
+                  type="text"
+                  maxLength={60}
+                  value={profileDraft.displayName}
+                  onChange={(event) => setProfileDraft((draft) => ({ ...draft, displayName: event.target.value }))}
+                  placeholder="Contoh: Forza GYM"
+                />
+              </label>
+              <label>
+                Email tampilan <span>(tidak mengubah email login)</span>
+                <input
+                  type="email"
+                  maxLength={254}
+                  value={profileDraft.displayEmail}
+                  onChange={(event) => setProfileDraft((draft) => ({ ...draft, displayEmail: event.target.value }))}
+                  placeholder={currentAdmin?.email || "Email yang ditampilkan"}
+                />
+              </label>
+              <dl className="account-details">
+                <div><dt>Username</dt><dd>{currentAdmin?.username || "—"}</dd></div>
+                <div><dt>Role</dt><dd>{currentAdmin?.role || "ADMIN"}</dd></div>
+              </dl>
+              <button className="button button-primary account-close" type="submit">Simpan tampilan profil</button>
+            </form>
           </section>
         </div>
       )}

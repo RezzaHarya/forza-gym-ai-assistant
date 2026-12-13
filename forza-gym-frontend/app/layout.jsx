@@ -1,7 +1,7 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Forza GYM - Asisten Latihan",
+  title: "Forza GYM - Admin",
   description: "Asisten latihan Forza GYM",
 };
 

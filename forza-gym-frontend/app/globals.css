@@ -1937,8 +1937,40 @@ h3,
 .account-modal {
   width: min(460px, 100%);
 }
+.profile-display-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+.profile-display-form label {
+  display: grid;
+  gap: 7px;
+  color: #e8e8ec;
+  font-size: 11px;
+  font-weight: 600;
+}
+.profile-display-form label span {
+  display: inline;
+  color: #9999a3;
+  font-weight: 400;
+}
+.profile-display-form input {
+  width: 100%;
+  min-height: 43px;
+  padding: 0 12px;
+  border: 1px solid #393940;
+  border-radius: 9px;
+  outline: none;
+  background: #111114;
+  color: #f4f4f6;
+  font-size: 12px;
+}
+.profile-display-form input:focus {
+  border-color: #ff8295;
+  box-shadow: 0 0 0 3px #ff82951f;
+}
 .account-details {
-  margin: 18px 0;
+  margin: 6px 0 4px;
   border-top: 1px solid #38383f;
 }
 .account-details div {

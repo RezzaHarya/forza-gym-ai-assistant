@@ -1059,6 +1059,39 @@ button {
   display: grid;
   grid-template-columns: 1fr 1fr;
 }
+.login-header {
+  height: 68px;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    backdrop-filter 0.2s ease;
+}
+.login-header.is-scrolled {
+  border-color: var(--border);
+  background: rgba(16, 16, 18, 0.96);
+  backdrop-filter: blur(14px);
+}
+.login-header-inner {
+  width: min(100%, 1360px);
+  height: 100%;
+  padding: 0 44px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.login-header-back.button-area {
+  min-height: 38px;
+  padding: 0 15px;
+  font-size: 11px;
+  white-space: nowrap;
+}
 .login-visual {
   min-height: 100vh;
   position: relative;
@@ -1066,7 +1099,7 @@ button {
   background:
     linear-gradient(0deg, #09090bee, #09090b3b 68%, #09090b66),
     url("/gym-hero.png") center 35% / cover;
-  padding: 35px 7%;
+  padding: 105px 7% 35px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1080,20 +1113,17 @@ button {
     repeating-linear-gradient(90deg, transparent 0 69px, #fff1 70px);
   opacity: 0.23;
 }
-.login-visual-top,
 .login-visual-bottom,
 .login-visual > small {
   position: relative;
   z-index: 1;
 }
-.login-visual-top {
-  display: grid;
-  gap: 23px;
-  justify-items: start;
-}
-.login-visual-top > span {
+.login-visual-kicker {
+  display: block;
+  color: #ff8295;
   font-size: 9px;
-  letter-spacing: 0.09em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
 }
 .login-visual-bottom h1 {
   font: 800 clamp(40px, 5vw, 68px)/0.98 Manrope;
@@ -1140,16 +1170,6 @@ button {
   padding: 60px 9%;
   overflow: hidden;
 }
-.login-back {
-  position: absolute;
-  top: 30px;
-  right: 9%;
-  font-size: 10px;
-  color: #aaaab3;
-}
-.login-back:hover {
-  color: #fff;
-}
 .button-area {
   min-height: 44px;
   padding: 0 18px;
@@ -1186,10 +1206,6 @@ button {
 .button-area:focus-visible {
   outline: 2px solid #ff7588;
   outline-offset: 3px;
-}
-.login-back.button-area {
-  width: fit-content;
-  top: 24px;
 }
 .login-form-wrap {
   width: min(100%, 470px);
@@ -1248,10 +1264,14 @@ button {
   line-height: 1.6;
   margin: 0;
 }
-.login-foot {
-  position: absolute;
-  bottom: 32px;
-  left: 9%;
+.site-footer.login-site-footer {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+.login-site-footer > small {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.05em;
 }
 .login-deco {
   position: absolute;
@@ -1512,21 +1532,31 @@ button {
     grid-template-columns: 1fr;
     min-height: 100vh;
   }
+  .login-header {
+    height: 60px;
+  }
+  .login-header-inner {
+    padding: 0 18px;
+    gap: 10px;
+  }
+  .login-header .brand-wordmark strong {
+    font-size: 13px;
+  }
+  .login-header-back.button-area {
+    min-height: 36px;
+    padding: 0 11px;
+    font-size: 9px;
+  }
   .login-visual {
-    min-height: 210px;
-    padding: 18px 22px 21px;
+    min-height: 320px;
+    padding: 82px 22px 22px;
     justify-content: space-between;
   }
-  .login-visual-top {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .login-visual-top > span {
-    font-size: 8px;
-  }
   .login-visual-bottom {
-    margin-top: 25px;
+    margin-top: 0;
+  }
+  .login-visual-kicker {
+    font-size: 8px;
   }
   .login-visual-bottom .red-rule {
     margin-top: 0;
@@ -1546,36 +1576,16 @@ button {
     inset: 0 0 0 45%;
   }
   .login-form-side {
-    min-height: calc(100vh - 210px);
-    padding: 55px 22px 72px;
+    min-height: calc(100vh - 320px);
+    padding: 38px 22px 44px;
     justify-content: flex-start;
   }
-  .login-back {
-    top: 18px;
-    left: 22px;
-    right: auto;
-  }
-.login-back.button-area {
-  top: 18px;
-  left: auto;
-  right: 22px;
-  min-height: 38px;
-  width: fit-content;
-  padding: 0 14px;
-  font-size: 10px;
-  max-width: calc(100% - 44px);
-  white-space: nowrap;
-}
   .login-form-wrap h2 {
     font-size: 29px;
     margin-top: 16px;
   }
   .login-form-wrap > p {
     margin-bottom: 24px;
-  }
-  .login-foot {
-    left: 22px;
-    bottom: 22px;
   }
   .login-deco {
     display: none;

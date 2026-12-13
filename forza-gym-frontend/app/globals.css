@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+
 :root {
   --bg: #0f0f10;
   --surface: #19191d;
@@ -695,6 +697,7 @@ button {
   max-width: 1360px;
   padding: 21px 44px 55px;
   margin: auto;
+  font-family: Poppins, sans-serif;
 }
 .admin-breadcrumb {
   font-size: 9px;
@@ -746,16 +749,17 @@ button {
   gap: 9px;
 }
 .metric-card div span {
-  font-size: 9px;
+  font-family: Poppins, sans-serif;
+  font-size: 12px;
   color: #b9b9c1;
 }
 .metric-card div b {
-  font: 800 23px Manrope;
+  font: 700 12px Poppins, sans-serif;
 }
 .metric-card > small {
   grid-column: 2;
   color: #9999a2;
-  font-size: 8px;
+  font-size: 10px;
 }
 .metric-card.metric-note {
   display: block;
@@ -786,7 +790,7 @@ button {
   padding: 18px 17px;
 }
 .inventory-form h2 {
-  font: 700 17px Manrope;
+  font: 600 17px Poppins, sans-serif;
   margin: 10px 0 5px;
 }
 .inventory-form > p {
@@ -843,7 +847,7 @@ button {
   padding: 17px 17px 14px;
 }
 .list-heading h2 {
-  font: 700 16px Manrope;
+  font: 600 16px Poppins, sans-serif;
   margin: 0;
 }
 .list-heading span {
@@ -1448,7 +1452,7 @@ button {
     gap: 5px;
   }
   .metric-card div b {
-    font-size: 20px;
+    font-size: 12px;
   }
   .metric-card > small {
     font-size: 7px;
@@ -1759,6 +1763,15 @@ h3,
 
 .admin-user {
   display: block;
+}
+.admin-shell,
+.admin-shell button,
+.admin-shell input,
+.admin-shell textarea,
+.admin-shell select,
+.inventory-form h2,
+.inventory-list h2 {
+  font-family: Poppins, sans-serif;
 }
 .profile-menu {
   position: relative;

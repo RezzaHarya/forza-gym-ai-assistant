@@ -248,9 +248,6 @@ export default function InventoryPage() {
     <>
       <AdminHeader onLogout={onLogout} />
       <main className="admin-shell">
-        <div className="admin-breadcrumb">
-          WORKSPACE ADMIN&nbsp; / &nbsp;/admin/alat
-        </div>
         <div className="admin-title-row">
           <div>
             <h1>Inventaris alat</h1>

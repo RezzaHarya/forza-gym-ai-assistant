@@ -1557,8 +1557,10 @@ button {
   }
 .login-back.button-area {
   top: 18px;
-  left: 22px;
-  right: auto;
+  left: auto;
+  right: 22px;
+  max-width: calc(100% - 44px);
+  white-space: nowrap;
 }
   .login-form-wrap h2 {
     font-size: 29px;

@@ -38,10 +38,21 @@ export function AdminHeader({ onLogout }) {
   const [profileOpen, setProfileOpen] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
   const [currentAdmin, setCurrentAdmin] = useState(null);
+  const [profileDisplay, setProfileDisplay] = useState({});
+  const [profileDraft, setProfileDraft] = useState({ displayName: "", displayUsername: "", displayEmail: "" });
+  const [profileSaved, setProfileSaved] = useState(false);
   const profileRef = useRef(null);
 
   useEffect(() => {
-    checkSession().then(setCurrentAdmin).catch(() => {});
+    checkSession().then((admin) => {
+      setCurrentAdmin(admin);
+      try {
+        const saved = JSON.parse(localStorage.getItem(`forza-admin-profile-${admin.id}`) || "{}");
+        setProfileDisplay(saved);
+      } catch {
+        setProfileDisplay({});
+      }
+    }).catch(() => {});
     function closeOnOutsideClick(event) {
       if (!profileRef.current?.contains(event.target)) setProfileOpen(false);
     }
@@ -78,7 +89,7 @@ export function AdminHeader({ onLogout }) {
               <CircleUserRound size={19} />
               <span>
                 <b>ADMIN</b>
-                <small>Forza GYM</small>
+                <small>{profileDisplay.displayUsername || currentAdmin?.username || "Forza GYM"}</small>
               </span>
               <ChevronDown
                 size={15}
@@ -88,8 +99,9 @@ export function AdminHeader({ onLogout }) {
             {profileOpen && (
               <div className="profile-dropdown" role="menu">
                 <div className="profile-summary">
-                  <b>{currentAdmin?.username || "Admin"}</b>
-                  <span>{currentAdmin?.email || "Akun admin"}</span>
+                  <b>{profileDisplay.displayName || currentAdmin?.username || "Admin"}</b>
+                  <span>{profileDisplay.displayEmail || currentAdmin?.email || "Akun admin"}</span>
+                  <small>Username: {profileDisplay.displayUsername || currentAdmin?.username || "—"}</small>
                   <small>Role: {currentAdmin?.role || "ADMIN"}</small>
                 </div>
                 <button
@@ -97,10 +109,16 @@ export function AdminHeader({ onLogout }) {
                   role="menuitem"
                   onClick={() => {
                     setProfileOpen(false);
+                    setProfileDraft({
+                      displayName: profileDisplay.displayName || currentAdmin?.username || "",
+                      displayUsername: profileDisplay.displayUsername || currentAdmin?.username || "",
+                      displayEmail: profileDisplay.displayEmail || currentAdmin?.email || "",
+                    });
+                    setProfileSaved(false);
                     setShowProfile(true);
                   }}
                 >
-                  Lihat data diri
+                  Edit profil
                 </button>
                 <button
                   type="button"
@@ -138,14 +156,28 @@ export function AdminHeader({ onLogout }) {
               <X size={18} />
             </button>
             <span className="modal-icon"><CircleUserRound size={20} /></span>
-            <h2 id="account-title">Data akun</h2>
-            <p className="account-intro">Informasi akun administrator yang sedang digunakan.</p>
-            <dl className="account-details">
-              <div><dt>Username</dt><dd>{currentAdmin?.username || "—"}</dd></div>
-              <div><dt>Email</dt><dd>{currentAdmin?.email || "—"}</dd></div>
-              <div><dt>Role</dt><dd>{currentAdmin?.role || "ADMIN"}</dd></div>
-            </dl>
-            <button className="button button-primary account-close" type="button" onClick={() => setShowProfile(false)}>Selesai</button>
+            <h2 id="account-title">Edit profil</h2>
+            <p className="account-intro">Ubah nama, username, dan email yang tampil di profil pada browser ini. Data login dan database tidak berubah.</p>
+            <form className="profile-display-form" onSubmit={(event) => {
+              event.preventDefault();
+              const nextProfile = {
+                displayName: profileDraft.displayName.trim(),
+                displayUsername: profileDraft.displayUsername.trim(),
+                displayEmail: profileDraft.displayEmail.trim(),
+              };
+              localStorage.setItem(`forza-admin-profile-${currentAdmin?.id || "current"}`, JSON.stringify(nextProfile));
+              setProfileDisplay(nextProfile);
+              setProfileSaved(true);
+            }}>
+              <label>Nama tampilan<input required maxLength={60} value={profileDraft.displayName} onChange={(event) => setProfileDraft({ ...profileDraft, displayName: event.target.value })} /></label>
+              <label>Username tampilan<input required maxLength={40} value={profileDraft.displayUsername} onChange={(event) => setProfileDraft({ ...profileDraft, displayUsername: event.target.value })} /></label>
+              <label>Email tampilan<input type="email" required maxLength={120} value={profileDraft.displayEmail} onChange={(event) => setProfileDraft({ ...profileDraft, displayEmail: event.target.value })} /></label>
+              <dl className="account-details">
+                <div><dt>Role akun</dt><dd>{currentAdmin?.role || "ADMIN"}</dd></div>
+              </dl>
+              {profileSaved && <p className="profile-form-success" role="status">Profil tampilan tersimpan di browser ini.</p>}
+              <button className="button button-primary account-close" type="submit">Simpan profil</button>
+            </form>
           </section>
         </div>
       )}

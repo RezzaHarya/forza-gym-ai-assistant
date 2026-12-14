@@ -2512,11 +2512,73 @@ body * {
   background:
     linear-gradient(90deg, #111114f5 0%, #111114d9 48%, #11111475 100%),
     url("/gym-hero.png") center 42% / cover;
+  isolation: isolate;
+  --pointer-x: 0;
+  --pointer-y: 0;
+  --spot-x: 70%;
+  --spot-y: 48%;
+}
+.landing-hero-light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.32;
+  background: radial-gradient(
+    420px circle at var(--spot-x) var(--spot-y),
+    #ff506a42,
+    transparent 72%
+  );
+  transition: opacity 240ms ease;
+}
+.landing-hero.is-pointer-active .landing-hero-light {
+  opacity: 0.85;
+}
+.landing-silhouette {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: clamp(20px, 7vw, 100px);
+  width: min(38%, 440px);
+  min-width: 260px;
+  aspect-ratio: 1.08;
+  opacity: 0.45;
+  pointer-events: none;
+  transform: translate3d(
+      calc(var(--pointer-x) * -13px),
+      calc(-50% + var(--pointer-y) * -9px),
+      0
+    )
+    rotateY(calc(var(--pointer-x) * 7deg));
+  transform-style: preserve-3d;
+  transition:
+    transform 360ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 300ms ease,
+    filter 300ms ease;
+  filter: drop-shadow(0 15px 38px #e3335520);
+  animation: landing-athlete-float 6s ease-in-out infinite;
+}
+.landing-silhouette svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.landing-hero.is-pointer-active .landing-silhouette {
+  opacity: 0.72;
+  filter: drop-shadow(0 12px 46px #e3335552);
+}
+.silhouette-glow {
+  opacity: 0.24;
+  transition: opacity 320ms ease;
+}
+.landing-hero.is-pointer-active .silhouette-glow {
+  opacity: 0.7;
 }
 .landing-hero-copy {
   max-width: 680px;
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 .landing-eyebrow {
   display: inline-flex;
@@ -2638,6 +2700,15 @@ body * {
 .landing-shell > .site-footer {
   margin: 42px -44px 0;
 }
+@keyframes landing-athlete-float {
+  0%,
+  100% {
+    margin-top: 0;
+  }
+  50% {
+    margin-top: -7px;
+  }
+}
 @media (max-width: 900px) {
   .landing-shell {
     padding-left: 24px;
@@ -2645,6 +2716,12 @@ body * {
   }
   .landing-hero {
     padding: 36px;
+  }
+  .landing-silhouette {
+    right: 2%;
+    width: 43%;
+    min-width: 220px;
+    opacity: 0.34;
   }
   .landing-shell > .site-footer {
     margin-right: -24px;
@@ -2660,6 +2737,18 @@ body * {
     padding: 28px 22px;
     border-radius: 16px;
     background-position: 58% center;
+  }
+  .landing-silhouette {
+    top: 54%;
+    right: -54px;
+    width: 72%;
+    min-width: 240px;
+    opacity: 0.26;
+    transform: translate3d(0, -50%, 0);
+    animation-duration: 7s;
+  }
+  .landing-hero.is-pointer-active .landing-silhouette {
+    opacity: 0.3;
   }
   .landing-hero h1 {
     font-size: 32px;
@@ -2694,5 +2783,16 @@ body * {
   .landing-shell > .site-footer {
     margin: 30px -16px 0;
     padding: 15px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-silhouette {
+    animation: none;
+    transition: none;
+    transform: translate3d(0, -50%, 0);
+  }
+  .landing-hero-light,
+  .silhouette-glow {
+    transition: none;
   }
 }

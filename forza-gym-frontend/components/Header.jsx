@@ -8,9 +8,9 @@ import { checkSession } from "@/services/auth";
 export function Brand({ compact = false }) {
   return (
     <Link
-      href="/latihan"
+      href="/"
       className={`brand ${compact ? "brand-compact" : ""}`}
-      aria-label="Forza GYM — halaman latihan"
+      aria-label="Forza GYM — halaman utama"
     >
       <span className="brand-wordmark">
         <strong>FORZA</strong>

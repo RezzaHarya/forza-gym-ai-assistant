@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, Dumbbell, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Dumbbell, ShieldCheck } from "lucide-react";
 import { PublicHeader } from "@/components/Header";
+import InteractiveLandingHero from "@/components/InteractiveLandingHero";
 import SiteFooter from "@/components/SiteFooter";
 
 const areas = [
@@ -31,22 +32,7 @@ export default function Home() {
     <>
       <PublicHeader landing />
       <main className="landing-shell">
-        <section className="landing-hero" aria-labelledby="landing-title">
-          <div className="landing-hero-copy">
-            <span className="landing-eyebrow">
-              <Sparkles size={14} aria-hidden="true" /> FORZA GYM · ASISTEN LATIHAN
-            </span>
-            <h1 id="landing-title">
-              Latihan lebih terarah,
-              <br />
-              mulai dari sini.
-            </h1>
-            <p>
-              Pilih area yang sesuai untuk melihat rekomendasi latihan atau
-              mengelola inventaris gym.
-            </p>
-          </div>
-        </section>
+        <InteractiveLandingHero />
 
         <section className="landing-area-section" aria-labelledby="area-title">
           <div className="landing-section-heading">

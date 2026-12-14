@@ -345,6 +345,7 @@ button {
   min-height: 300px;
   display: flex;
   flex-direction: column;
+  align-self: start;
 }
 .prompt-card h2,
 .guide-card h2,
@@ -473,7 +474,7 @@ button {
 }
 .submit-workout {
   width: 100%;
-  margin-top: auto;
+  margin-top: 0;
 }
 .guide-card {
   min-height: 300px;

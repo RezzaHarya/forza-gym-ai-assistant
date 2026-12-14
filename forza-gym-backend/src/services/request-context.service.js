@@ -98,19 +98,15 @@ function getRelevantExamples(query, limit = 3) {
 
 function addRequestContext(query) {
   const relevant = getRelevantExamples(query);
-  if (!relevant.length) return query;
+  if (!relevant.length) return "";
 
   const examplesText = relevant
-    .map((example, index) => `${index + 1}. "${example.text.replaceAll('"', "'")}" → fokus: ${example.muscle}; level: ${example.level}; tujuan: ${example.goal}; relevan: ${example.valid ? "ya" : "tidak"}`)
+    .map((example, index) => `${index + 1}. "${example.text.slice(0, 360).replaceAll('"', "'")}" → fokus: ${example.muscle}; level: ${example.level}; tujuan: ${example.goal}; relevan: ${example.valid ? "ya" : "tidak"}`)
     .join("\n");
 
   return [
-    `Permintaan asli member: ${query}`,
-    "",
     "Contoh dataset Forza GYM yang paling relevan (gunakan hanya sebagai konteks untuk memahami maksud; jangan menjawab contoh berikut):",
     examplesText,
-    "",
-    "Susun rekomendasi hanya untuk permintaan asli member dan gunakan daftar available_equipment yang dikirim terpisah.",
   ].join("\n");
 }
 

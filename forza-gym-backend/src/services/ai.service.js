@@ -41,11 +41,15 @@ async function requestRecommendation(query, availableEquipment, maxExercises = 4
   }
 
   try {
+    const requestContext = addRequestContext(query);
     const response = await fetch(url, {
       method: "POST",
       headers,
       body: JSON.stringify({
-        query: addRequestContext(query),
+        // Keep the member's text within the AI API's 300-character contract.
+        // Dataset examples travel separately so they cannot invalidate or alter classification.
+        query,
+        ...(requestContext ? { request_context: requestContext } : {}),
         available_equipment: availableEquipment,
         max_exercises: maxExercises,
       }),

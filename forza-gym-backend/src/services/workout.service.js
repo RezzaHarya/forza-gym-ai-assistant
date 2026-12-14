@@ -211,6 +211,7 @@ async function recommend(prompt) {
   }
 
   const recommendedData = value.data;
+  recommendedData.cleaned_query = prompt.trim();
   recommendedData.exercises = selectCuratedReferences(
     recommendedData.muscle_group,
     exerciseReferences,

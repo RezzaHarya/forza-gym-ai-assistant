@@ -6,6 +6,7 @@ const DEFAULT_ERROR_MESSAGES = {
   502: "Layanan AI gagal menghubungi model.",
   504: "Layanan AI melewati batas waktu.",
 };
+const { addRequestContext } = require("./request-context.service");
 
 function upstreamError(status, code, message, details = null) {
   const error = new Error(message);
@@ -44,7 +45,7 @@ async function requestRecommendation(query, availableEquipment, maxExercises = 4
       method: "POST",
       headers,
       body: JSON.stringify({
-        query,
+        query: addRequestContext(query),
         available_equipment: availableEquipment,
         max_exercises: maxExercises,
       }),

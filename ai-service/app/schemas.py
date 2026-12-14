@@ -59,6 +59,7 @@ class RecommendWorkoutRequest(BaseModel):
         ],
     )
     max_exercises: int = Field(default=4, ge=1, le=8, example=4)
+    request_context: Optional[str] = Field(default=None, max_length=3000)
 
 
 class ExerciseRecommendation(BaseModel):

@@ -154,6 +154,7 @@ def recommend_workout(
             muscle_group=cls_result.muscle_group,
             available_equipment=payload.available_equipment,
             max_exercises=payload.max_exercises,
+            request_context=payload.request_context,
         )
     except RecommendationError as err:
         return _error(err.status_code, err.code, err.message)

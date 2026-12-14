@@ -2487,3 +2487,212 @@ body * {
     min-height: 32px;
   }
 }
+
+/* Landing page: portal pilihan member/admin. */
+.landing-shell,
+.landing-shell *,
+.landing-site-topbar,
+.landing-site-topbar * {
+  font-family: Poppins, sans-serif !important;
+}
+.landing-shell {
+  width: min(100%, 1360px);
+  margin: 0 auto;
+  padding: 36px 44px 0;
+}
+.landing-hero {
+  min-height: 310px;
+  padding: 42px 48px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #373039;
+  border-radius: 20px;
+  background:
+    linear-gradient(90deg, #111114f5 0%, #111114d9 48%, #11111475 100%),
+    url("/gym-hero.png") center 42% / cover;
+}
+.landing-hero-copy {
+  max-width: 680px;
+  position: relative;
+  z-index: 1;
+}
+.landing-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ff8295;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.landing-hero h1 {
+  margin: 16px 0 12px;
+  font-size: clamp(34px, 4.2vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+.landing-hero p {
+  max-width: 520px;
+  margin: 0;
+  color: #c1bdc3;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.landing-area-section {
+  padding: 40px 0 0;
+}
+.landing-section-heading {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.landing-section-heading h2 {
+  margin: 8px 0 0;
+  font-size: 22px;
+  line-height: 1.35;
+}
+.landing-section-heading > p {
+  margin: 0 0 3px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.landing-area-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.landing-area-card {
+  min-height: 250px;
+  padding: 25px 27px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid #323239;
+  border-radius: 17px;
+  background: var(--surface);
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+.landing-area-card:hover {
+  transform: translateY(-3px);
+  border-color: #76404b;
+  background: #1d1b20;
+}
+.landing-area-card:focus-visible {
+  outline: 2px solid #ff7588;
+  outline-offset: 3px;
+}
+.landing-area-icon {
+  width: 46px;
+  height: 46px;
+  margin-bottom: 18px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #57313a;
+  border-radius: 13px;
+  background: #2a191f;
+  color: #ff8295;
+}
+.landing-area-label {
+  color: #ff8295;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.landing-area-title {
+  margin-top: 5px;
+  font-size: 21px;
+  font-weight: 700;
+}
+.landing-area-description {
+  max-width: 470px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.landing-area-action {
+  margin-top: auto;
+  padding-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ff8295;
+  font-size: 12px;
+  font-weight: 700;
+}
+.admin-choice .landing-area-icon {
+  color: #e4c2c8;
+  border-color: #4d3b42;
+  background: #211d21;
+}
+.admin-choice .landing-area-action {
+  color: #f0c1c9;
+}
+.landing-shell > .site-footer {
+  margin: 42px -44px 0;
+}
+@media (max-width: 900px) {
+  .landing-shell {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .landing-hero {
+    padding: 36px;
+  }
+  .landing-shell > .site-footer {
+    margin-right: -24px;
+    margin-left: -24px;
+  }
+}
+@media (max-width: 650px) {
+  .landing-shell {
+    padding: 20px 16px 0;
+  }
+  .landing-hero {
+    min-height: 270px;
+    padding: 28px 22px;
+    border-radius: 16px;
+    background-position: 58% center;
+  }
+  .landing-hero h1 {
+    font-size: 32px;
+  }
+  .landing-hero p {
+    font-size: 12px;
+  }
+  .landing-area-section {
+    padding-top: 30px;
+  }
+  .landing-section-heading {
+    margin-bottom: 16px;
+    display: block;
+  }
+  .landing-section-heading h2 {
+    font-size: 19px;
+  }
+  .landing-section-heading > p {
+    margin-top: 6px;
+  }
+  .landing-area-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .landing-area-card {
+    min-height: 220px;
+    padding: 21px;
+  }
+  .landing-area-title {
+    font-size: 19px;
+  }
+  .landing-shell > .site-footer {
+    margin: 30px -16px 0;
+    padding: 15px 16px;
+  }
+}

@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, CircleUserRound, LogOut, X } from "lucide-react";
@@ -18,16 +20,16 @@ export function Brand({ compact = false }) {
   );
 }
 
-export function PublicHeader() {
+export function PublicHeader({ landing = false }) {
   return (
-    <header className="topbar">
+    <header className={`topbar${landing ? " landing-site-topbar" : ""}`}>
       <div className="topbar-inner">
         <Brand />
         <span className="topbar-divider" aria-hidden="true" />
         <span className="topbar-title">Asisten latihan</span>
 
         <nav className="topbar-nav" aria-label="Navigasi utama">
-          <span className="new-member">MEMBER </span>
+          <span className="new-member">{landing ? "PILIH AREA" : "MEMBER"}</span>
         </nav>
       </div>
     </header>

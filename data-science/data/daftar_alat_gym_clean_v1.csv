@@ -21,6 +21,6 @@ no,foto,nama_alat,kegunaan,keterangan,jumlah,kategori_equipment,target_otot_utam
 20,/assets/picture/leg-press.png,Leg Press,Melatih otot kaki dengan beban dorong,45 degree,1,machine,quadriceps
 21,/assets/picture/belt-squat.png,Belt Squat,Melatih otot kaki tanpa beban di punggung,-,1,machine,quadriceps
 22,/assets/picture/shoulder-press.png,Shoulder Press,Melatih otot bahu dan trisep,-,1,machine,shoulders
-23,/assets/picture/seated-cable-row.png,Seated Cable Row,Melatih otot punggung tengah dan bisep,-,1,cable,middle back
+23,/assets/picture/seated-cable-row.png,Seated Cable Row,Melatih otot punggung tengah dan bisep,-,1,cable,lats
 24,/assets/picture/cable-pulley.png,Cable Pulley,Melatih berbagai otot dengan tarikan kabel,-,2,cable,full_body
 25,/assets/picture/bicep-curl-machine.png,Bicep Curl Machine,Melatih otot bisep,-,1,machine,biceps

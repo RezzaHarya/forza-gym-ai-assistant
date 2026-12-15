@@ -15,14 +15,7 @@ function googleClient() {
 }
 
 function frontendUrl(path) {
-  const origin = (
-    process.env.SSO_FRONTEND_URL ||
-    process.env.FRONTEND_URL ||
-    process.env.FRONTEND_ORIGIN ||
-    "http://localhost:3000"
-  )
-    .split(",")[0]
-    .trim();
+  const origin = (process.env.SSO_FRONTEND_URL || "https://asisten-latihan.vercel.app").trim();
   return new URL(path, origin).toString();
 }
 

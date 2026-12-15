@@ -42,4 +42,11 @@ async function findAdminById(id) {
   });
 }
 
-module.exports = { verifyCredentials, findAdminById };
+async function findAdminByEmail(email) {
+  return prisma.admin.findFirst({
+    where: { email: { equals: email.trim(), mode: "insensitive" } },
+    select: { id: true, username: true, email: true, role: true },
+  });
+}
+
+module.exports = { verifyCredentials, findAdminById, findAdminByEmail };

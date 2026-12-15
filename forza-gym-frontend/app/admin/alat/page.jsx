@@ -332,14 +332,14 @@ export default function InventoryPage() {
         <section className="csv-import-panel" aria-labelledby="csv-import-title">
           <div className="csv-import-copy">
             <span className="eyebrow">REFERENSI GERAKAN</span>
-            <h2 id="csv-import-title">Impor CSV</h2>
-            <p>Pilih file CSV dari tim Data Science. File harus memiliki header <code>exercise_name,muscle_group,equipment_name,description</code>.</p>
+            <h2 id="csv-import-title">Impor daftar gerakan</h2>
+            <p>Daftar ini menghubungkan gerakan dengan otot dan alat yang digunakan. File biasanya disiapkan tim data; Anda cukup memilih file, memeriksa isinya, lalu mengimpor.</p>
           </div>
           <div className="csv-import-controls">
-            <label className="button button-secondary csv-file-button" htmlFor="exercise-csv"><Upload size={15}/> {csvName || "Pilih file CSV"}</label>
+            <label className="button button-secondary csv-file-button" htmlFor="exercise-csv"><Upload size={15}/> {csvName || "Pilih file dari tim data"}</label>
             <input className="visually-hidden" id="exercise-csv" type="file" accept=".csv,text/csv" onChange={onCsvFile}/>
-            <button className="button button-secondary" type="button" disabled={!csvText || csvLoading} onClick={makeCsvPreview}>{csvLoading ? "Memeriksa..." : "Pratinjau"}</button>
-            <a className="csv-template-link" href="data:text/csv;charset=utf-8,exercise_name%2Cmuscle_group%2Cequipment_name%2Cdescription%0A" download="template-exercise-references.csv">Unduh template CSV</a>
+            <button className="button button-secondary" type="button" disabled={!csvText || csvLoading} onClick={makeCsvPreview}>{csvLoading ? "Memeriksa..." : "Periksa isi file"}</button>
+            <a className="csv-template-link" href="data:text/csv;charset=utf-8,exercise_name%2Cmuscle_group%2Cequipment_name%2Cdescription%0A" download="template-exercise-references.csv">Unduh format untuk tim data</a>
           </div>
           {csvError && <p className="form-error" role="alert">{csvError}</p>}
           {csvPreview && <div className="csv-preview" aria-live="polite">

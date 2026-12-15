@@ -6,8 +6,26 @@ function duplicateError() { const error = new Error("Nama alat sudah terdaftar."
 function missingError() { const error = new Error("Alat tidak ditemukan."); error.status = 404; error.code = "EQUIPMENT_NOT_FOUND"; return error; }
 
 async function listEquipments() {
-  const data = await prisma.equipment.findMany({ select: equipmentSelect, orderBy: { name: "asc" } });
-  return data.map(({ muscleGroup, isAvailable, ...item }) => ({ ...item, muscle_group: muscleGroup, is_available: isAvailable }));
+  const data = await prisma.equipment.findMany({
+    select: {
+      ...equipmentSelect,
+      exerciseReferences: {
+        select: { id: true, exerciseName: true, muscleGroup: true, description: true },
+        orderBy: { exerciseName: "asc" },
+      },
+    },
+    orderBy: { name: "asc" },
+  });
+  return data.map(({ muscleGroup, isAvailable, exerciseReferences, ...item }) => ({
+    ...item,
+    muscle_group: muscleGroup,
+    is_available: isAvailable,
+    exercise_references: exerciseReferences.map(({ exerciseName, muscleGroup: targetGroup, ...reference }) => ({
+      ...reference,
+      exercise_name: exerciseName,
+      muscle_group: targetGroup,
+    })),
+  }));
 }
 async function listPublicCatalog() {
   const rows = await prisma.equipment.findMany({

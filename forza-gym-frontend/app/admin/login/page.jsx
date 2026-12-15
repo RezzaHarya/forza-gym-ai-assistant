@@ -20,8 +20,10 @@ export default function LoginPage() {
     const params = new URLSearchParams(window.location.search);
     setRegistered(params.get("registered") === "1");
     const ssoStatus = params.get("sso");
-    if (ssoStatus === "not_admin") {
-      setSsoNotice("Akun Google ini belum terdaftar sebagai admin Forza GYM.");
+    if (ssoStatus === "not_allowlisted") {
+      setSsoNotice("Email Google ini belum masuk daftar SSO admin di server.");
+    } else if (ssoStatus === "admin_not_found") {
+      setSsoNotice("Email ini diizinkan untuk SSO, tetapi tidak ditemukan sebagai ADMIN di database backend. Periksa koneksi database backend.");
     } else if (ssoStatus === "unavailable") {
       setSsoNotice("Login Google belum dikonfigurasi. Hubungi pengelola aplikasi.");
     } else if (ssoStatus === "failed") {

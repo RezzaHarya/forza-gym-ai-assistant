@@ -182,12 +182,12 @@ async function completeGoogleLogin(req, res) {
 
     const normalizedEmail = identity.email.trim().toLowerCase();
     if (!allowedEmails.has(normalizedEmail)) {
-      return redirectToLogin(res, "not_admin");
+      return redirectToLogin(res, "not_allowlisted");
     }
 
     const admin = await authService.findAdminByEmail(normalizedEmail);
     if (!admin || admin.role !== "ADMIN") {
-      return redirectToLogin(res, "not_admin");
+      return redirectToLogin(res, "admin_not_found");
     }
 
     const token = jwt.sign(

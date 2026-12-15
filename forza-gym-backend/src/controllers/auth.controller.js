@@ -17,9 +17,7 @@ function googleClient() {
 }
 
 function frontendUrl(path) {
-  const origin = (
-    process.env.FRONTEND_ORIGIN || process.env.FRONTEND_URL || "http://localhost:3000"
-  )
+  const origin = (process.env.SSO_FRONTEND_URL || "https://asisten-latihan.vercel.app")
     .split(",")[0]
     .trim();
   return new URL(path, origin).toString();

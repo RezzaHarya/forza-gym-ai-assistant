@@ -1,9 +1,63 @@
 const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
+const { OAuth2Client } = require("google-auth-library");
 const authService = require("../services/auth.service");
 const passwordResetService = require("../services/password-reset.service");
 const csrf = require("../middleware/csrf");
 
 const COOKIE_NAME = "forza_admin_session";
+const GOOGLE_STATE_COOKIE = "forza_google_oauth_state";
+
+function googleClient() {
+  return new OAuth2Client(
+    process.env.GOOGLE_CLIENT_ID,
+    process.env.GOOGLE_CLIENT_SECRET,
+    process.env.GOOGLE_REDIRECT_URI,
+  );
+}
+
+function frontendUrl(path) {
+  const origin = (
+    process.env.FRONTEND_ORIGIN || process.env.FRONTEND_URL || "http://localhost:3000"
+  )
+    .split(",")[0]
+    .trim();
+  return new URL(path, origin).toString();
+}
+
+function redirectToLogin(res, status) {
+  const target = new URL(frontendUrl("/admin/login"));
+  target.searchParams.set("sso", status);
+  return res.redirect(302, target.toString());
+}
+
+function sameState(expected, actual) {
+  if (!expected || !actual) return false;
+  const expectedBuffer = Buffer.from(expected);
+  const actualBuffer = Buffer.from(actual);
+  return (
+    expectedBuffer.length === actualBuffer.length &&
+    crypto.timingSafeEqual(expectedBuffer, actualBuffer)
+  );
+}
+
+function clearGoogleStateCookie(res) {
+  res.clearCookie(GOOGLE_STATE_COOKIE, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+  });
+}
+
+function allowedGoogleAdminEmails() {
+  return new Set(
+    (process.env.ADMIN_SSO_ALLOWED_EMAILS || "")
+      .split(",")
+      .map((email) => email.trim().toLowerCase())
+      .filter(Boolean),
+  );
+}
 
 function cookieOptions() {
   const isProduction = process.env.NODE_ENV === "production";
@@ -63,6 +117,90 @@ async function login(req, res, next) {
     });
   } catch (error) {
     next(error);
+  }
+}
+
+function startGoogleLogin(req, res) {
+  const { GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI } = process.env;
+  if (
+    !GOOGLE_CLIENT_ID ||
+    !GOOGLE_CLIENT_SECRET ||
+    !GOOGLE_REDIRECT_URI ||
+    allowedGoogleAdminEmails().size === 0
+  ) {
+    return redirectToLogin(res, "unavailable");
+  }
+
+  const state = crypto.randomBytes(32).toString("hex");
+  res.cookie(GOOGLE_STATE_COOKIE, state, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: 10 * 60 * 1000,
+  });
+
+  const authorizationUrl = googleClient().generateAuthUrl({
+    access_type: "online",
+    prompt: "select_account",
+    scope: ["openid", "email", "profile"],
+    state,
+  });
+  return res.redirect(302, authorizationUrl);
+}
+
+async function completeGoogleLogin(req, res) {
+  const stateCookie = req.cookies?.[GOOGLE_STATE_COOKIE];
+  clearGoogleStateCookie(res);
+  if (req.query.error) return redirectToLogin(res, "failed");
+
+  if (!sameState(stateCookie, req.query.state)) return redirectToLogin(res, "failed");
+
+  const { GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI, JWT_SECRET } = process.env;
+  const allowedEmails = allowedGoogleAdminEmails();
+  if (
+    !GOOGLE_CLIENT_ID ||
+    !GOOGLE_CLIENT_SECRET ||
+    !GOOGLE_REDIRECT_URI ||
+    !JWT_SECRET ||
+    allowedEmails.size === 0
+  ) {
+    return redirectToLogin(res, "unavailable");
+  }
+
+  try {
+    const client = googleClient();
+    const { tokens } = await client.getToken(req.query.code);
+    if (!tokens.id_token) return redirectToLogin(res, "failed");
+
+    const ticket = await client.verifyIdToken({
+      idToken: tokens.id_token,
+      audience: GOOGLE_CLIENT_ID,
+    });
+    const identity = ticket.getPayload();
+    if (!identity?.email || identity.email_verified !== true) {
+      return redirectToLogin(res, "failed");
+    }
+
+    const normalizedEmail = identity.email.trim().toLowerCase();
+    if (!allowedEmails.has(normalizedEmail)) {
+      return redirectToLogin(res, "not_admin");
+    }
+
+    const admin = await authService.findAdminByEmail(normalizedEmail);
+    if (!admin || admin.role !== "ADMIN") {
+      return redirectToLogin(res, "not_admin");
+    }
+
+    const token = jwt.sign(
+      { adminId: admin.id, role: admin.role },
+      JWT_SECRET,
+      { expiresIn: "8h" },
+    );
+    res.cookie(COOKIE_NAME, token, cookieOptions());
+    return res.redirect(302, frontendUrl("/admin/alat"));
+  } catch {
+    return redirectToLogin(res, "failed");
   }
 }
 
@@ -126,6 +264,8 @@ async function logout(req, res) {
 
 module.exports = {
   login,
+  startGoogleLogin,
+  completeGoogleLogin,
   register,
   requestPasswordReset,
   completePasswordReset,

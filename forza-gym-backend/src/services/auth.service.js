@@ -92,4 +92,15 @@ async function findAdminById(id) {
   });
 }
 
-module.exports = { verifyCredentials, registerAdmin, findAdminById };
+/** Find an existing admin by the verified email returned by Google. */
+async function findAdminByEmail(email) {
+  const normalizedEmail = email?.trim().toLowerCase();
+  if (!normalizedEmail) return null;
+
+  return prisma.admin.findFirst({
+    where: { email: { equals: normalizedEmail, mode: "insensitive" } },
+    select: { id: true, username: true, email: true, role: true },
+  });
+}
+
+module.exports = { verifyCredentials, registerAdmin, findAdminById, findAdminByEmail };

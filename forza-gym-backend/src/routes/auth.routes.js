@@ -14,6 +14,8 @@ const registerRateLimit = require("../middleware/register-rate-limit");
 const passwordResetRateLimit = require("../middleware/password-reset-rate-limit");
 
 router.post("/login", loginRateLimit, validateLogin, authController.login);
+router.get("/google", authController.startGoogleLogin);
+router.get("/google/callback", authController.completeGoogleLogin);
 router.get("/csrf", authController.csrfToken);
 router.post("/register", registerRateLimit, validateRegister, authController.register);
 router.post(

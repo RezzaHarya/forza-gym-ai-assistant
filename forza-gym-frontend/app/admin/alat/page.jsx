@@ -18,6 +18,7 @@ import { AdminHeader } from "@/components/Header";
 import { checkSession, logout } from "@/services/auth";
 import {
   deleteEquipment,
+  createExerciseReference,
   getEquipments,
   saveEquipment,
   previewExerciseImport,
@@ -46,6 +47,12 @@ export default function InventoryPage() {
   const [editing, setEditing] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [exerciseName, setExerciseName] = useState("");
+  const [exerciseGroup, setExerciseGroup] = useState("LEGS");
+  const [exerciseEquipmentId, setExerciseEquipmentId] = useState("");
+  const [exerciseDescription, setExerciseDescription] = useState("");
+  const [exerciseBusy, setExerciseBusy] = useState(false);
+  const [exerciseError, setExerciseError] = useState("");
   const [loadError, setLoadError] = useState("");
   const [toast, setToast] = useState("");
   const [confirm, setConfirm] = useState(false);
@@ -176,6 +183,35 @@ export default function InventoryPage() {
       return;
     }
     await persist();
+  }
+  async function onExerciseSubmit(e) {
+    e.preventDefault();
+    if (!exerciseEquipmentId) {
+      setExerciseError("Pilih alat yang digunakan untuk gerakan ini.");
+      return;
+    }
+    setExerciseBusy(true);
+    setExerciseError("");
+    try {
+      await createExerciseReference(exerciseEquipmentId, {
+        exercise_name: exerciseName.trim(),
+        muscle_group: exerciseGroup,
+        description: exerciseDescription.trim(),
+      });
+      setToast(`${exerciseName.trim()} berhasil ditambahkan ke referensi gerakan.`);
+      setExerciseName("");
+      setExerciseGroup("LEGS");
+      setExerciseDescription("");
+      await load();
+    } catch (e) {
+      setExerciseError(
+        e.response?.data?.error?.message ||
+          e.response?.data?.message ||
+          "Gerakan belum tersimpan. Periksa koneksi dan coba lagi.",
+      );
+    } finally {
+      setExerciseBusy(false);
+    }
   }
   async function onLogout() {
     try {
@@ -351,12 +387,13 @@ export default function InventoryPage() {
           {csvResult && <div className="csv-result" role="status"><p className="form-success">Berhasil mengimpor {csvResult.imported_rows} baris; {csvResult.rejected_rows} baris ditolak.</p>{csvResult.errors?.map((item) => <small key={item.row_number}>Baris {item.row_number}: {item.errors.join(" ")}</small>)}</div>}
         </section>
         <section className="inventory-layout">
+          <div className="inventory-form-stack">
           <form className="inventory-form" onSubmit={onSubmit} noValidate>
             <span className="eyebrow">
-              {editing ? "EDIT INVENTARIS" : "TAMBAH INVENTARIS"}
+              {editing ? "EDIT INVENTARIS" : "TAMBAH ALAT"}
             </span>
-            <h2>{editing ? "Ubah alat" : "Tambah alat"}</h2>
-            <p>Catat nama alat dan kelompok ototnya.</p>
+            <h2>{editing ? "Ubah alat" : "Tambah alat gym"}</h2>
+            <p>Form ini mencatat alat yang tersedia, bukan gerakan latihan.</p>
             <label htmlFor="equipment-name">Nama alat</label>
             <input
               id="equipment-name"
@@ -414,9 +451,47 @@ export default function InventoryPage() {
               </button>
             )}
             <small className="form-caption">
-              MVP: tambah, lihat, dan ubah alat.
+              Pilih kelompok otot utama yang dilatih dengan alat ini.
             </small>
           </form>
+          <form className="inventory-form exercise-reference-form" onSubmit={onExerciseSubmit}>
+            <span className="eyebrow">REFERENSI GERAKAN</span>
+            <h2>Tambah gerakan manual</h2>
+            <p>Hubungkan satu gerakan dengan alat agar dapat muncul di halaman member.</p>
+            <label htmlFor="exercise-name">Nama gerakan</label>
+            <input
+              id="exercise-name"
+              value={exerciseName}
+              onChange={(e) => setExerciseName(e.target.value)}
+              maxLength={100}
+              placeholder="Contoh: Leg Press"
+              required
+            />
+            <label htmlFor="exercise-muscle-group">Kelompok otot yang dilatih</label>
+            <select id="exercise-muscle-group" value={exerciseGroup} onChange={(e) => setExerciseGroup(e.target.value)}>
+              {Object.entries(groups).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            </select>
+            <label htmlFor="exercise-equipment">Alat yang digunakan</label>
+            <select id="exercise-equipment" value={exerciseEquipmentId} onChange={(e) => setExerciseEquipmentId(e.target.value)} required>
+              <option value="">Pilih alat dari inventaris</option>
+              {rows.map((row) => <option key={row.id} value={row.id}>{row.name}</option>)}
+            </select>
+            <label htmlFor="exercise-description">Keterangan gerakan</label>
+            <textarea
+              id="exercise-description"
+              value={exerciseDescription}
+              onChange={(e) => setExerciseDescription(e.target.value)}
+              maxLength={1000}
+              placeholder="Contoh: Dorong beban dengan kedua kaki secara terkontrol."
+              required
+            />
+            {exerciseError && <p className="form-error" role="alert">{exerciseError}</p>}
+            <button className="button button-primary form-submit" disabled={exerciseBusy || !rows.length}>
+              {exerciseBusy ? <><LoaderCircle className="spin" size={16} /> Menyimpan...</> : "+ Tambah gerakan"}
+            </button>
+            {!rows.length && <small className="form-caption">Tambahkan alat ke inventaris terlebih dahulu.</small>}
+          </form>
+          </div>
           <div className="inventory-list" id="equipment-list">
             <div className="list-heading">
               <h2>Daftar alat</h2>

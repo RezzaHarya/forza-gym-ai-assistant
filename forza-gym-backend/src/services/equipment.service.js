@@ -57,6 +57,51 @@ async function createEquipment(input) {
     return { id: row.id, name: row.name, muscle_group: row.muscleGroup, quantity: row.quantity, is_available: row.isAvailable, createdAt: row.createdAt, updatedAt: row.updatedAt };
   } catch (error) { if (error.code === "P2002") throw duplicateError(); throw error; }
 }
+async function createExerciseReference(equipmentId, input) {
+  const equipment = await prisma.equipment.findUnique({ where: { id: equipmentId }, select: { id: true } });
+  if (!equipment) throw missingError();
+
+  const exerciseName = input.exercise_name.trim().replace(/\s+/g, " ");
+  const existing = await prisma.exerciseReference.findFirst({
+    where: {
+      equipmentId,
+      exerciseName: { equals: exerciseName, mode: "insensitive" },
+    },
+    select: { id: true },
+  });
+  if (existing) {
+    const error = new Error("Gerakan tersebut sudah terdaftar untuk alat ini.");
+    error.status = 409;
+    error.code = "EXERCISE_REFERENCE_DUPLICATE";
+    throw error;
+  }
+
+  try {
+    const row = await prisma.exerciseReference.create({
+      data: {
+        exerciseName,
+        muscleGroup: input.muscle_group,
+        equipmentId,
+        description: input.description.trim(),
+      },
+      select: { id: true, exerciseName: true, muscleGroup: true, description: true },
+    });
+    return {
+      id: row.id,
+      exercise_name: row.exerciseName,
+      muscle_group: row.muscleGroup,
+      description: row.description,
+    };
+  } catch (error) {
+    if (error.code === "P2002") {
+      const duplicate = new Error("Gerakan tersebut sudah terdaftar untuk alat ini.");
+      duplicate.status = 409;
+      duplicate.code = "EXERCISE_REFERENCE_DUPLICATE";
+      throw duplicate;
+    }
+    throw error;
+  }
+}
 async function updateEquipment(id, input) {
   const current = await prisma.equipment.findUnique({ where: { id }, select: { id: true, name: true, nameNormalized: true } });
   if (!current) throw missingError();
@@ -90,4 +135,4 @@ async function deleteEquipment(id) {
     throw error;
   }
 }
-module.exports = { listEquipments, listPublicCatalog, createEquipment, updateEquipment, deleteEquipment };
+module.exports = { listEquipments, listPublicCatalog, createEquipment, createExerciseReference, updateEquipment, deleteEquipment };

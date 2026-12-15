@@ -27,6 +27,11 @@ export async function saveEquipment(payload, id = null) {
   return data.data;
 }
 
+export async function createExerciseReference(equipmentId, payload) {
+  const { data } = await api.post(`/api/v1/equipments/${equipmentId}/exercise-references`, payload);
+  return data.data;
+}
+
 export async function deleteEquipment(id) {
   await api.delete(`/api/v1/equipments/${id}`);
 }

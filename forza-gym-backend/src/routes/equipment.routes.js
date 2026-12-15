@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 const requireAdmin = require("../middleware/auth");
 const controller = require("../controllers/equipment.controller");
-const { validateCreateEquipment, validateUpdateEquipment, validateEquipmentId } = require("../schemas/equipment.schema");
+const { validateCreateEquipment, validateUpdateEquipment, validateCreateExerciseReference, validateEquipmentId } = require("../schemas/equipment.schema");
 const Joi = require("joi");
 const validateCsv = (req, res, next) => {
   const { error, value } = Joi.object({ csv_text: Joi.string().min(1).max(1024 * 1024).required() }).unknown(false).validate(req.body, { abortEarly: false });
@@ -16,6 +16,7 @@ router.get("/", controller.list);
 router.post("/import/preview", validateCsv, controller.previewImport);
 router.post("/import", validateCsv, controller.importReferences);
 router.post("/", validateCreateEquipment, controller.create);
+router.post("/:id/exercise-references", validateEquipmentId, validateCreateExerciseReference, controller.createExerciseReference);
 router.put("/:id", validateEquipmentId, validateUpdateEquipment, controller.update);
 router.delete("/:id", validateEquipmentId, controller.remove);
 module.exports = router;

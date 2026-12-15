@@ -784,6 +784,10 @@ button {
   gap: 16px;
   align-items: start;
 }
+.inventory-form-stack {
+  display: grid;
+  gap: 14px;
+}
 .inventory-form {
   border: 1px solid #303037;
   border-radius: 14px;
@@ -805,6 +809,27 @@ button {
   padding: 0 11px;
   font-size: 11px;
   margin: 0 0 17px;
+}
+.inventory-form textarea {
+  width: 100%;
+  min-height: 92px;
+  resize: vertical;
+  padding: 11px;
+  font: inherit;
+  font-size: 11px;
+  color: var(--text);
+  background: #101014;
+  border: 1px solid #383840;
+  border-radius: 9px;
+  margin: 0 0 17px;
+}
+.inventory-form textarea::placeholder {
+  color: #7f7f89;
+}
+.inventory-form textarea:focus {
+  outline: none;
+  border-color: #ff4969;
+  box-shadow: 0 0 0 3px #ff49691c;
 }
 .inventory-form select {
   appearance: none;

@@ -1220,6 +1220,44 @@ button {
   width: 100%;
   margin-top: 12px;
 }
+.login-sso-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: #85858f;
+}
+.login-sso-divider span {
+  height: 1px;
+  flex: 1;
+  background: #38383f;
+}
+.login-sso-divider small {
+  font-size: 10px;
+}
+.login-google-button {
+  width: 100%;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  border: 1px solid #45454d;
+  border-radius: 10px;
+  background: #17171b;
+  color: #f4f4f6;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background-color 0.18s, border-color 0.18s;
+}
+.login-google-button:hover {
+  background: #222228;
+  border-color: #696972;
+}
+.login-google-button:focus-visible {
+  outline: 2px solid #ff7588;
+  outline-offset: 3px;
+}
 .register-prompt {
   color: #aaaab3;
   font-size: 11px;

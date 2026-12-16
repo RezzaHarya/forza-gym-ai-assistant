@@ -1,7 +1,12 @@
 import axios from "axios";
 
 export const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:4000",
+  // In production, use the same-origin Next.js rewrite so iOS browsers can
+  // store the admin session cookie under the frontend site instead of treating
+  // it as a blocked third-party cookie from the separate API hostname.
+  baseURL: process.env.NODE_ENV === "production"
+    ? ""
+    : process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:4000",
   withCredentials: true,
   timeout: 45000,
   headers: { "Content-Type": "application/json" },

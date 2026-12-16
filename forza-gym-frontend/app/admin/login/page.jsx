@@ -179,7 +179,7 @@ export default function LoginPage() {
                 Masuk dengan Google
               </a>
               <p className="register-prompt">
-                Belum punya akun? <Link href="/admin/daftar">Daftar akun</Link>
+                Perlu akses admin? Hubungi administrator untuk dibuatkan akun.
               </p>
             </form>
             <div className="login-hint">

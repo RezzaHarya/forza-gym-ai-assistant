@@ -203,16 +203,13 @@ async function completeGoogleLogin(req, res) {
 }
 
 async function register(req, res, next) {
-  try {
-    const admin = await authService.registerAdmin(req.body.email, req.body.password);
-    return res.status(201).json({
-      status: "success",
-      message: "Akun berhasil dibuat. Silakan masuk.",
-      data: admin,
-    });
-  } catch (error) {
-    next(error);
-  }
+  // Admin accounts must be provisioned by an authenticated administrator.
+  // Public self-registration would let any visitor create an ADMIN account.
+  return res.status(403).json({
+    status: "error",
+    code: "ADMIN_REGISTRATION_CLOSED",
+    message: "Pendaftaran admin mandiri ditutup. Minta administrator membuat akun.",
+  });
 }
 
 async function requestPasswordReset(req, res, next) {

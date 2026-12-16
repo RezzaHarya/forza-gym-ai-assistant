@@ -143,9 +143,6 @@ export default function LoginPage() {
                   {error}
                 </p>
               )}
-              <div className="forgot-link-row">
-                <Link href="/admin/lupa-password">Lupa password?</Link>
-              </div>
               <button
                 className="button button-primary login-submit"
                 disabled={busy}

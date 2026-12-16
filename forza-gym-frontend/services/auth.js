@@ -10,21 +10,6 @@ export async function registerAdmin(email, password) {
   return data.data;
 }
 
-export async function requestAdminPasswordReset(email) {
-  const { data } = await api.post("/api/v1/auth/password-reset/request", {
-    email: email.trim().toLowerCase(),
-  });
-  return data;
-}
-
-export async function resetAdminPassword(token, password) {
-  const { data } = await api.post("/api/v1/auth/password-reset/complete", {
-    token,
-    password,
-  });
-  return data;
-}
-
 export async function checkSession() {
   const { data } = await api.get("/api/v1/auth/me");
   return data.data;

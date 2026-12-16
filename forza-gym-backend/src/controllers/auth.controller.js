@@ -2,7 +2,6 @@ const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
 const { OAuth2Client } = require("google-auth-library");
 const authService = require("../services/auth.service");
-const passwordResetService = require("../services/password-reset.service");
 const csrf = require("../middleware/csrf");
 
 const COOKIE_NAME = "forza_admin_session";
@@ -212,30 +211,6 @@ async function register(req, res, next) {
   });
 }
 
-async function requestPasswordReset(req, res, next) {
-  try {
-    await passwordResetService.requestPasswordReset(req.body.email);
-    return res.status(202).json({
-      status: "success",
-      message: "Jika email terdaftar, tautan pemulihan akan dikirim ke alamat tersebut.",
-    });
-  } catch (error) {
-    next(error);
-  }
-}
-
-async function completePasswordReset(req, res, next) {
-  try {
-    await passwordResetService.resetAdminPassword(req.body.token, req.body.password);
-    return res.status(200).json({
-      status: "success",
-      message: "Password berhasil diperbarui. Silakan masuk dengan password baru.",
-    });
-  } catch (error) {
-    next(error);
-  }
-}
-
 async function me(req, res) {
   return res.status(200).json({
     status: "success",
@@ -262,8 +237,6 @@ module.exports = {
   startGoogleLogin,
   completeGoogleLogin,
   register,
-  requestPasswordReset,
-  completePasswordReset,
   me,
   logout,
   csrfToken: csrf.issue,

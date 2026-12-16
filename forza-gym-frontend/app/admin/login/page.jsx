@@ -48,8 +48,14 @@ export default function LoginPage() {
     try {
       await login(identifier, password);
       window.location.href = "/admin/alat";
-    } catch {
-      setError("Email/username atau kata sandi tidak sesuai.");
+    } catch (e) {
+      const status = e.response?.status;
+      const code = e.response?.data?.code;
+      if (status === 403 && (code === "CSRF_INVALID" || code === "ORIGIN_NOT_ALLOWED")) {
+        setError("Sesi keamanan browser tidak terbaca. Muat ulang halaman lalu coba lagi.");
+      } else {
+        setError("Email/username atau kata sandi tidak sesuai.");
+      }
       setPassword("");
     } finally {
       setBusy(false);

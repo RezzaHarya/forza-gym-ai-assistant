@@ -2,17 +2,35 @@ const crypto = require("crypto");
 
 const COOKIE_NAME = "forza_csrf";
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
+const TOKEN_TTL_MS = 8 * 60 * 60 * 1000;
 const secret = () => process.env.JWT_SECRET;
 function makeToken() {
+  const issuedAt = Date.now().toString();
   const nonce = crypto.randomBytes(32).toString("base64url");
-  const signature = crypto.createHmac("sha256", secret()).update(nonce).digest("base64url");
-  return `${nonce}.${signature}`;
+  const payload = `${issuedAt}.${nonce}`;
+  const signature = crypto.createHmac("sha256", secret()).update(payload).digest("base64url");
+  return `${payload}.${signature}`;
 }
-function validToken(token) {
+function validToken(token, allowLegacy = false) {
   if (!token || !secret()) return false;
-  const [nonce, signature, extra] = token.split(".");
-  if (!nonce || !signature || extra) return false;
-  const expected = crypto.createHmac("sha256", secret()).update(nonce).digest();
+  const parts = token.split(".");
+  let payload;
+  let signature;
+  if (parts.length === 3) {
+    const [issuedAt, nonce, tokenSignature] = parts;
+    const timestamp = Number(issuedAt);
+    if (!/^\d+$/.test(issuedAt) || !nonce || !tokenSignature || !Number.isFinite(timestamp)) return false;
+    const age = Date.now() - timestamp;
+    if (age < 0 || age > TOKEN_TTL_MS) return false;
+    payload = `${issuedAt}.${nonce}`;
+    signature = tokenSignature;
+  } else if (allowLegacy && parts.length === 2) {
+    // Existing desktop sessions may still have the prior cookie format.
+    [payload, signature] = parts;
+  } else {
+    return false;
+  }
+  const expected = crypto.createHmac("sha256", secret()).update(payload).digest();
   let actual;
   try { actual = Buffer.from(signature, "base64url"); } catch { return false; }
   return actual.length === expected.length && crypto.timingSafeEqual(actual, expected);
@@ -47,7 +65,12 @@ function protect(req, res, next) {
   if (req.method === "POST" && req.path === "/api/v1/workouts/recommend") return next();
   const cookieToken = req.cookies?.[COOKIE_NAME];
   const headerToken = req.get("x-csrf-token");
-  if (!cookieToken || !headerToken || cookieToken !== headerToken || !validToken(cookieToken)) {
+  const cookieMatchesHeader = Boolean(cookieToken && headerToken && cookieToken === headerToken);
+  // On iOS, cross-site API cookies may be blocked even though the frontend can
+  // fetch a fresh signed token and send it in this custom header. A valid,
+  // short-lived signature plus the configured Origin check still protects the
+  // request. If a cookie is present, it must match the header.
+  if (!headerToken || (cookieToken && !cookieMatchesHeader) || !validToken(headerToken, cookieMatchesHeader)) {
     return res.status(403).json({ status: "error", message: "Token keamanan tidak valid. Muat ulang halaman dan coba lagi.", code: "CSRF_INVALID" });
   }
   return next();

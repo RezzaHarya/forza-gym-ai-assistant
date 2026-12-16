@@ -13,7 +13,9 @@ function readCookie(name) {
 }
 
 api.interceptors.request.use(async (config) => {
-  if (["get", "head", "options"].includes((config.method || "get").toLowerCase())) return config;
+  const method = (config.method || "get").toLowerCase();
+  if (["get", "head", "options"].includes(method)) return config;
+  if (method === "post" && config.url === "/api/v1/workouts/recommend") return config;
   let token = decodeURIComponent(readCookie("forza_csrf"));
   if (!token) {
     const { data } = await axios.get(`${api.defaults.baseURL}/api/v1/auth/csrf`, { withCredentials: true });

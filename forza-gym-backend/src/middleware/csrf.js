@@ -40,6 +40,11 @@ function protect(req, res, next) {
   if (origin && !allowedOrigins.includes(origin)) {
     return res.status(403).json({ status: "error", message: "Origin tidak diizinkan.", code: "ORIGIN_NOT_ALLOWED" });
   }
+  // Public workout recommendations do not use an authenticated browser session.
+  // Requiring a cross-site cookie here breaks Safari and iOS Chrome when the
+  // frontend and API are on separate vercel.app sites. CORS, origin validation,
+  // JSON preflight, input validation, and the route rate limit still apply.
+  if (req.method === "POST" && req.path === "/api/v1/workouts/recommend") return next();
   const cookieToken = req.cookies?.[COOKIE_NAME];
   const headerToken = req.get("x-csrf-token");
   if (!cookieToken || !headerToken || cookieToken !== headerToken || !validToken(cookieToken)) {

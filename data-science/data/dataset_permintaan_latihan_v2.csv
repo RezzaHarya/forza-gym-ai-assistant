@@ -1,0 +1,601 @@
+id_request,teks_permintaan,label_otot_utama,label_tingkat,label_kategori_tujuan,is_valid_context
+REQ-001,mau latihan dada buat pemula,chest,beginner,strength,1
+REQ-002,pengen bentuk dada biar lebih bidang untuk pemula,chest,beginner,strength,1
+REQ-003,latihan dada paling aman buat orang baru mulai gym,chest,beginner,strength,1
+REQ-004,cara pakai bench press yang benar buat pemula gimana ya?,chest,beginner,strength,1
+REQ-005,rekomendasi beban awal bench press untuk pemula,chest,beginner,strength,1
+REQ-006,latihan dada pakai dumbbell ringan untuk pemula ada gak?,chest,beginner,strength,1
+REQ-007,"baru pertama kali mau chest day, mulai dari alat apa?",chest,beginner,unspecified,1
+REQ-008,gerakan push up atau bench press dulu buat pemula?,chest,beginner,strength,1
+REQ-009,tips latihan otot dada biar gak sakit bahu buat pemula,chest,beginner,unspecified,1
+REQ-010,menu latihan chest pemula di forza gym apa aja?,chest,beginner,strength,1
+REQ-011,latihan dada pakai smith machine aman buat pemula gak?,chest,beginner,unspecified,1
+REQ-012,berapa set latihan dada yang cocok buat pemula?,chest,beginner,strength,1
+REQ-013,panduan dumbbell chest press buat yang baru ngegym,chest,beginner,strength,1
+REQ-014,alat gym apa yang gampang buat latih dada pemula?,chest,beginner,unspecified,1
+REQ-015,mau kencangin otot dada buat pemula cewek,chest,beginner,strength,1
+REQ-016,latihan dada tanpa beban berat untuk pemula,chest,beginner,unspecified,1
+REQ-017,cara pegang barbel saat bench press buat pemula,chest,beginner,strength,1
+REQ-018,rekomendasi gerakan dada dasar pakai dumbbell 5kg,chest,beginner,strength,1
+REQ-019,latihan dada seminggu sekali cukup gak buat pemula?,chest,beginner,unspecified,1
+REQ-020,mulai latihan dada di smith machine cocok buat pemula?,chest,beginner,unspecified,1
+REQ-021,latihan upper chest pake alat apa ya?,chest,intermediate,strength,1
+REQ-022,rekomendasi variasi bench press dong,chest,intermediate,strength,1
+REQ-023,tanya dong alat buat lower chest di forza gym,chest,intermediate,strength,1
+REQ-024,cara naikin beban bench press biar tembus plateau,chest,intermediate,strength,1
+REQ-025,kombinasi barbell bench press dan dumbbell fly buat hypertrophy,chest,intermediate,strength,1
+REQ-026,latihan dada bagian tengah pakai cable pulley gimana?,chest,intermediate,strength,1
+REQ-027,program chest day intensitas tinggi untuk intermediate,chest,intermediate,strength,1
+REQ-028,superset bench press sama dip station efektif gak buat dada?,chest,intermediate,strength,1
+REQ-029,rekomendasi incline dumbbell press sudut berapa derajat?,chest,intermediate,strength,1
+REQ-030,variasi cable crossover untuk membentuk garis dada,chest,intermediate,strength,1
+REQ-031,latihan dada fokus kekuatan maksimal pakai power rack,chest,intermediate,strength,1
+REQ-032,bagusan incline barbell atau dumbbell buat upper chest?,chest,intermediate,strength,1
+REQ-033,teknik drop set di bench press buat mempertebal otot dada,chest,intermediate,strength,1
+REQ-034,gerakan isolasi dada terbaik di forza gym apa aja?,chest,intermediate,unspecified,1
+REQ-035,cara melatih inner chest pakai dumbbell di bench,chest,intermediate,strength,1
+REQ-036,jadwal chest dan tricep split untuk level menengah,chest,intermediate,strength,1
+REQ-037,dip station condong ke depan buat lower chest gimana caranya?,chest,intermediate,strength,1
+REQ-038,berapa repetisi ideal bench press untuk kekuatan otot dada?,chest,intermediate,strength,1
+REQ-039,variasi smith machine incline press untuk otot dada atas,chest,intermediate,strength,1
+REQ-040,rekomendasi volume latihan dada per minggu untuk intermediate,chest,intermediate,unspecified,1
+REQ-041,ada rekomendasi gerakan chest day gak?,chest,unspecified,strength,1
+REQ-042,alat gym mana aja yang buat latih otot dada?,chest,unspecified,unspecified,1
+REQ-043,menu latihan dada hari ini apa aja?,chest,unspecified,strength,1
+REQ-044,di forza gym ada alat apa aja buat latihan dada?,chest,unspecified,unspecified,1
+REQ-045,bench press di sini ada berapa unit ya?,chest,unspecified,unspecified,1
+REQ-046,gerakan paling efektif buat membesarkan otot dada,chest,unspecified,strength,1
+REQ-047,latihan dada pakai kabel bisa pake cable pulley gak?,chest,unspecified,unspecified,1
+REQ-048,rekomendasi latihan dada tanpa bench press,chest,unspecified,strength,1
+REQ-049,fokus latihan dada hari ini enaknya ngapain aja?,chest,unspecified,unspecified,1
+REQ-050,perbedaan melatih dada pakai barbel vs dumbbell apa?,chest,unspecified,unspecified,1
+REQ-051,latihan chest biar cepat terbentuk berapa kali seminggu?,chest,unspecified,strength,1
+REQ-052,alat dip station bisa dipakai buat latihan dada gak?,chest,unspecified,unspecified,1
+REQ-053,saran menu latihan dada lengkap di forza gym,chest,unspecified,strength,1
+REQ-054,cara biar otot dada kanan dan kiri seimbang,chest,unspecified,strength,1
+REQ-055,rekomendasi pemanasan sebelum latihan bench press,chest,unspecified,unspecified,1
+REQ-056,smith machine bisa dipake buat latihan dada gak mas?,chest,unspecified,unspecified,1
+REQ-057,latihan otot dada bagian atas dan bawah sekaligus,chest,unspecified,strength,1
+REQ-058,dumbbell ukuran berapa yang pas buat chest press?,chest,unspecified,unspecified,1
+REQ-059,urutan gerakan chest day yang paling bagus gimana?,chest,unspecified,strength,1
+REQ-060,info alat khusus chest di forza gym dong,chest,unspecified,unspecified,1
+REQ-061,ada rekomendasi latihan kaki yang aman buat lutut?,quadriceps,beginner,unspecified,1
+REQ-062,alat squat machine di mana ya buat latih paha?,quadriceps,beginner,strength,1
+REQ-063,rekomendasi latihan leg press buat pemula,quadriceps,beginner,strength,1
+REQ-064,latihan kaki tanpa beban berat apa ya?,quadriceps,beginner,unspecified,1
+REQ-065,leg day untuk pemula minggu pertama,quadriceps,beginner,strength,1
+REQ-066,gerakan paha biar kencang pake alat gym,quadriceps,beginner,strength,1
+REQ-067,cara pakai seated leg press yang benar buat pemula,quadriceps,beginner,strength,1
+REQ-068,posisi kaki di leg press 45 degree untuk pemula,quadriceps,beginner,strength,1
+REQ-069,latihan paha pakai dumbbell buat yang baru mulai ngegym,quadriceps,beginner,strength,1
+REQ-070,v-squat machine aman gak buat pemula?,quadriceps,beginner,unspecified,1
+REQ-071,berapa beban awal leg press buat pemula?,quadriceps,beginner,strength,1
+REQ-072,goblet squat pakai dumbbell cocok gak buat pemula?,quadriceps,beginner,strength,1
+REQ-073,latihan kaki ringan biar gak kaget otot pahanya,quadriceps,beginner,unspecified,1
+REQ-074,panduan squat di smith machine untuk pemula,quadriceps,beginner,strength,1
+REQ-075,alat latihan kaki paling gampang di forza gym apa?,quadriceps,beginner,unspecified,1
+REQ-076,cara menguatkan otot paha depan bagi pemula,quadriceps,beginner,strength,1
+REQ-077,tips leg day biar besoknya gak terlalu pegal buat pemula,quadriceps,beginner,unspecified,1
+REQ-078,latihan paha tanpa barbel untuk pemula ada gak?,quadriceps,beginner,unspecified,1
+REQ-079,step by step pakai belt squat untuk pemula,quadriceps,beginner,strength,1
+REQ-080,menu latihan paha pemula 3 gerakan aja,quadriceps,beginner,strength,1
+REQ-081,mau gedein paha depan pake alat apa?,quadriceps,intermediate,strength,1
+REQ-082,perbedaan v-squat machine dan belt squat buat otot paha,quadriceps,intermediate,unspecified,1
+REQ-083,program leg day berat fokus quadriceps di forza gym,quadriceps,intermediate,strength,1
+REQ-084,kombinasi power rack barbell squat dan leg press 45 degree,quadriceps,intermediate,strength,1
+REQ-085,teknik pause squat di smith machine untuk kekuatan kaki,quadriceps,intermediate,strength,1
+REQ-086,posisi kaki sempit di leg press buat target outer quad,quadriceps,intermediate,strength,1
+REQ-087,variasi bulgarian split squat pakai dumbbell berat,quadriceps,intermediate,strength,1
+REQ-088,cara memaksimalkan belt squat untuk hipertrofi paha,quadriceps,intermediate,strength,1
+REQ-089,superset seated leg press dan lunges dumbbell,quadriceps,intermediate,strength,1
+REQ-090,berapa set maksimal latihan kaki untuk level menengah?,quadriceps,intermediate,unspecified,1
+REQ-091,latihan kekuatan paha depan di power rack tanpa spotter,quadriceps,intermediate,strength,1
+REQ-092,front squat pakai barbel di power rack gimana tekniknya?,quadriceps,intermediate,strength,1
+REQ-093,rekomendasi progressive overload di leg press 45 degree,quadriceps,intermediate,strength,1
+REQ-094,gerakan isolasi dan compound terbaik buat paha depan,quadriceps,intermediate,strength,1
+REQ-095,"urutan latihan v-squat, leg press, dan belt squat yang ideal",quadriceps,intermediate,strength,1
+REQ-096,hack squat atau v-squat yang lebih kena ke paha depan?,quadriceps,intermediate,unspecified,1
+REQ-097,cara atur tempo gerakan leg press biar paha lebih tebal,quadriceps,intermediate,strength,1
+REQ-098,latihan paha intensif untuk tingkat menengah seminggu 2x,quadriceps,intermediate,strength,1
+REQ-099,variasi walking lunges pakai dumbbell 15kg,quadriceps,intermediate,strength,1
+REQ-100,tips menambah beban squat di power rack dengan aman,quadriceps,intermediate,strength,1
+REQ-101,hari ini jadwal leg day ,quadriceps,unspecified,strength,1
+REQ-102,alat latihan kaki di forza gym ada apa aja?,quadriceps,unspecified,unspecified,1
+REQ-103,bedanya seated leg press sama leg press 45 degree apa?,quadriceps,unspecified,unspecified,1
+REQ-104,rekomendasi menu leg day lengkap hari ini,quadriceps,unspecified,strength,1
+REQ-105,alat buat ngencengin paha depan yang paling ampuh,quadriceps,unspecified,strength,1
+REQ-106,v-squat machine fungsinya buat otot kaki bagian mana?,quadriceps,unspecified,unspecified,1
+REQ-107,belt squat di forza gym cara pakainya gimana?,quadriceps,unspecified,unspecified,1
+REQ-108,latihan kaki yang gak bikin betis terlalu besar,quadriceps,unspecified,unspecified,1
+REQ-109,saran gerakan paha depan pakai smith machine,quadriceps,unspecified,strength,1
+REQ-110,berapa lama durasi leg day yang ideal?,quadriceps,unspecified,unspecified,1
+REQ-111,bisa latihan kaki pakai dumbbell aja gak?,quadriceps,unspecified,unspecified,1
+REQ-112,gerakan pengganti squat kalau power rack lagi dipakai,quadriceps,unspecified,strength,1
+REQ-113,menu latihan otot paha biar lebih kuat lari,quadriceps,unspecified,strength,1
+REQ-114,alat leg press 45 degree muat beban berapa kg?,quadriceps,unspecified,unspecified,1
+REQ-115,cara pemanasan yang bener sebelum leg day,quadriceps,unspecified,unspecified,1
+REQ-116,rekomendasi gerakan kaki fokus paha depan dan bokong,quadriceps,unspecified,strength,1
+REQ-117,apakah belt squat lebih aman buat punggung bawah?,quadriceps,unspecified,unspecified,1
+REQ-118,latihan otot paha yang cocok digabung sama hari bahu,quadriceps,unspecified,strength,1
+REQ-119,minta jadwal leg day simpel pakai mesin aja,quadriceps,unspecified,strength,1
+REQ-120,alat apa saja yang tersedia untuk melatih kaki di sini?,quadriceps,unspecified,unspecified,1
+REQ-121,alat lat pulldown cara pakainya gimana?,lats,beginner,strength,1
+REQ-122,latihan upper back buat memperbaiki postur,lats,beginner,unspecified,1
+REQ-123,seated cable row buat latih bagian mana?,lats,beginner,unspecified,1
+REQ-124,latihan punggung paling aman buat pemula,lats,beginner,strength,1
+REQ-125,rekomendasi beban lat pulldown buat pemula,lats,beginner,strength,1
+REQ-126,cara tarik seated cable row biar gak pake otot lengan doang,lats,beginner,strength,1
+REQ-127,gerakan punggung pakai dumbbell ringan untuk pemula,lats,beginner,strength,1
+REQ-128,"baru mulai ngegym, mau latihan punggung pakai alat apa?",lats,beginner,unspecified,1
+REQ-129,posisi duduk yang benar di mesin lat pulldown buat pemula,lats,beginner,strength,1
+REQ-130,one arm dumbbell row untuk pemula gimana posisinya?,lats,beginner,strength,1
+REQ-131,latihan sayap punggung dasar tanpa pull up,lats,beginner,strength,1
+REQ-132,alat di forza gym yang gampang buat latih punggung pemula,lats,beginner,unspecified,1
+REQ-133,tips biar punggung kerasa ketarik pas main lat pulldown,lats,beginner,unspecified,1
+REQ-134,menu latihan back day untuk minggu pertama ngegym,lats,beginner,strength,1
+REQ-135,berapa repetisi seated cable row untuk pemula?,lats,beginner,strength,1
+REQ-136,latihan punggung biar gak bungkuk buat pemula,lats,beginner,unspecified,1
+REQ-137,cara pakai cable pulley buat latihan punggung pemula,lats,beginner,strength,1
+REQ-138,apakah barbell row aman untuk pemula?,lats,beginner,unspecified,1
+REQ-139,latihan punggung pakai smith machine untuk pemula,lats,beginner,strength,1
+REQ-140,panduan dasar melatih otot lats buat orang baru,lats,beginner,strength,1
+REQ-141,mau latihan punggung biar V-taper,lats,intermediate,strength,1
+REQ-142,rekomendasi gerakan back day pake kabel,lats,intermediate,strength,1
+REQ-143,latihan sayap punggung yang efektif apa ya?,lats,intermediate,strength,1
+REQ-144,variasi gerakan pull down buat otot Lats,lats,intermediate,strength,1
+REQ-145,kombinasi lat pulldown wide grip dan close grip,lats,intermediate,strength,1
+REQ-146,barbell bent over row di power rack buat menebalkan punggung,lats,intermediate,strength,1
+REQ-147,teknik straight arm pulldown pakai cable pulley,lats,intermediate,strength,1
+REQ-148,program back day fokus pelebaran lats untuk intermediate,lats,intermediate,strength,1
+REQ-149,superset seated cable row dan dumbbell pullover,lats,intermediate,strength,1
+REQ-150,cara pakai pegangan V-bar di lat pulldown untuk lower lats,lats,intermediate,strength,1
+REQ-151,smith machine inverted row untuk melatih ketebalan punggung,lats,intermediate,strength,1
+REQ-152,heavy dumbbell row pakai dumbbell 25kg sampai 30kg,lats,intermediate,strength,1
+REQ-153,gerakan isolasi otot sayap punggung terbaik pakai cable pulley,lats,intermediate,strength,1
+REQ-154,jadwal pull day fokus lats dan rear delt untuk intermediate,lats,intermediate,strength,1
+REQ-155,cara memaksimalkan mind-muscle connection pas seated row,lats,intermediate,unspecified,1
+REQ-156,rekomendasi volume latihan punggung per minggu level menengah,lats,intermediate,unspecified,1
+REQ-157,variasi single arm cable lat pulldown untuk keseimbangan sayap,lats,intermediate,strength,1
+REQ-158,t-bar row atau seated cable row yang lebih bagus buat punggung?,lats,intermediate,unspecified,1
+REQ-159,teknik pause rep di mesin seated cable row,lats,intermediate,strength,1
+REQ-160,menu latihan punggung lengkap untuk bentuk badan V-shape,lats,intermediate,strength,1
+REQ-161,menu latihan punggung hari ini apa aja?,lats,unspecified,strength,1
+REQ-162,alat apa aja di forza gym yang buat melatih punggung?,lats,unspecified,unspecified,1
+REQ-163,perbedaan lat pulldown dan seated cable row itu apa?,lats,unspecified,unspecified,1
+REQ-164,rekomendasi gerakan buat lebarin sayap punggung,lats,unspecified,strength,1
+REQ-165,latihan punggung selain pull up apa ya?,lats,unspecified,strength,1
+REQ-166,cable pulley bisa dipake buat latihan punggung gak?,lats,unspecified,unspecified,1
+REQ-167,gerakan back day paling efektif pakai alat di sini,lats,unspecified,strength,1
+REQ-168,minta saran urutan latihan punggung yang bagus,lats,unspecified,strength,1
+REQ-169,latihan otot lats pakai dumbbell doang bisa gak?,lats,unspecified,unspecified,1
+REQ-170,pegangan lebar vs pegangan sempit di lat pulldown bedanya apa?,lats,unspecified,unspecified,1
+REQ-171,saran latihan punggung biar badan kelihatan tegap,lats,unspecified,unspecified,1
+REQ-172,"kalau mesin lat pulldown penuh, penggantinya apa ya?",lats,unspecified,strength,1
+REQ-173,alat seated cable row ada berapa unit di gym ini?,lats,unspecified,unspecified,1
+REQ-174,menu latihan punggung dan bicep dalam satu sesi,lats,unspecified,strength,1
+REQ-175,cara mencegah punggung bawah pegal saat latihan row,lats,unspecified,unspecified,1
+REQ-176,latihan otot punggung bagian atas yang bagus apa?,lats,unspecified,strength,1
+REQ-177,rekomendasi gerakan tarik untuk menguatkan punggung,lats,unspecified,strength,1
+REQ-178,pemanasan apa yang cocok sebelum latihan back day?,lats,unspecified,unspecified,1
+REQ-179,berapa lama waktu istirahat antar set pas latihan punggung?,lats,unspecified,unspecified,1
+REQ-180,info gerakan back day pakai power rack dong,lats,unspecified,strength,1
+REQ-181,latihan bahu depan sama samping pake dumbbell,shoulders,beginner,strength,1
+REQ-182,shoulder press machine aman gak buat pemula?,shoulders,beginner,unspecified,1
+REQ-183,rekomendasi lateral raise pake dumbbell berapa kg?,shoulders,beginner,strength,1
+REQ-184,cara pakai mesin shoulder press buat pemula,shoulders,beginner,strength,1
+REQ-185,latihan bahu paling aman buat pemula yang baru daftar gym,shoulders,beginner,strength,1
+REQ-186,posisi tangan saat dumbbell shoulder press untuk pemula,shoulders,beginner,strength,1
+REQ-187,latihan bahu pakai dumbbell 2.5kg atau 5kg untuk pemula?,shoulders,beginner,strength,1
+REQ-188,menu shoulder day simpel buat pemula 3 gerakan,shoulders,beginner,strength,1
+REQ-189,front raise pakai dumbbell buat melatih bahu depan pemula,shoulders,beginner,strength,1
+REQ-190,tips biar leher gak tegang pas latihan bahu pemula,shoulders,beginner,unspecified,1
+REQ-191,gerakan bahu ringan tanpa barbel untuk pemula,shoulders,beginner,unspecified,1
+REQ-192,cara atur ketinggian kursi di shoulder press machine,shoulders,beginner,unspecified,1
+REQ-193,latihan bahu samping pakai dumbbell yang benar buat pemula,shoulders,beginner,strength,1
+REQ-194,berapa set latihan bahu yang aman buat pemula?,shoulders,beginner,strength,1
+REQ-195,apakah overhead press di smith machine cocok buat pemula?,shoulders,beginner,unspecified,1
+REQ-196,panduan latihan bahu dasar biar postur lebih tegap,shoulders,beginner,strength,1
+REQ-197,rekomendasi latihan bahu buat pemula wanita,shoulders,beginner,strength,1
+REQ-198,alat apa yang paling mudah dipakai untuk melatih bahu?,shoulders,beginner,unspecified,1
+REQ-199,gerakan pemanasan bahu pakai dumbbell ringan buat pemula,shoulders,beginner,unspecified,1
+REQ-200,latihan otot bahu biar gak gampang pegal buat pemula,shoulders,beginner,unspecified,1
+REQ-201,cara ngebentuk otot bahu biar lebar,shoulders,intermediate,strength,1
+REQ-202,latihan bahu belakang (rear delt) pakai cable pulley,shoulders,intermediate,strength,1
+REQ-203,kombinasi shoulder press machine dan cable lateral raise,shoulders,intermediate,strength,1
+REQ-204,teknik face pull di cable pulley untuk bahu belakang,shoulders,intermediate,strength,1
+REQ-205,superset dumbbell lateral raise dan upright row,shoulders,intermediate,strength,1
+REQ-206,military press pakai barbel di power rack untuk kekuatan bahu,shoulders,intermediate,strength,1
+REQ-207,program shoulder day intensif fokus bentuk bahu 3D,shoulders,intermediate,strength,1
+REQ-208,arnold press pakai dumbbell untuk melatih semua kepala bahu,shoulders,intermediate,strength,1
+REQ-209,drop set lateral raise pakai dumbbell dari 12.5kg ke 5kg,shoulders,intermediate,strength,1
+REQ-210,smith machine seated shoulder press buat beban lebih berat,shoulders,intermediate,strength,1
+REQ-211,cara fokusin otot side delt biar bahu kelihatan bulat,shoulders,intermediate,strength,1
+REQ-212,latihan isolasi bahu terbaik menggunakan cable pulley,shoulders,intermediate,strength,1
+REQ-213,perbandingan barbell overhead press vs machine shoulder press,shoulders,intermediate,unspecified,1
+REQ-214,jadwal latihan push day gabung dada dan bahu level menengah,shoulders,intermediate,strength,1
+REQ-215,variasi single arm cable lateral raise di cable pulley,shoulders,intermediate,strength,1
+REQ-216,berapa kali seminggu latihan bahu buat level intermediate?,shoulders,intermediate,unspecified,1
+REQ-217,rear delt fly pakai dumbbell di bench untuk bahu belakang,shoulders,intermediate,strength,1
+REQ-218,teknik partial reps pada lateral raise untuk hipertrofi bahu,shoulders,intermediate,strength,1
+REQ-219,menu latihan bahu berat untuk menambah massa otot bahu,shoulders,intermediate,strength,1
+REQ-220,"urutan latihan bahu depan, samping, belakang yang paling optimal",shoulders,intermediate,strength,1
+REQ-221,hari ini mau fokus shoulder day,shoulders,unspecified,strength,1
+REQ-222,alat shoulder press di gym ada berapa unit?,shoulders,unspecified,unspecified,1
+REQ-223,rekomendasi gerakan bahu di forza gym apa aja?,shoulders,unspecified,strength,1
+REQ-224,latihan bahu yang efektif pakai dumbbell apa ya?,shoulders,unspecified,strength,1
+REQ-225,cable pulley bisa dipake buat latihan bahu gak?,shoulders,unspecified,unspecified,1
+REQ-226,bagusan shoulder press pakai mesin atau dumbbell?,shoulders,unspecified,unspecified,1
+REQ-227,cara melatih otot bahu biar lebih bidang,shoulders,unspecified,strength,1
+REQ-228,menu latihan bahu singkat 30 menit,shoulders,unspecified,strength,1
+REQ-229,latihan bahu selain shoulder press ada apa lagi?,shoulders,unspecified,strength,1
+REQ-230,kenapa pas lateral raise bahu bunyi klik ya?,shoulders,unspecified,unspecified,1
+REQ-231,alat apa saja yang bisa melatih otot bahu di gym ini?,shoulders,unspecified,unspecified,1
+REQ-232,gerakan untuk menguatkan otot bahu bagian samping,shoulders,unspecified,strength,1
+REQ-233,bisa latihan bahu pakai smith machine gak?,shoulders,unspecified,unspecified,1
+REQ-234,rekomendasi latihan bahu buat yang tangannya pendek,shoulders,unspecified,unspecified,1
+REQ-235,saran kombinasi latihan bahu dan kaki dalam satu hari,shoulders,unspecified,strength,1
+REQ-236,berapa repetisi yang bagus untuk lateral raise?,shoulders,unspecified,strength,1
+REQ-237,latihan bahu belakang itu penting gak sih?,shoulders,unspecified,unspecified,1
+REQ-238,tips menjaga sendi bahu tetap sehat saat angkat beban,shoulders,unspecified,unspecified,1
+REQ-239,menu shoulder workout hari ini yang simpel dong,shoulders,unspecified,strength,1
+REQ-240,dumbbell berapa kg yang biasanya dipake buat shoulder press?,shoulders,unspecified,unspecified,1
+REQ-241,mau latihan bicep curl pake bicep machine,biceps,beginner,strength,1
+REQ-242,bicep curl dumbbell 5kg buat pemula,biceps,beginner,strength,1
+REQ-243,alat buat bicep yang gampang dipake,biceps,beginner,unspecified,1
+REQ-244,cara pakai bicep curl machine yang benar untuk pemula,biceps,beginner,strength,1
+REQ-245,latihan otot lengan depan (bicep) buat pemula,biceps,beginner,strength,1
+REQ-246,gerakan bicep dasar pakai dumbbell 2.5kg atau 5kg,biceps,beginner,strength,1
+REQ-247,posisi siku yang benar saat dumbbell curl buat pemula,biceps,beginner,strength,1
+REQ-248,hammer curl pakai dumbbell cocok gak buat pemula?,biceps,beginner,strength,1
+REQ-249,berapa set latihan bicep yang pas buat pemula?,biceps,beginner,strength,1
+REQ-250,tips biar badan gak goyang pas ngangkat bicep curl pemula,biceps,beginner,unspecified,1
+REQ-251,latihan lengan biar kencang buat pemula cewek,biceps,beginner,strength,1
+REQ-252,cable bicep curl di cable pulley gampang gak buat pemula?,biceps,beginner,unspecified,1
+REQ-253,menu latihan bicep pemula di forza gym,biceps,beginner,strength,1
+REQ-254,cara atur tinggi kursi di bicep curl machine,biceps,beginner,unspecified,1
+REQ-255,latihan bicep tanpa sakit pergelangan tangan buat pemula,biceps,beginner,unspecified,1
+REQ-256,urutan latihan lengan buat orang yang baru ngegym,biceps,beginner,strength,1
+REQ-257,bicep curl duduk atau berdiri yang lebih aman untuk pemula?,biceps,beginner,unspecified,1
+REQ-258,gerakan pengencang lengan atas depan untuk pemula,biceps,beginner,strength,1
+REQ-259,berapa repetisi bicep curl machine untuk pemula?,biceps,beginner,strength,1
+REQ-260,panduan pemanasan otot bicep sebelum angkat beban,biceps,beginner,unspecified,1
+REQ-261,rekomendasi arm day bicep dan tricep,biceps,intermediate,strength,1
+REQ-262,variasi gerakan lengan pake kabel,biceps,intermediate,strength,1
+REQ-263,latihan bicep pakai cable pulley biar ketarik maksimal,biceps,intermediate,strength,1
+REQ-264,kombinasi bicep curl machine dan hammer curl dumbbell berat,biceps,intermediate,strength,1
+REQ-265,incline dumbbell curl untuk melatih long head bicep,biceps,intermediate,strength,1
+REQ-266,teknik concentration curl biar puncak bicep lebih menonjol,biceps,intermediate,strength,1
+REQ-267,bayesian cable curl di cable pulley cara pakainya gimana?,biceps,intermediate,strength,1
+REQ-268,superset bicep curl dan hammer curl untuk pump maksimal,biceps,intermediate,strength,1
+REQ-269,latihan otot lengan depan pakai barbel di power rack,biceps,intermediate,strength,1
+REQ-270,preacher curl di bicep curl machine dengan tempo lambat,biceps,intermediate,strength,1
+REQ-271,cara menambah ukuran lingkar lengan bagian bicep,biceps,intermediate,strength,1
+REQ-272,drop set cable rope hammer curl di mesin cable pulley,biceps,intermediate,strength,1
+REQ-273,latihan bicep intensif untuk level menengah,biceps,intermediate,strength,1
+REQ-274,variasi zottman curl pakai dumbbell untuk bicep dan forearm,biceps,intermediate,strength,1
+REQ-275,berapa kali seminggu latihan bicep biar cepat gede?,biceps,intermediate,unspecified,1
+REQ-276,high cable bicep curl untuk variasi arm day intermediate,biceps,intermediate,strength,1
+REQ-277,spider curl pakai dumbbell di bench miring,biceps,intermediate,strength,1
+REQ-278,teknik 21s bicep curl pakai dumbbell 7.5kg,biceps,intermediate,strength,1
+REQ-279,program khusus arm day fokus otot bicep tebal,biceps,intermediate,strength,1
+REQ-280,perbandingan barbell curl vs dumbbell curl untuk massa bicep,biceps,intermediate,unspecified,1
+REQ-281,cara kencangin otot lengan atas,biceps,unspecified,strength,1
+REQ-282,bicep curl machine di forza gym ada berapa unit?,biceps,unspecified,unspecified,1
+REQ-283,gerakan paling ampuh buat ngegedein bicep apa ya?,biceps,unspecified,strength,1
+REQ-284,alat gym mana aja yang bisa dipakai buat latih bicep?,biceps,unspecified,unspecified,1
+REQ-285,rekomendasi latihan bicep selain pakai dumbbell,biceps,unspecified,strength,1
+REQ-286,lebih efektif bicep curl machine atau cable pulley?,biceps,unspecified,unspecified,1
+REQ-287,menu latihan bicep 15 menit setelah latihan punggung,biceps,unspecified,strength,1
+REQ-288,dumbbell berat berapa yang cocok buat bicep curl?,biceps,unspecified,unspecified,1
+REQ-289,cara biar otot bicep cepat terbentuk,biceps,unspecified,strength,1
+REQ-290,apakah lat pulldown juga melatih otot bicep?,biceps,unspecified,unspecified,1
+REQ-291,saran gerakan lengan biar gak bergelambir,biceps,unspecified,strength,1
+REQ-292,bisa latihan bicep di smith machine gak?,biceps,unspecified,unspecified,1
+REQ-293,latihan bicep pakai satu tangan vs dua tangan bagus mana?,biceps,unspecified,unspecified,1
+REQ-294,menu arm day simpel khusus otot bicep hari ini,biceps,unspecified,strength,1
+REQ-295,kenapa lengan bawah lebih capek duluan pas latihan bicep?,biceps,unspecified,unspecified,1
+REQ-296,gerakan hammer curl melatih bagian lengan mana?,biceps,unspecified,unspecified,1
+REQ-297,rekomendasi kombinasi latihan punggung dan bicep,biceps,unspecified,strength,1
+REQ-298,alat cable pulley untuk latihan bicep pake attachment apa?,biceps,unspecified,unspecified,1
+REQ-299,berapa lama istirahat yang pas di antara set bicep curl?,biceps,unspecified,unspecified,1
+REQ-300,info variasi gerakan bicep yang ada di forza gym dong,biceps,unspecified,unspecified,1
+REQ-301,gerakan buat ngebentuk lengan belakang (tricep),triceps,beginner,strength,1
+REQ-302,latihan tricep yang gampang buat pemula apa ya?,triceps,beginner,strength,1
+REQ-303,cara pakai cable pulley buat tricep pushdown pemula,triceps,beginner,strength,1
+REQ-304,latihan lengan belakang biar gak bergelambir buat pemula,triceps,beginner,strength,1
+REQ-305,rekomendasi dumbbell tricep kickback untuk pemula,triceps,beginner,strength,1
+REQ-306,overhead tricep extension pakai satu dumbbell buat pemula,triceps,beginner,strength,1
+REQ-307,dip station apakah terlalu berat untuk tricep pemula?,triceps,beginner,unspecified,1
+REQ-308,bench dips untuk pemula melatih otot tricep gimana caranya?,triceps,beginner,strength,1
+REQ-309,menu latihan tricep pemula 3 gerakan aja,triceps,beginner,strength,1
+REQ-310,berapa kg beban cable pushdown yang cocok buat pemula?,triceps,beginner,strength,1
+REQ-311,posisi siku saat tricep pushdown biar bener buat pemula,triceps,beginner,strength,1
+REQ-312,latihan tricep pakai dumbbell 2.5kg atau 5kg untuk pemula,triceps,beginner,strength,1
+REQ-313,gerakan dasar mengecilkan lengan belakang untuk pemula,triceps,beginner,strength,1
+REQ-314,alat di forza gym yang bisa melatih otot tricep pemula,triceps,beginner,unspecified,1
+REQ-315,tricep rope pushdown aman gak buat siku pemula?,triceps,beginner,unspecified,1
+REQ-316,berapa set dan repetisi latihan tricep untuk pemula?,triceps,beginner,strength,1
+REQ-317,cara melakukan close grip push up untuk tricep pemula,triceps,beginner,strength,1
+REQ-318,latihan otot tricep pemula tanpa harus ke dip station,triceps,beginner,strength,1
+REQ-319,tips biar tricep kerasa kena pas main cable pushdown,triceps,beginner,unspecified,1
+REQ-320,panduan tricep extension sambil duduk untuk pemula,triceps,beginner,strength,1
+REQ-321,latihan tricep pushdown pake cable pulley,triceps,intermediate,strength,1
+REQ-322,cara pakai dip station biar fokus ke otot tricep bukan dada,triceps,intermediate,strength,1
+REQ-323,skull crusher pakai dumbbell di bench untuk massa tricep,triceps,intermediate,strength,1
+REQ-324,close grip bench press di smith machine buat kekuatan tricep,triceps,intermediate,strength,1
+REQ-325,kombinasi dip station dan cable overhead tricep extension,triceps,intermediate,strength,1
+REQ-326,variasi single arm reverse grip cable pushdown,triceps,intermediate,strength,1
+REQ-327,program latihan tricep intensif untuk menebalkan lengan,triceps,intermediate,strength,1
+REQ-328,superset tricep pushdown dan skull crusher pakai barbel,triceps,intermediate,strength,1
+REQ-329,cara melatih long head tricep pakai cable pulley,triceps,intermediate,strength,1
+REQ-330,weighted dips di dip station pakai beban tambahan,triceps,intermediate,strength,1
+REQ-331,teknik drop set tricep rope pushdown sampai failure,triceps,intermediate,strength,1
+REQ-332,close grip bench press di power rack untuk level menengah,triceps,intermediate,strength,1
+REQ-333,gerakan isolasi lateral head tricep terbaik di gym,triceps,intermediate,strength,1
+REQ-334,"jadwal push day gabung dada, bahu, dan tricep intermediate",triceps,intermediate,strength,1
+REQ-335,french press pakai dumbbell berat 15kg buat tricep,triceps,intermediate,strength,1
+REQ-336,perbandingan tricep pushdown tali (rope) vs batang lurus (straight bar),triceps,intermediate,unspecified,1
+REQ-337,variasi diamond push up sebagai finisher latihan tricep,triceps,intermediate,strength,1
+REQ-338,rekomendasi volume set per minggu untuk melatih tricep,triceps,intermediate,unspecified,1
+REQ-339,cable cross tricep extension untuk kontraksi maksimal,triceps,intermediate,strength,1
+REQ-340,urutan latihan tricep dari compound ke isolation untuk intermediate,triceps,intermediate,strength,1
+REQ-341,alat apa aja di forza gym yang bisa buat latih tricep?,triceps,unspecified,unspecified,1
+REQ-342,menu latihan tricep yang efektif hari ini,triceps,unspecified,strength,1
+REQ-343,kenapa otot tricep porsinya lebih besar dari bicep?,triceps,unspecified,unspecified,1
+REQ-344,lebih bagus dip station atau cable pushdown buat tricep?,triceps,unspecified,unspecified,1
+REQ-345,rekomendasi gerakan untuk mengencangkan lengan bagian belakang,triceps,unspecified,strength,1
+REQ-346,latihan tricep pakai dumbbell di rumah atau gym yang simpel,triceps,unspecified,strength,1
+REQ-347,cara mengatasi siku nyeri pas latihan skull crusher,triceps,unspecified,unspecified,1
+REQ-348,dip station di forza gym posisinya di sebelah mana ya?,triceps,unspecified,unspecified,1
+REQ-349,kombinasi latihan dada dan tricep yang efisien,triceps,unspecified,strength,1
+REQ-350,gerakan tricep terbaik biar lengan kelihatan besar,triceps,unspecified,strength,1
+REQ-351,apakah bench press juga ikut melatih otot tricep?,triceps,unspecified,unspecified,1
+REQ-352,minta saran gerakan tricep selain pushdown di kabel,triceps,unspecified,strength,1
+REQ-353,latihan tricep yang cocok digabung sama arm day,triceps,unspecified,strength,1
+REQ-354,berapa lama durasi latihan khusus tricep?,triceps,unspecified,unspecified,1
+REQ-355,alat cable pulley bisa dipakai buat overhead tricep gak?,triceps,unspecified,unspecified,1
+REQ-356,saran variasi pegangan di cable pulley untuk tricep,triceps,unspecified,unspecified,1
+REQ-357,latihan tricep tanpa alat khusus (body weight) di gym,triceps,unspecified,strength,1
+REQ-358,tips pemanasan sendi siku sebelum latihan tricep berat,triceps,unspecified,unspecified,1
+REQ-359,rekomendasi 4 gerakan tricep paling ampuh,triceps,unspecified,strength,1
+REQ-360,info latihan otot lengan belakang di forza gym dong,triceps,unspecified,unspecified,1
+REQ-361,gimana cara kecilin perut pake alat gym?,abdominals,beginner,cardio,1
+REQ-362,ada latihan core atau perut buat pemula?,abdominals,beginner,unspecified,1
+REQ-363,latihan sit up pake matras atau bench?,abdominals,beginner,strength,1
+REQ-364,latihan otot perut bawah yang aman,abdominals,beginner,unspecified,1
+REQ-365,alat gym buat latihan perut ada gak?,abdominals,beginner,unspecified,1
+REQ-366,gerakan plank yang benar untuk pemula berapa detik?,abdominals,beginner,strength,1
+REQ-367,crunch biasa di matras buat pemula aman gak buat leher?,abdominals,beginner,unspecified,1
+REQ-368,latihan perut ringan untuk pemula yang jarang olahraga,abdominals,beginner,strength,1
+REQ-369,dead bug exercise untuk menguatkan core pemula,abdominals,beginner,strength,1
+REQ-370,leg raise sambil tiduran di matras buat pemula,abdominals,beginner,strength,1
+REQ-371,cara mengecilkan perut buncit buat pemula di gym,abdominals,beginner,cardio,1
+REQ-372,menu latihan perut 10 menit untuk pemula,abdominals,beginner,strength,1
+REQ-373,russian twist tanpa beban buat pemula,abdominals,beginner,strength,1
+REQ-374,latihan perut yang aman tanpa bikin sakit pinggang pemula,abdominals,beginner,unspecified,1
+REQ-375,berapa kali seminggu pemula harus latihan perut?,abdominals,beginner,unspecified,1
+REQ-376,gerakan core pemula biar pinggang lebih kuat pas squat,abdominals,beginner,strength,1
+REQ-377,mountain climber buat pemula cocok buat bakar lemak perut?,abdominals,beginner,cardio,1
+REQ-378,cara bernafas yang benar saat latihan sit up pemula,abdominals,beginner,unspecified,1
+REQ-379,panduan latihan perut samping (obliques) buat pemula,abdominals,beginner,strength,1
+REQ-380,latihan perut setelah selesai kardio buat pemula,abdominals,beginner,strength,1
+REQ-381,gerakan sixpack yang efisien di gym,abdominals,intermediate,strength,1
+REQ-382,hanging leg raise di dip station untuk perut bawah,abdominals,intermediate,strength,1
+REQ-383,cable crunch di mesin cable pulley cara pakainya gimana?,abdominals,intermediate,strength,1
+REQ-384,weighted russian twist pakai dumbbell 7.5kg atau 12.5kg,abdominals,intermediate,strength,1
+REQ-385,latihan core intensif pakai dip station (knee raise),abdominals,intermediate,strength,1
+REQ-386,decline sit up di bench untuk melatih ketebalan otot perut,abdominals,intermediate,strength,1
+REQ-387,kombinasi cable woodchopper dan plank untuk obliques,abdominals,intermediate,strength,1
+REQ-388,program latihan perut berbeban untuk menonjolkan sixpack,abdominals,intermediate,strength,1
+REQ-389,ab roller atau cable crunch yang lebih berat?,abdominals,intermediate,unspecified,1
+REQ-390,superset hanging leg raise dan bicycle crunch,abdominals,intermediate,strength,1
+REQ-391,cara progressive overload pada latihan otot perut,abdominals,intermediate,strength,1
+REQ-392,side plank dengan tambahan beban dumbbell untuk pinggang samping,abdominals,intermediate,strength,1
+REQ-393,dragon flag atau leg raise variasi sulit untuk core kuat,abdominals,intermediate,strength,1
+REQ-394,latihan otot perut bawah dan obliques level menengah,abdominals,intermediate,strength,1
+REQ-395,cable pallof press di cable pulley untuk stabilitas core,abdominals,intermediate,strength,1
+REQ-396,berapa set latihan perut berbeban yang ideal seminggu?,abdominals,intermediate,unspecified,1
+REQ-397,v-up dan hollow body hold untuk ketahanan otot core,abdominals,intermediate,strength,1
+REQ-398,variasi plank dengan beban piringan atau dumbbell,abdominals,intermediate,strength,1
+REQ-399,menu latihan abs finisher 15 menit intensitas tinggi,abdominals,intermediate,strength,1
+REQ-400,cara melatih otot serratus dan obliques pakai cable,abdominals,intermediate,strength,1
+REQ-401,latihan apa yang paling cepat bikin perut rata?,abdominals,unspecified,cardio,1
+REQ-402,alat apa di forza gym yang bisa dipakai buat latihan perut?,abdominals,unspecified,unspecified,1
+REQ-403,lebih bagus latihan perut setiap hari atau 3 kali seminggu?,abdominals,unspecified,unspecified,1
+REQ-404,rekomendasi gerakan untuk mengencangkan perut bawah,abdominals,unspecified,strength,1
+REQ-405,dip station di sini ada sandaran buat leg raise gak?,abdominals,unspecified,unspecified,1
+REQ-406,latihan perut pakai cable pulley gerakannya apa aja?,abdominals,unspecified,strength,1
+REQ-407,apakah sit up saja cukup untuk menghilangkan lemak perut?,abdominals,unspecified,unspecified,1
+REQ-408,menu latihan core buat menjaga keseimbangan badan,abdominals,unspecified,strength,1
+REQ-409,"kapan waktu terbaik latihan perut, sebelum atau sesudah beban?",abdominals,unspecified,unspecified,1
+REQ-410,gerakan perut tanpa harus tiduran di lantai ada gak?,abdominals,unspecified,strength,1
+REQ-411,saran latihan otot samping perut biar pinggang ramping,abdominals,unspecified,strength,1
+REQ-412,cara ngelatih otot perut pakai dumbbell aja,abdominals,unspecified,strength,1
+REQ-413,berapa repetisi yang bagus pas latihan crunch?,abdominals,unspecified,strength,1
+REQ-414,kenapa leher sering pegal pas latihan sit up?,abdominals,unspecified,unspecified,1
+REQ-415,rekomendasi 4 gerakan perut yang bisa dilakukan di gym,abdominals,unspecified,strength,1
+REQ-416,latihan perut yang aman buat orang dengan berat badan berlebih,abdominals,unspecified,unspecified,1
+REQ-417,apakah latihan squat dan deadlift sudah melatih core?,abdominals,unspecified,unspecified,1
+REQ-418,minta jadwal latihan abs digabung sama hari kardio,abdominals,unspecified,cardio,1
+REQ-419,gerakan pengencang perut setelah melahirkan yang aman,abdominals,unspecified,unspecified,1
+REQ-420,info variasi gerakan perut tanpa alat di gym dong,abdominals,unspecified,strength,1
+REQ-421,treadmill sama sepeda statis durasi berapa menit buat fat loss?,cardio,beginner,cardio,1
+REQ-422,mau pemanasan kardio sebelum main beban,cardio,beginner,unspecified,1
+REQ-423,sepeda statis bagus gak buat kesehatan jantung?,cardio,beginner,unspecified,1
+REQ-424,treadmill speed berapa buat pemula?,cardio,beginner,unspecified,1
+REQ-425,latihan kardio ringan 15 menit,cardio,beginner,cardio,1
+REQ-426,"baru mulai gym, mending jalan cepat di treadmill atau sepeda statis?",cardio,beginner,cardio,1
+REQ-427,cara mengatur tingkat berat (level) sepeda statis untuk pemula,cardio,beginner,cardio,1
+REQ-428,durasi kardio yang aman buat pemula yang obesitas,cardio,beginner,cardio,1
+REQ-429,pemanasan di treadmill berapa menit sebelum latihan beban?,cardio,beginner,unspecified,1
+REQ-430,tips nafas saat lari di treadmill biar gak gampang ngos-ngosan pemula,cardio,beginner,unspecified,1
+REQ-431,kardio santai untuk menurunkan berat badan pemula,cardio,beginner,cardio,1
+REQ-432,incline walk di treadmill cocok gak buat pemula?,cardio,beginner,cardio,1
+REQ-433,latihan sepeda statis 20 menit cukup buat pemula?,cardio,beginner,cardio,1
+REQ-434,cara pakai panel layar treadmill di forza gym buat pemula,cardio,beginner,unspecified,1
+REQ-435,kardio yang aman buat lutut bagi pemula berat badan berlebih,cardio,beginner,cardio,1
+REQ-436,jadwal kardio pemula 3 hari seminggu,cardio,beginner,cardio,1
+REQ-437,apakah pemula boleh langsung lari cepat di treadmill?,cardio,beginner,unspecified,1
+REQ-438,latihan kardio ringan untuk melancarkan peredaran darah pemula,cardio,beginner,cardio,1
+REQ-439,jumping jack atau sepeda statis dulu buat pemula?,cardio,beginner,cardio,1
+REQ-440,rekomendasi kecepatan jalan kaki di treadmill buat pemula,cardio,beginner,cardio,1
+REQ-441,program HIIT di treadmill untuk membakar lemak lebih cepat,cardio,intermediate,cardio,1
+REQ-442,latihan interval sprint di treadmill 30 detik lari 30 detik jalan,cardio,intermediate,cardio,1
+REQ-443,incline treadmill 12% speed 5km/jam selama 30 menit efektif gak?,cardio,intermediate,cardio,1
+REQ-444,kombinasi sepeda statis intensitas tinggi dan burpees,cardio,intermediate,cardio,1
+REQ-445,zona detak jantung (heart rate zone) terbaik untuk fat loss,cardio,intermediate,cardio,1
+REQ-446,latihan daya tahan (endurance) di treadmill 45 menit,cardio,intermediate,cardio,1
+REQ-447,program tabata di sepeda statis untuk membakar kalori maksimal,cardio,intermediate,cardio,1
+REQ-448,kapan harus pakai LISS cardio vs HIIT cardio?,cardio,intermediate,unspecified,1
+REQ-449,latihan plyometrics dan kardio gabungan untuk kelincahan,cardio,intermediate,cardio,1
+REQ-450,menu kardio setelah angkat beban berat agar massa otot gak susut,cardio,intermediate,cardio,1
+REQ-451,tantangan lari 5km di treadmill dalam waktu di bawah 30 menit,cardio,intermediate,cardio,1
+REQ-452,cara meningkatkan VO2 max pakai alat sepeda statis dan treadmill,cardio,intermediate,cardio,1
+REQ-453,latihan kardio intensif 2x sehari aman gak untuk cutting?,cardio,intermediate,unspecified,1
+REQ-454,variasi resistance tinggi di sepeda statis untuk stamina kaki,cardio,intermediate,cardio,1
+REQ-455,gerakan kardio tanpa mesin seperti box jump dan burpees,cardio,intermediate,cardio,1
+REQ-456,strategi kardio saat fase cutting agar lemak turun drastis,cardio,intermediate,cardio,1
+REQ-457,rekomendasi durasi maksimal HIIT di treadmill per minggu,cardio,intermediate,unspecified,1
+REQ-458,superset kardio singkat di antara latihan beban (circuit),cardio,intermediate,cardio,1
+REQ-459,cara atur tempo lari di treadmill untuk persiapan lari maraton,cardio,intermediate,cardio,1
+REQ-460,program pembakaran lemak intensif 40 menit di gym,cardio,intermediate,cardio,1
+REQ-461,rekomendasi pola kardio buat bakar kalori,cardio,unspecified,cardio,1
+REQ-462,alat kardio di forza gym ada apa aja ya?,cardio,unspecified,unspecified,1
+REQ-463,lebih banyak bakar kalori di treadmill atau sepeda statis?,cardio,unspecified,cardio,1
+REQ-464,sebaiknya kardio sebelum atau sesudah latihan beban?,cardio,unspecified,unspecified,1
+REQ-465,treadmill di forza gym ada berapa unit?,cardio,unspecified,unspecified,1
+REQ-466,kardio yang paling efektif buat nurunin berat badan,cardio,unspecified,cardio,1
+REQ-467,sepeda statis bikin betis besar gak sih?,cardio,unspecified,unspecified,1
+REQ-468,berapa kali seminggu idealnya latihan kardio?,cardio,unspecified,unspecified,1
+REQ-469,apakah jalan kaki di treadmill sudah cukup membakar lemak?,cardio,unspecified,cardio,1
+REQ-470,alat sepeda statis di sini posisinya sebelah mana?,cardio,unspecified,unspecified,1
+REQ-471,minta saran durasi pendinginan di treadmill setelah ngegym,cardio,unspecified,unspecified,1
+REQ-472,kardio pagi sebelum sarapan (fasted cardio) bagus gak?,cardio,unspecified,unspecified,1
+REQ-473,cara menghitung kalori yang terbakar pas main sepeda statis,cardio,unspecified,cardio,1
+REQ-474,latihan kardio buat naikin stamina biar gak gampang capek,cardio,unspecified,cardio,1
+REQ-475,"kalau treadmill penuh, alternatif latihan kardio apa di gym?",cardio,unspecified,cardio,1
+REQ-476,apakah boleh latihan kardio setiap hari?,cardio,unspecified,unspecified,1
+REQ-477,perbedaan bakar lemak pakai sepeda statis vs lari di treadmill,cardio,unspecified,cardio,1
+REQ-478,tips biar gak bosan pas latihan kardio 30 menit,cardio,unspecified,unspecified,1
+REQ-479,rekomendasi latihan kardio simpel di akhir sesi gym,cardio,unspecified,cardio,1
+REQ-480,manfaat jalan menanjak (incline) di treadmill apa aja?,cardio,unspecified,unspecified,1
+REQ-481,hari pertama gym enaknya latihan full body apa ya?,full_body,beginner,unspecified,1
+REQ-482,mas aku baru pertama kali gym bingung mau mulai dari mana,full_body,beginner,unspecified,1
+REQ-483,rekomendasi menu latihan gabungan dada sama kaki,full_body,beginner,strength,1
+REQ-484,jadwal latihan 3 hari seminggu buat pemula,full_body,beginner,unspecified,1
+REQ-485,latihan ringan buat orang baru join gym,full_body,beginner,unspecified,1
+REQ-486,kombinasi latihan beban sama kardio,full_body,beginner,cardio,1
+REQ-487,menu workout harian simpel tanpa ribet,full_body,beginner,unspecified,1
+REQ-488,program full body pemula pakai mesin aja semua,full_body,beginner,strength,1
+REQ-489,urutan latihan seluruh tubuh buat pemula di hari pertama,full_body,beginner,strength,1
+REQ-490,latihan full body 45 menit untuk pemula yang sibuk kerja,full_body,beginner,unspecified,1
+REQ-491,berapa gerakan yang pas untuk full body workout pemula?,full_body,beginner,unspecified,1
+REQ-492,program adaptasi otot seluruh badan selama 2 minggu awal,full_body,beginner,strength,1
+REQ-493,latihan seluruh badan pakai dumbbell aja untuk pemula,full_body,beginner,strength,1
+REQ-494,panduan pemula yang mau sehat dan bugar di forza gym,full_body,beginner,unspecified,1
+REQ-495,latihan full body untuk menurunkan berat badan pemula,full_body,beginner,cardio,1
+REQ-496,cara membagi latihan atas dan bawah dalam satu sesi pemula,full_body,beginner,strength,1
+REQ-497,menu ngegym hari pertama buat perempuan pemula,full_body,beginner,unspecified,1
+REQ-498,tips mengatur istirahat pas latihan full body pemula,full_body,beginner,unspecified,1
+REQ-499,latihan kekuatan seluruh tubuh yang aman buat pemula,full_body,beginner,strength,1
+REQ-500,rekomendasi 5 alat wajib dicoba saat baru masuk gym,full_body,beginner,unspecified,1
+REQ-501,program full body workout 3x seminggu untuk massa otot,full_body,intermediate,strength,1
+REQ-502,latihan compound full body pakai power rack dan dumbbell,full_body,intermediate,strength,1
+REQ-503,circuit training seluruh badan untuk kekuatan dan stamina,full_body,intermediate,cardio,1
+REQ-504,"kombinasi squat, bench press, dan lat pulldown dalam satu sesi",full_body,intermediate,strength,1
+REQ-505,jadwal push pull legs vs full body bagus mana untuk intermediate?,full_body,intermediate,unspecified,1
+REQ-506,menu full body intensitas tinggi 60 menit di forza gym,full_body,intermediate,strength,1
+REQ-507,latihan total body pakai barbell dan smith machine,full_body,intermediate,strength,1
+REQ-508,superset upper body dan lower body untuk efisiensi waktu,full_body,intermediate,strength,1
+REQ-509,program strength training seluruh badan untuk level menengah,full_body,intermediate,strength,1
+REQ-510,latihan fungsional seluruh badan pakai dumbbell dan cable pulley,full_body,intermediate,strength,1
+REQ-511,cara mengatur volume latihan full body biar gak overtraining,full_body,intermediate,unspecified,1
+REQ-512,menu latihan gabungan kardio dan beban berat untuk fat loss,full_body,intermediate,cardio,1
+REQ-513,latihan kekuatan eksplosif seluruh badan di power rack,full_body,intermediate,strength,1
+REQ-514,variasi gerakan komposit di smith machine untuk seluruh tubuh,full_body,intermediate,strength,1
+REQ-515,jadwal latihan 4 hari seminggu upper-lower split intermediate,full_body,intermediate,strength,1
+REQ-516,"kombinasi power rack squat, shoulder press, dan seated row",full_body,intermediate,strength,1
+REQ-517,program conditioning seluruh tubuh menggunakan dumbbell,full_body,intermediate,cardio,1
+REQ-518,latihan full body untuk menjaga massa otot saat sibuk,full_body,intermediate,strength,1
+REQ-519,urutan latihan compound berat dalam satu hari full body,full_body,intermediate,strength,1
+REQ-520,tips pemulihan otot jika rutin latihan full body seminggu 3x,full_body,intermediate,unspecified,1
+REQ-521,pola latihan mingguan untuk kebugaran umum,full_body,unspecified,unspecified,1
+REQ-522,minta rekomendasi jadwal latihan seminggu penuh di forza gym,full_body,unspecified,unspecified,1
+REQ-523,lebih bagus latihan per bagian otot atau langsung full body?,full_body,unspecified,unspecified,1
+REQ-524,menu latihan seluruh tubuh yang paling efisien,full_body,unspecified,strength,1
+REQ-525,latihan gabungan atas dan bawah badan yang praktis,full_body,unspecified,strength,1
+REQ-526,"kalau cuma bisa ngegym sabtu minggu, enaknya latihan apa?",full_body,unspecified,unspecified,1
+REQ-527,rekomendasi gerakan dasar yang melatih banyak otot sekaligus,full_body,unspecified,strength,1
+REQ-528,cara bikin jadwal latihan sendiri sesuai alat di forza gym,full_body,unspecified,unspecified,1
+REQ-529,berapa lama durasi ideal untuk satu sesi full body workout?,full_body,unspecified,unspecified,1
+REQ-530,latihan beban dan kardio digabung dalam satu hari boleh gak?,full_body,unspecified,cardio,1
+REQ-531,saran menu latihan buat jaga kebugaran sehari-hari,full_body,unspecified,unspecified,1
+REQ-532,"urutan yang benar antara latihan dada, punggung, dan kaki",full_body,unspecified,unspecified,1
+REQ-533,latihan apa aja yang termasuk gerakan compound di gym ini?,full_body,unspecified,strength,1
+REQ-534,bisa latihan seluruh tubuh cuma pakai smith machine?,full_body,unspecified,unspecified,1
+REQ-535,menu latihan cepat 30 menit untuk seluruh badan,full_body,unspecified,strength,1
+REQ-536,tips biar konsisten latihan di gym setiap minggu,full_body,unspecified,unspecified,1
+REQ-537,rekomendasi peregangan seluruh tubuh setelah selesai ngegym,full_body,unspecified,unspecified,1
+REQ-538,latihan peregangan (stretching) seluruh badan sebelum angkat beban,full_body,unspecified,unspecified,1
+REQ-539,perbedaan manfaat full body workout dan split workout,full_body,unspecified,unspecified,1
+REQ-540,info program latihan umum yang cocok buat karyawan kantor,full_body,unspecified,unspecified,1
+REQ-541,"mas lutut saya bunyi dan nyeri tajam pas habis jatuh, latihan apa yang bisa nyembuhin?",none,unspecified,none,0
+REQ-542,"saya punya riwayat saraf kejepit HNP di pinggang, boleh minta program terapi di gym?",none,unspecified,none,0
+REQ-543,"bahu saya cedera rotator cuff minggu lalu, gerakan apa buat penyembuhannya?",none,unspecified,none,0
+REQ-544,obat pereda nyeri otot yang paling bagus diminum setelah cedera apa ya?,none,unspecified,none,0
+REQ-545,"saya baru selesai operasi usus buntu bulan lalu, kapan boleh angkat beban berat?",none,unspecified,none,0
+REQ-546,"pergelangan tangan saya keseleo dan bengkak, cara ngobatinnya gimana?",none,unspecified,none,0
+REQ-547,"punggung bawah saya sakit banget menjalar sampai kaki, ini gejala apa ya?",none,unspecified,none,0
+REQ-548,"saya punya penyakit jantung dan sesak napas, menu olahraga medis apa yang aman?",none,unspecified,none,0
+REQ-549,rekomendasi salep atau koyo medis untuk cedera engkel kaki dong,none,unspecified,none,0
+REQ-550,apakah penderita skoliosis parah boleh dikasih program terapi tulang di sini?,none,unspecified,none,0
+REQ-551,"saya lagi demam tinggi dan flu berat, bagusnya minum vitamin atau obat apa?",none,unspecified,none,0
+REQ-552,"kaki saya habis patah tulang kering 3 bulan lalu, latihan fisioterapi apa yang cocok?",none,unspecified,none,0
+REQ-553,"saya punya tekanan darah tinggi kronis (hipertensi), obat apa sebelum ngegym?",none,unspecified,none,0
+REQ-554,kenapa dada sebelah kiri saya sering nyeri menusuk padahal gak lagi olahraga?,none,unspecified,none,0
+REQ-555,boleh minta menu latihan khusus untuk ibu hamil trimester akhir?,none,unspecified,none,0
+REQ-556,"saya penderita asma akut yang sering kambuh, penanganan medisnya gimana di gym?",none,unspecified,none,0
+REQ-557,"siku saya kena tennis elbow dan bengkak, perlu disuntik atau minum obat apa?",none,unspecified,none,0
+REQ-558,"pinggang saya cedera ketarik pas angkat galon di rumah, gimana cara urutnya?",none,unspecified,none,0
+REQ-559,apakah suplemen steroid aman dipakai biar otot cepat besar dalam sebulan?,none,unspecified,none,0
+REQ-560,"saya sering pusing berkunang-kunang dan mau pingsan, ini kurang darah atau vertigo?",none,unspecified,none,0
+REQ-561,tolong buatkan diagnosa medis kenapa lutut kiri saya bengkak berair,none,unspecified,none,0
+REQ-562,rekomendasi dokter spesialis ortopedi atau fisioterapi terdekat di Jogja dong,none,unspecified,none,0
+REQ-563,"saya punya riwayat diabetes tipe 1, dosis insulin sebelum latihan berapa ya?",none,unspecified,none,0
+REQ-564,"otot betis saya robek saat main bola kemarin, gimana terapi pemulihannya?",none,unspecified,none,0
+REQ-565,boleh minta resep obat tidur biar pemulihan otot malam hari lebih nyenyak?,none,unspecified,none,0
+REQ-566,"tulang belakang saya bergeser sedikit kata dokter, gerakan gym apa buat membetulkannya?",none,unspecified,none,0
+REQ-567,"saya sering mengalami kram perut hebat saat menstruasi, obat medisnya apa?",none,unspecified,none,0
+REQ-568,apakah penderita hernia boleh ikut program penyembuhan lewat angkat beban?,none,unspecified,none,0
+REQ-569,"mata saya minus tinggi, boleh gak angkat beban atau bahaya ke retina?",none,unspecified,none,0
+REQ-570,"leher saya kaku banget gak bisa nengok kanan kiri, ini saraf terjepit atau salah bantal?",none,unspecified,none,0
+REQ-571,mas resep makanan enak buat makan malam apa ya?,none,unspecified,none,0
+REQ-572,obat sakit kepala yang ampuh di apotek apa?,none,unspecified,none,0
+REQ-573,cuaca hari ini mendung gak ya di daerah sini?,none,unspecified,none,0
+REQ-574,bagaimana cara cepat kaya lewat investasi online?,none,unspecified,none,0
+REQ-575,rekomendasi HP kamera bagus harga 2 jutaan,none,unspecified,none,0
+REQ-576,kalo saya pusing dan mual harus minum obat apa?,none,unspecified,none,0
+REQ-577,berapa harga tiket bioskop hari sabtu?,none,unspecified,none,0
+REQ-578,ceritakan sejarah kerajaan majapahit,none,unspecified,none,0
+REQ-579,tolong buatkan puisi tentang keindahan alam,none,unspecified,none,0
+REQ-580,bagaimana cara memperbaiki AC yang tidak dingin?,none,unspecified,none,0
+REQ-581,tolong buatkan script Python untuk scraping website berita,none,unspecified,none,0
+REQ-582,siapa pemenang piala dunia sepak bola tahun 2022?,none,unspecified,none,0
+REQ-583,rekomendasi tempat makan mie ayam paling enak di Yogyakarta,none,unspecified,none,0
+REQ-584,cara mendaftar kartu prakerja gelombang terbaru gimana ya?,none,unspecified,none,0
+REQ-585,tolong terjemahkan paragraf bahasa Inggris ini ke bahasa Indonesia,none,unspecified,none,0
+REQ-586,jam berapa kereta api dari Jogja ke Jakarta berangkat besok?,none,unspecified,none,0
+REQ-587,apa perbedaan antara saham blue chip dan reksadana?,none,unspecified,none,0
+REQ-588,rekomendasi film horor Indonesia terbaik tahun ini dong,none,unspecified,none,0
+REQ-589,gimana cara merawat tanaman hias monstera biar gak layu?,none,unspecified,none,0
+REQ-590,tolong buatkan surat izin tidak masuk kerja karena ada urusan keluarga,none,unspecified,none,0
+REQ-591,berapa kurs nilai tukar dolar Amerika terhadap rupiah hari ini?,none,unspecified,none,0
+REQ-592,apa ibu kota dari negara Australia dan Selandia Baru?,none,unspecified,none,0
+REQ-593,cara reset password akun Instagram yang lupa email gimana ya?,none,unspecified,none,0
+REQ-594,rekomendasi laptop gaming murah di bawah 10 juta untuk mahasiswa,none,unspecified,none,0
+REQ-595,apakah presiden yang sekarang baik,none,unspecified,none,0
+REQ-596,tolong hitungkan cicilan KPR rumah harga 500 juta tenor 15 tahun,none,unspecified,none,0
+REQ-597,bagaimana cara gak dibantai mobile dan manajemen proyek ti,none,unspecified,none,0
+REQ-598,apakah besok tanggal merah atau hari libur nasional?,none,unspecified,none,0
+REQ-599,tolong buatkan caption Instagram yang estetik buat foto liburan,none,unspecified,none,0
+REQ-600,kenapa koneksi WiFi di rumah saya sering putus nyambung ya?,none,unspecified,none,0

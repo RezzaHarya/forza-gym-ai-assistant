@@ -1,0 +1,26 @@
+no,foto,nama_alat,kegunaan,keterangan,jumlah,kategori_equipment,target_otot_utama
+1,/assets/picture/bench-press.png,Bench Press,Melatih otot dada dan trisep,,3,barbell,chest
+2,/assets/picture/dip-station.png,Dip Station,Melatih otot trisep dan dada bawah,,1,other,triceps
+3,/assets/picture/dumbbell-2.5kg.png,Dumbbell,Melatih otot tubuh secara bebas (beban bebas),2.5 kg,2,dumbbell,full body
+4,/assets/picture/dumbbell-5kg.png,Dumbbell,Melatih otot tubuh secara bebas (beban bebas),5 kg,2,dumbbell,full body
+5,/assets/picture/dumbbell-7.5kg.png,Dumbbell,Melatih otot tubuh secara bebas (beban bebas),7.5 kg,2,dumbbell,full body
+6,/assets/picture/dumbbell-12.5kg.png,Dumbbell,Melatih otot tubuh secara bebas (beban bebas),12.5 kg,2,dumbbell,full body
+7,/assets/picture/dumbbell-15kg.png,Dumbbell,Melatih otot tubuh secara bebas (beban bebas),15 kg,2,dumbbell,full body
+8,/assets/picture/dumbbell-17.5kg.png,Dumbbell,Melatih otot tubuh secara bebas (beban bebas),17.5 kg,2,dumbbell,full body
+9,/assets/picture/dumbbell-20kg.png,Dumbbell,Melatih otot tubuh secara bebas (beban bebas),20 kg,2,dumbbell,full body
+10,/assets/picture/dumbbell-25kg.png,Dumbbell,Melatih otot tubuh secara bebas (beban bebas),25 kg,2,dumbbell,full body
+11,/assets/picture/dumbbell-27.5kg.png,Dumbbell,Melatih otot tubuh secara bebas (beban bebas),27.5 kg,2,dumbbell,full body
+12,/assets/picture/dumbbell-30kg.png,Dumbbell,Melatih otot tubuh secara bebas (beban bebas),30 kg,2,dumbbell,full body
+13,/assets/picture/treadmill.png,Treadmill,Melatih kardio (lari/jalan),,1,machine,cardio
+14,/assets/picture/sepeda-statis.png,Sepeda Statis,Melatih kardio dan otot kaki,,2,machine,cardio
+15,/assets/picture/v-squat-machine.png,V-Squat Machine,Melatih otot paha dan bokong,,1,machine,quadriceps
+16,/assets/picture/power-rack.png,Power Rack,Penyangga barbel untuk latihan beban berat,,1,barbell,full body
+17,/assets/picture/seated-leg-press.png,Seated Leg Press,Melatih otot kaki posisi duduk,,1,machine,quadriceps
+18,/assets/picture/smith-machine.png,Smith Machine,Melatih berbagai otot dengan barbel terpandu,,1,machine,full body
+19,/assets/picture/lat-pulldown.png,Lat Pulldown,Melatih otot punggung dan bisep,,1,cable,lats
+20,/assets/picture/leg-press.png,Leg Press,Melatih otot kaki dengan beban dorong,45 degree,1,machine,quadriceps
+21,/assets/picture/belt-squat.png,Belt Squat,Melatih otot kaki tanpa beban di punggung,,1,machine,quadriceps
+22,/assets/picture/shoulder-press.png,Shoulder Press,Melatih otot bahu dan trisep,,1,machine,shoulders
+23,/assets/picture/seated-cable-row.png,Seated Cable Row,Melatih otot punggung tengah dan bisep,,1,cable,middle back
+24,/assets/picture/cable-pulley.png,Cable Pulley,Melatih berbagai otot dengan tarikan kabel,,2,cable,full body
+25,/assets/picture/bicep-curl-machine.png,Bicep Curl Machine,Melatih otot bisep,,1,machine,biceps

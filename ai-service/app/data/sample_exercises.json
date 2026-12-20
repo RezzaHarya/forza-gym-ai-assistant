@@ -1,0 +1,123 @@
+{
+  "dataset_status": "dummy_week1",
+  "note": "Data dummy sementara buat tes minggu 1 sebelum data bersih dari tim DS masuk.",
+  "exercises": [
+    {
+      "name": "Leg Press",
+      "muscle_groups": ["legs", "full_body"],
+      "equipment_aliases": ["Leg Press Machine", "Leg Press"],
+      "sets": 3,
+      "reps": "10-12",
+      "rest_seconds": 60,
+      "notes": "Dorong beban pelan dan terkontrol, jangan kunci lutut waktu kaki lurus."
+    },
+    {
+      "name": "Goblet Squat",
+      "muscle_groups": ["legs", "full_body"],
+      "equipment_aliases": ["Dumbbell", "Kettlebell"],
+      "sets": 3,
+      "reps": "10-12",
+      "rest_seconds": 60,
+      "notes": "Pegang dumbbell di depan dada, jaga punggung tetap lurus waktu turun."
+    },
+    {
+      "name": "Leg Extension",
+      "muscle_groups": ["legs"],
+      "equipment_aliases": ["Leg Extension Machine", "Leg Extension"],
+      "sets": 3,
+      "reps": "12-15",
+      "rest_seconds": 60,
+      "notes": "Sesuaikan bantalan kaki dulu, angkat beban pelan tanpa disentak."
+    },
+    {
+      "name": "Dumbbell Bench Press",
+      "muscle_groups": ["chest", "full_body"],
+      "equipment_aliases": ["Dumbbell", "Bench Press", "Flat Bench"],
+      "sets": 3,
+      "reps": "10-12",
+      "rest_seconds": 60,
+      "notes": "Turunkan dumbbell sejajar dada, posisi siku agak serong sekitar 45 derajat."
+    },
+    {
+      "name": "Chest Press Machine",
+      "muscle_groups": ["chest"],
+      "equipment_aliases": ["Chest Press Machine", "Chest Press"],
+      "sets": 3,
+      "reps": "10-12",
+      "rest_seconds": 60,
+      "notes": "Atur tinggi kursi biar pegangan sejajar sama bagian tengah dada."
+    },
+    {
+      "name": "Lat Pulldown",
+      "muscle_groups": ["back", "full_body"],
+      "equipment_aliases": ["Lat Pulldown Machine", "Lat Pulldown", "Cable Machine"],
+      "sets": 3,
+      "reps": "10-12",
+      "rest_seconds": 60,
+      "notes": "Tarik bar ke arah dada atas sambil tahan bahu tetap turun."
+    },
+    {
+      "name": "One-Arm Dumbbell Row",
+      "muscle_groups": ["back"],
+      "equipment_aliases": ["Dumbbell"],
+      "sets": 3,
+      "reps": "10-12 per sisi",
+      "rest_seconds": 60,
+      "notes": "Jaga punggung rata, tarik dumbbell ke arah pinggang."
+    },
+    {
+      "name": "Dumbbell Shoulder Press",
+      "muscle_groups": ["shoulders", "full_body"],
+      "equipment_aliases": ["Dumbbell", "Shoulder Press Machine"],
+      "sets": 3,
+      "reps": "10-12",
+      "rest_seconds": 60,
+      "notes": "Dorong beban ke atas kepala dengan punggung bawah tetap stabil."
+    },
+    {
+      "name": "Dumbbell Lateral Raise",
+      "muscle_groups": ["shoulders"],
+      "equipment_aliases": ["Dumbbell"],
+      "sets": 3,
+      "reps": "12-15",
+      "rest_seconds": 45,
+      "notes": "Pakai beban ringan dulu, angkat ke samping sampai setinggi bahu."
+    },
+    {
+      "name": "Dumbbell Bicep Curl",
+      "muscle_groups": ["arms"],
+      "equipment_aliases": ["Dumbbell"],
+      "sets": 3,
+      "reps": "10-12",
+      "rest_seconds": 45,
+      "notes": "Usahakan siku tetap diam di samping badan biar fokus ke bicep."
+    },
+    {
+      "name": "Cable Tricep Pushdown",
+      "muscle_groups": ["arms"],
+      "equipment_aliases": ["Cable Machine", "Tricep Pushdown"],
+      "sets": 3,
+      "reps": "10-12",
+      "rest_seconds": 45,
+      "notes": "Dorong pegangan ke bawah sampai tangan lurus, jangan ayun bahu."
+    },
+    {
+      "name": "Plank",
+      "muscle_groups": ["core", "full_body"],
+      "equipment_aliases": ["Matras", "Yoga Mat", "Bodyweight"],
+      "sets": 3,
+      "reps": "30-45 detik",
+      "rest_seconds": 45,
+      "notes": "Jaga posisi badan lurus dari bahu sampai tumit, kencangkan perut."
+    },
+    {
+      "name": "Treadmill Brisk Walk",
+      "muscle_groups": ["cardio"],
+      "equipment_aliases": ["Treadmill"],
+      "sets": 1,
+      "reps": "15-20 menit",
+      "rest_seconds": 60,
+      "notes": "Mulai dari jalan santai buat pemanasan, lalu naikkan kecepatan pelan-pelan."
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Preserve original V2 CSV bytes across Windows/Linux (dataset SHA-256 verification).
+ai-service/app/data/dataset_permintaan_latihan_v2.csv -text

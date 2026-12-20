@@ -1,0 +1,188 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, CircleUserRound, LogOut, X } from "lucide-react";
+import { checkSession } from "@/services/auth";
+
+export function Brand({ compact = false }) {
+  return (
+    <Link
+      href="/"
+      className={`brand ${compact ? "brand-compact" : ""}`}
+      aria-label="Forza GYM — halaman utama"
+    >
+      <span className="brand-wordmark">
+        <strong>FORZA</strong>
+        <small>GYM</small>
+      </span>
+    </Link>
+  );
+}
+
+export function PublicHeader({ landing = false }) {
+  return (
+    <header className={`topbar${landing ? " landing-site-topbar" : ""}`}>
+      <div className="topbar-inner">
+        <Brand />
+        <span className="topbar-divider" aria-hidden="true" />
+        <span className="topbar-title">Asisten latihan</span>
+
+        <nav className="topbar-nav" aria-label="Navigasi utama">
+          <span className="new-member">{landing ? "PILIH AREA" : "MEMBER"}</span>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+export function AdminHeader({ onLogout }) {
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [showProfile, setShowProfile] = useState(false);
+  const [currentAdmin, setCurrentAdmin] = useState(null);
+  const [profileDisplay, setProfileDisplay] = useState({});
+  const [profileDraft, setProfileDraft] = useState({ displayName: "", displayUsername: "", displayEmail: "" });
+  const [profileSaved, setProfileSaved] = useState(false);
+  const profileRef = useRef(null);
+
+  useEffect(() => {
+    checkSession().then((admin) => {
+      setCurrentAdmin(admin);
+      try {
+        const saved = JSON.parse(localStorage.getItem(`forza-admin-profile-${admin.id}`) || "{}");
+        setProfileDisplay(saved);
+      } catch {
+        setProfileDisplay({});
+      }
+    }).catch(() => {});
+    function closeOnOutsideClick(event) {
+      if (!profileRef.current?.contains(event.target)) setProfileOpen(false);
+    }
+    function closeOnEscape(event) {
+      if (event.key === "Escape") setProfileOpen(false);
+    }
+    document.addEventListener("mousedown", closeOnOutsideClick);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("mousedown", closeOnOutsideClick);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, []);
+
+  return (
+    <header className="topbar">
+      <div className="topbar-inner admin-topbar">
+        <Brand />
+        <span className="topbar-divider" aria-hidden="true" />
+        <span className="admin-nav-active">Inventaris alat</span>
+
+        <nav className="topbar-nav" aria-label="Navigasi admin">
+          <Link className="button button-area small" href="/latihan">
+            Lihat halaman member
+          </Link>
+          <div className="profile-menu" ref={profileRef}>
+            <button
+              className="profile-trigger"
+              type="button"
+              aria-expanded={profileOpen}
+              aria-haspopup="menu"
+              onClick={() => setProfileOpen((open) => !open)}
+            >
+              <CircleUserRound size={19} />
+              <span>
+                <b>ADMIN</b>
+                <small>{profileDisplay.displayUsername || currentAdmin?.username || "Forza GYM"}</small>
+              </span>
+              <ChevronDown
+                size={15}
+                className={profileOpen ? "chevron-open" : ""}
+              />
+            </button>
+            {profileOpen && (
+              <div className="profile-dropdown" role="menu">
+                <div className="profile-summary">
+                  <b>{profileDisplay.displayName || currentAdmin?.username || "Admin"}</b>
+                  <span>{profileDisplay.displayEmail || currentAdmin?.email || "Akun admin"}</span>
+                  <small>Username: {profileDisplay.displayUsername || currentAdmin?.username || "—"}</small>
+                  <small>Role: {currentAdmin?.role || "ADMIN"}</small>
+                </div>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setProfileOpen(false);
+                    setProfileDraft({
+                      displayName: profileDisplay.displayName || currentAdmin?.username || "",
+                      displayUsername: profileDisplay.displayUsername || currentAdmin?.username || "",
+                      displayEmail: profileDisplay.displayEmail || currentAdmin?.email || "",
+                    });
+                    setProfileSaved(false);
+                    setShowProfile(true);
+                  }}
+                >
+                  Edit profil
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="profile-logout"
+                  onClick={onLogout}
+                >
+                  <LogOut size={15} /> Keluar
+                </button>
+              </div>
+            )}
+          </div>
+        </nav>
+      </div>
+      {showProfile && (
+        <div
+          className="modal-backdrop"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setShowProfile(false);
+          }}
+        >
+          <section
+            className="confirm-modal account-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="account-title"
+          >
+            <button
+              className="modal-close"
+              type="button"
+              onClick={() => setShowProfile(false)}
+              aria-label="Tutup data diri"
+            >
+              <X size={18} />
+            </button>
+            <span className="modal-icon"><CircleUserRound size={20} /></span>
+            <h2 id="account-title">Edit profil</h2>
+            <p className="account-intro">Ubah nama, username, dan email yang tampil di profil pada browser ini. Data login dan database tidak berubah.</p>
+            <form className="profile-display-form" onSubmit={(event) => {
+              event.preventDefault();
+              const nextProfile = {
+                displayName: profileDraft.displayName.trim(),
+                displayUsername: profileDraft.displayUsername.trim(),
+                displayEmail: profileDraft.displayEmail.trim(),
+              };
+              localStorage.setItem(`forza-admin-profile-${currentAdmin?.id || "current"}`, JSON.stringify(nextProfile));
+              setProfileDisplay(nextProfile);
+              setProfileSaved(true);
+            }}>
+              <label>Nama tampilan<input required maxLength={60} value={profileDraft.displayName} onChange={(event) => setProfileDraft({ ...profileDraft, displayName: event.target.value })} /></label>
+              <label>Username tampilan<input required maxLength={40} value={profileDraft.displayUsername} onChange={(event) => setProfileDraft({ ...profileDraft, displayUsername: event.target.value })} /></label>
+              <label>Email tampilan<input type="email" required maxLength={120} value={profileDraft.displayEmail} onChange={(event) => setProfileDraft({ ...profileDraft, displayEmail: event.target.value })} /></label>
+              <dl className="account-details">
+                <div><dt>Role akun</dt><dd>{currentAdmin?.role || "ADMIN"}</dd></div>
+              </dl>
+              {profileSaved && <p className="profile-form-success" role="status">Profil tampilan tersimpan di browser ini.</p>}
+              <button className="button button-primary account-close" type="submit">Simpan profil</button>
+            </form>
+          </section>
+        </div>
+      )}
+    </header>
+  );
+}

@@ -1,0 +1,14 @@
+notebooks/
+tests/
+scripts/
+requirements-dev.txt
+app/data/dataset_permintaan_latihan_v1.csv
+app/data/dataset_permintaan_latihan_v2.csv
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+.env
+.env.*
+.vercel/
+README.md

@@ -24,6 +24,8 @@ Jangan commit kredensial atau berkas `.env` asli.
 
 ## Model ML
 
+[Unduh model AI melalui Google Drive](https://drive.google.com/drive/folders/1nMgtDBlLXRkRR60c6Er642JfmiLj8ADN?usp=sharing). Unduh `muscle_classifier.joblib` dan simpan di `ai-service/app/models/muscle_classifier.joblib`.
+
 Artefak classifier tersedia di [ai-service/app/models/muscle_classifier.joblib](ai-service/app/models/muscle_classifier.joblib). Unduh melalui GitHub atau gunakan berkas dalam ZIP. Model dimuat otomatis oleh layanan AI. Untuk pelatihan ulang, jalankan `python scripts/train_classifier.py` dari folder `ai-service`. Lihat [README AI](ai-service/README.md) untuk metrik, batasan dan evaluasi. Muat hanya artefak tepercaya.
 
 ## Pengujian

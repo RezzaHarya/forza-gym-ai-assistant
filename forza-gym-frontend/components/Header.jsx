@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, CircleUserRound, LogOut, X } from "lucide-react";
+import { ChevronDown, CircleUserRound, LogOut, Menu, X } from "lucide-react";
 import { checkSession } from "@/services/auth";
 
 export function Brand({ compact = false }) {
@@ -36,7 +36,7 @@ export function PublicHeader({ landing = false }) {
   );
 }
 
-export function AdminHeader({ onLogout }) {
+export function AdminHeader({ onLogout, menuOpen = false, onMenuToggle }) {
   const [profileOpen, setProfileOpen] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
   const [currentAdmin, setCurrentAdmin] = useState(null);
@@ -74,7 +74,7 @@ export function AdminHeader({ onLogout }) {
       <div className="topbar-inner admin-topbar">
         <Brand />
         <span className="topbar-divider" aria-hidden="true" />
-        <span className="admin-nav-active">Inventaris alat</span>
+        <span className="admin-nav-active">Dashboard admin</span>
 
         <nav className="topbar-nav" aria-label="Navigasi admin">
           <Link className="button button-area small" href="/latihan">
@@ -133,6 +133,16 @@ export function AdminHeader({ onLogout }) {
               </div>
             )}
           </div>
+          <button
+            className="admin-menu-toggle"
+            type="button"
+            aria-label={menuOpen ? "Tutup menu admin" : "Buka menu admin"}
+            aria-expanded={menuOpen}
+            aria-controls="admin-sidebar"
+            onClick={onMenuToggle}
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </nav>
       </div>
       {showProfile && (

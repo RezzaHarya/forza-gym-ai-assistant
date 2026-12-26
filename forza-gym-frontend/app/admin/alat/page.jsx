@@ -14,7 +14,7 @@ import {
   ChevronDown,
   Upload,
 } from "lucide-react";
-import { AdminHeader } from "@/components/Header";
+import { AdminDashboard } from "@/components/AdminDashboard";
 import { checkSession, logout } from "@/services/auth";
 import {
   deleteEquipment,
@@ -281,8 +281,7 @@ export default function InventoryPage() {
     count: rows.filter((row) => row.muscle_group === key).length,
   }));
   return (
-    <>
-      <AdminHeader onLogout={onLogout} />
+    <AdminDashboard active="equipment" onLogout={onLogout}>
       <main className="admin-shell">
         <div className="admin-title-row">
           <div>
@@ -676,6 +675,6 @@ export default function InventoryPage() {
           </section>
         </div>
       )}
-    </>
+    </AdminDashboard>
   );
 }

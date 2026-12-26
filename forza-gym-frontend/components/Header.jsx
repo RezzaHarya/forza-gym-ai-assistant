@@ -73,8 +73,6 @@ export function AdminHeader({ onLogout, menuOpen = false, onMenuToggle }) {
     <header className="topbar">
       <div className="topbar-inner admin-topbar">
         <Brand />
-        <span className="topbar-divider" aria-hidden="true" />
-        <span className="admin-nav-active">Dashboard admin</span>
 
         <nav className="topbar-nav" aria-label="Navigasi admin">
           <Link className="button button-area small" href="/latihan">

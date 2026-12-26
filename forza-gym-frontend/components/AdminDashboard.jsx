@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ShieldCheck, Dumbbell, X } from "lucide-react";
+import { ShieldCheck, Dumbbell, X, PanelLeftClose, PanelLeftOpen, LayoutDashboard } from "lucide-react";
 import { AdminHeader } from "@/components/Header";
 
 const items = [
@@ -13,7 +13,20 @@ const items = [
 
 export function AdminDashboard({ active, onLogout, children }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const pathname = usePathname();
+
+  useEffect(() => {
+    setCollapsed(localStorage.getItem("forza-admin-sidebar-collapsed") === "true");
+  }, []);
+
+  function toggleCollapsed() {
+    setCollapsed((current) => {
+      const next = !current;
+      localStorage.setItem("forza-admin-sidebar-collapsed", String(next));
+      return next;
+    });
+  }
 
   useEffect(() => {
     setMenuOpen(false);
@@ -35,7 +48,7 @@ export function AdminDashboard({ active, onLogout, children }) {
         menuOpen={menuOpen}
         onMenuToggle={() => setMenuOpen((open) => !open)}
       />
-      <div className="admin-dashboard-layout">
+      <div className={`admin-dashboard-layout${collapsed ? " is-collapsed" : ""}`}>
         <button
           type="button"
           className={`admin-sidebar-backdrop${menuOpen ? " is-visible" : ""}`}
@@ -55,6 +68,15 @@ export function AdminDashboard({ active, onLogout, children }) {
             </div>
             <button
               type="button"
+              className="admin-sidebar-collapse"
+              aria-label={collapsed ? "Perlihatkan sidebar penuh" : "Ciutkan sidebar"}
+              title={collapsed ? "Perlihatkan sidebar penuh" : "Ciutkan sidebar"}
+              onClick={toggleCollapsed}
+            >
+              {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
+            </button>
+            <button
+              type="button"
               className="admin-sidebar-close"
               aria-label="Tutup menu admin"
               onClick={() => setMenuOpen(false)}
@@ -62,6 +84,15 @@ export function AdminDashboard({ active, onLogout, children }) {
               <X size={18} />
             </button>
           </div>
+          <Link
+            href="/admin/alat"
+            className="admin-sidebar-dashboard-link"
+            aria-label="Dashboard admin"
+            title={collapsed ? "Dashboard admin" : undefined}
+          >
+            <LayoutDashboard size={18} strokeWidth={1.9} />
+            <span>Dashboard admin</span>
+          </Link>
           <p className="admin-sidebar-label">PENGELOLAAN</p>
           <nav className="admin-sidebar-nav">
             {items.map(({ href, label, icon: Icon, key }) => (
@@ -70,6 +101,7 @@ export function AdminDashboard({ active, onLogout, children }) {
                 href={href}
                 className={`admin-sidebar-link${active === key ? " is-active" : ""}`}
                 aria-current={active === key ? "page" : undefined}
+                title={collapsed ? label : undefined}
               >
                 <Icon size={18} strokeWidth={1.9} />
                 <span>{label}</span>

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ShieldCheck, Dumbbell, X, PanelLeftClose, PanelLeftOpen, LayoutDashboard } from "lucide-react";
+import { ShieldCheck, Dumbbell, X, PanelLeftClose, PanelLeftOpen, LayoutDashboard, ArrowRight } from "lucide-react";
 import { AdminHeader } from "@/components/Header";
 
 const items = [
@@ -85,10 +85,11 @@ export function AdminDashboard({ active, onLogout, children }) {
             </button>
           </div>
           <Link
-            href="/admin/alat"
-            className="admin-sidebar-dashboard-link"
+            href="/admin"
+            className={`admin-sidebar-dashboard-link${active === "dashboard" ? " is-active" : ""}`}
             aria-label="Dashboard admin"
             title={collapsed ? "Dashboard admin" : undefined}
+            aria-current={active === "dashboard" ? "page" : undefined}
           >
             <LayoutDashboard size={18} strokeWidth={1.9} />
             <span>Dashboard admin</span>
@@ -108,6 +109,15 @@ export function AdminDashboard({ active, onLogout, children }) {
               </Link>
             ))}
           </nav>
+          <p className="admin-sidebar-label admin-sidebar-member-label">AREA MEMBER</p>
+          <Link
+            href="/latihan"
+            className="admin-sidebar-member-link"
+            title={collapsed ? "Halaman member" : undefined}
+          >
+            <ArrowRight size={18} strokeWidth={1.9} />
+            <span>Halaman member</span>
+          </Link>
         </aside>
         <div className="admin-dashboard-main">{children}</div>
       </div>

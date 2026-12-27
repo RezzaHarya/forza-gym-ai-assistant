@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, CircleUserRound, LogOut, Menu, X } from "lucide-react";
+import { CircleUserRound, LogOut, Menu, X } from "lucide-react";
 import { checkSession } from "@/services/auth";
 
 export function Brand({ compact = false }) {
@@ -75,9 +75,6 @@ export function AdminHeader({ onLogout, menuOpen = false, onMenuToggle }) {
         <Brand />
 
         <nav className="topbar-nav" aria-label="Navigasi admin">
-          <Link className="button button-area small" href="/latihan">
-            Lihat halaman member
-          </Link>
           <div className="profile-menu" ref={profileRef}>
             <button
               className="profile-trigger"
@@ -89,12 +86,7 @@ export function AdminHeader({ onLogout, menuOpen = false, onMenuToggle }) {
               <CircleUserRound size={19} />
               <span>
                 <b>ADMIN</b>
-                <small>{profileDisplay.displayUsername || currentAdmin?.username || "Forza GYM"}</small>
               </span>
-              <ChevronDown
-                size={15}
-                className={profileOpen ? "chevron-open" : ""}
-              />
             </button>
             {profileOpen && (
               <div className="profile-dropdown" role="menu">

@@ -21,6 +21,8 @@ export function Brand({ compact = false }) {
 }
 
 export function PublicHeader({ landing = false }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <header className={`topbar${landing ? " landing-site-topbar" : ""}`}>
       <div className="topbar-inner">
@@ -29,7 +31,27 @@ export function PublicHeader({ landing = false }) {
         <span className="topbar-title">Asisten latihan</span>
 
         <nav className="topbar-nav" aria-label="Navigasi utama">
-          <span className="new-member">{landing ? "PILIH AREA" : "MEMBER"}</span>
+          {landing ? (
+            <>
+              <div className={`landing-nav-links${menuOpen ? " is-open" : ""}`}>
+                <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
+                <a href="#about-us" onClick={() => setMenuOpen(false)}>About Us</a>
+                <a href="#location" onClick={() => setMenuOpen(false)}>Location</a>
+                <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+              </div>
+              <button
+                className="landing-nav-toggle"
+                type="button"
+                aria-label={menuOpen ? "Tutup navigasi" : "Buka navigasi"}
+                aria-expanded={menuOpen}
+                onClick={() => setMenuOpen((open) => !open)}
+              >
+                {menuOpen ? <X size={20} /> : <Menu size={20} />}
+              </button>
+            </>
+          ) : (
+            <span className="new-member">MEMBER</span>
+          )}
         </nav>
       </div>
     </header>

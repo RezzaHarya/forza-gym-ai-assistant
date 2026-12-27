@@ -2326,6 +2326,312 @@ button {
   }
 }
 
+/* Data-driven admin home */
+.admin-overview-title {
+  margin-bottom: 24px;
+}
+.admin-overview-eyebrow,
+.admin-overview-panel-kicker {
+  color: #ef7185;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+.admin-overview-title h1 {
+  margin-top: 7px;
+}
+.admin-overview-title p {
+  margin-top: 7px;
+}
+.admin-live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #303037;
+  border-radius: 99px;
+  color: #bdbdc5;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.admin-live-indicator > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #61c994;
+  box-shadow: 0 0 0 3px #61c99420;
+}
+.admin-overview-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.admin-overview-metric {
+  min-height: 150px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px;
+  border: 1px solid #303037;
+  border-radius: 13px;
+  background: #19191d;
+}
+.admin-overview-metric-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+  border: 1px solid #393941;
+  border-radius: 9px;
+  color: #f0788b;
+}
+.admin-overview-metric-label {
+  color: #aaaab3;
+  font-size: 10px;
+}
+.admin-overview-metric > strong {
+  margin-top: 6px;
+  color: #f4f4f6;
+  font-size: 25px;
+  line-height: 1.1;
+}
+.admin-overview-metric > small {
+  margin-top: 6px;
+  color: #85858f;
+  font-size: 9px;
+}
+.admin-overview-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(330px, .85fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+.admin-overview-panel {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #303037;
+  border-radius: 13px;
+  background: #19191d;
+}
+.admin-overview-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.admin-overview-panel-heading h2 {
+  margin: 6px 0 0;
+  color: #f1f1f3;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.admin-overview-panel-total {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #9b9ba5;
+  font-size: 9px;
+  white-space: nowrap;
+}
+.admin-overview-heading-icon {
+  flex: 0 0 auto;
+  color: #8e8e98;
+}
+.admin-distribution-list {
+  display: grid;
+  gap: 14px;
+}
+.admin-distribution-row {
+  display: grid;
+  gap: 7px;
+}
+.admin-distribution-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #c9c9cf;
+  font-size: 10px;
+}
+.admin-distribution-label b {
+  color: #e7e7eb;
+  font-size: 10px;
+}
+.admin-distribution-track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #2b2b31;
+}
+.admin-distribution-track > span {
+  height: 100%;
+  display: block;
+  min-width: 5px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #bd2945, #ff7588);
+}
+.admin-chart-caption {
+  margin: 18px 0 0;
+  color: #7f7f89;
+  font-size: 9px;
+  line-height: 1.5;
+}
+.admin-reference-list,
+.admin-recent-list {
+  display: grid;
+}
+.admin-reference-row,
+.admin-recent-row {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-top: 1px solid #2b2b31;
+}
+.admin-reference-rank {
+  width: 25px;
+  flex: 0 0 auto;
+  color: #787882;
+  font-size: 9px;
+  font-weight: 700;
+}
+.admin-reference-name,
+.admin-recent-name {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.admin-reference-name strong,
+.admin-recent-name strong {
+  overflow: hidden;
+  color: #dedee3;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.admin-reference-name small,
+.admin-recent-name small {
+  color: #85858f;
+  font-size: 9px;
+}
+.admin-reference-count {
+  display: grid;
+  gap: 3px;
+  margin-left: auto;
+  text-align: right;
+}
+.admin-reference-count b {
+  color: #f2a0ac;
+  font-size: 12px;
+}
+.admin-reference-count small {
+  color: #85858f;
+  font-size: 8px;
+}
+.admin-overview-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+.admin-recent-row {
+  min-height: 51px;
+}
+.admin-recent-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #ef7185;
+}
+.admin-recent-row time {
+  margin-left: auto;
+  color: #85858f;
+  font-size: 9px;
+  white-space: nowrap;
+}
+.admin-overview-note {
+  padding: 20px;
+  border: 1px solid #4a2a32;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #25171c, #19191d 75%);
+}
+.admin-overview-note-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 15px;
+  border: 1px solid #5d3440;
+  border-radius: 9px;
+  color: #f0788b;
+}
+.admin-overview-note h2 {
+  margin: 7px 0 9px;
+  color: #f3e9ec;
+  font-size: 13px;
+}
+.admin-overview-note p {
+  margin: 0;
+  color: #b6a7ad;
+  font-size: 10px;
+  line-height: 1.7;
+}
+.admin-overview-note-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 16px;
+  color: #ff9aaa;
+  font-size: 10px;
+  font-weight: 700;
+}
+.admin-overview-loading,
+.admin-overview-empty {
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #9696a0;
+  font-size: 10px;
+  text-align: center;
+}
+@media (max-width: 1100px) {
+  .admin-overview-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .admin-overview-panels,
+  .admin-overview-bottom-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .admin-overview-title {
+    display: grid;
+    gap: 12px;
+  }
+  .admin-overview-metrics {
+    gap: 9px;
+  }
+  .admin-overview-metric {
+    min-height: 136px;
+    padding: 14px;
+  }
+  .admin-overview-panel,
+  .admin-overview-note {
+    padding: 16px;
+  }
+  .admin-reference-name strong {
+    max-width: 160px;
+  }
+}
+
 /* Header/footer yang ringkas dan tipografi sans-serif. */
 .brand-wordmark {
   display: grid;

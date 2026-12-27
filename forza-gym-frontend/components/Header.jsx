@@ -38,6 +38,15 @@ export function PublicHeader({ landing = false }) {
                 <a href="#about-us" onClick={() => setMenuOpen(false)}>About Us</a>
                 <a href="#location" onClick={() => setMenuOpen(false)}>Location</a>
                 <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+                <a
+                  className="landing-nav-membership"
+                  href="https://forzagymyk.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Join Us / Membership
+                </a>
               </div>
               <button
                 className="landing-nav-toggle"

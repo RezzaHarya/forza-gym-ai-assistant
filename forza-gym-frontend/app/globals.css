@@ -1744,6 +1744,23 @@ button {
 .landing-nav-links a:focus-visible::after {
   transform: scaleX(1);
 }
+.landing-nav-links .landing-nav-membership {
+  padding: 9px 13px;
+  border: 1px solid #59303a;
+  border-radius: 999px;
+  background: #2a171c;
+  color: #ff9aaa;
+  white-space: nowrap;
+}
+.landing-nav-links .landing-nav-membership::after {
+  display: none;
+}
+.landing-nav-links .landing-nav-membership:hover,
+.landing-nav-links .landing-nav-membership:focus-visible {
+  border-color: #f2778b;
+  background: #351c23;
+  color: #fff;
+}
 .landing-nav-toggle {
   display: none;
   width: 40px;
@@ -2075,6 +2092,10 @@ button {
   }
   .landing-nav-links a::after {
     display: none;
+  }
+  .landing-nav-links .landing-nav-membership {
+    margin-top: 4px;
+    text-align: center;
   }
   .landing-about-section {
     grid-template-columns: 1fr;

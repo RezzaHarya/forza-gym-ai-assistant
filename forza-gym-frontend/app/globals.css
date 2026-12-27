@@ -2678,41 +2678,6 @@ button {
   border-top: 1px solid var(--border);
   font-size: 11px;
 }
-.footer-admin-button {
-  min-height: 42px;
-  padding: 0 18px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #51404a;
-  border-radius: 9px;
-  background: #21191e;
-  color: #f5d8de;
-  font-size: 12px;
-  font-weight: 700;
-  transition:
-    background-color 0.18s,
-    border-color 0.18s,
-    color 0.18s,
-    transform 0.12s,
-    box-shadow 0.18s;
-}
-.footer-admin-button:hover {
-  background: #3a2029;
-  border-color: #b9435a;
-  color: #fff;
-  box-shadow: 0 4px 14px #dc264722;
-}
-.footer-admin-button:active {
-  background: #dc2647;
-  border-color: #dc2647;
-  color: #fff;
-  transform: scale(0.97);
-}
-.footer-admin-button:focus-visible {
-  outline: 2px solid #ff7588;
-  outline-offset: 3px;
-}
 @media (max-width: 650px) {
   .topbar-nav {
     gap: 12px;
@@ -2747,38 +2712,6 @@ button {
 }
 .site-footer .brand-wordmark strong {
   color: var(--text);
-}
-.footer-admin-button {
-  min-height: 42px;
-  padding: 0 18px;
-  border: 1px solid #493039;
-  border-radius: 9px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #f3c0c8;
-  background: #27171c;
-  font-size: 12px;
-  font-weight: 600;
-  transition:
-    color 0.18s ease,
-    background-color 0.18s ease,
-    border-color 0.18s ease,
-    transform 0.14s ease;
-}
-.footer-admin-button:hover,
-.footer-admin-button:focus-visible {
-  color: #fff;
-  background: #8f1e36;
-  border-color: #dc2647;
-}
-.footer-admin-button:active {
-  background: #651529;
-  transform: scale(0.98);
-}
-.footer-admin-button:focus-visible {
-  outline: 2px solid #ff7588;
-  outline-offset: 3px;
 }
 @media (max-width: 650px) {
   .site-footer {

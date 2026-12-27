@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Dumbbell, ShieldCheck } from "lucide-react";
+import { ArrowRight, Dumbbell, MapPin, ShieldCheck } from "lucide-react";
 import { PublicHeader } from "@/components/Header";
 import InteractiveLandingHero from "@/components/InteractiveLandingHero";
 import SiteFooter from "@/components/SiteFooter";
@@ -84,7 +84,6 @@ export default function Home() {
               <span className="landing-eyebrow">LOCATION</span>
               <h2 id="location-title">Temukan Forza GYM</h2>
             </div>
-            <p>Kunjungi gym kami di area Babarsari, Yogyakarta.</p>
           </div>
           <div className="landing-location-card">
             <div className="landing-map-frame">
@@ -97,12 +96,12 @@ export default function Home() {
               />
             </div>
             <div className="landing-location-copy">
-              <span className="landing-location-pin" aria-hidden="true">⌖</span>
+              <span className="landing-location-pin" aria-hidden="true"><MapPin size={20} strokeWidth={1.8} /></span>
               <span className="landing-eyebrow">FORZA GYM · BABARSARI</span>
               <h3>Latihan lebih dekat.</h3>
               <p>Komplek Ruko Babarsari, Jl. Babarsari, Kledokan, Caturtunggal, Kec. Depok, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55281</p>
               <a href="https://www.google.com/maps/search/?api=1&query=FORZA+GYM+Babarsari" target="_blank" rel="noreferrer">
-                Buka di Google Maps <ArrowRight size={16} aria-hidden="true" />
+                Buka di Google Maps
               </a>
             </div>
           </div>

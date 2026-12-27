@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { ArrowRight, Dumbbell, LoaderCircle, LockKeyhole } from "lucide-react";
+import { ArrowRight, Dumbbell, Eye, EyeOff, LoaderCircle, LockKeyhole } from "lucide-react";
 import { Brand } from "@/components/Header";
 import { login } from "@/services/auth";
 
@@ -10,6 +9,7 @@ const apiBaseUrl = (process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:40
 export default function LoginPage() {
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [invalid, setInvalid] = useState(false);
@@ -66,9 +66,6 @@ export default function LoginPage() {
       <header className={`login-header${scrolled ? " is-scrolled" : ""}`}>
         <div className="login-header-inner">
           <Brand />
-          <Link className="login-header-back button-area" href="/latihan">
-            Kembali ke halaman member
-          </Link>
         </div>
       </header>
       <main className="login-page">
@@ -126,18 +123,29 @@ export default function LoginPage() {
                 aria-invalid={invalid && !identifier.trim()}
               />
               <label htmlFor="password">Kata sandi</label>
-              <input
-                id="password"
-                type="password"
-                value={password}
-                onChange={(e) => {
-                  setPassword(e.target.value);
-                  setInvalid(false);
-                }}
-                placeholder="Masukkan kata sandi"
-                autoComplete="current-password"
-                aria-invalid={invalid && !password}
-              />
+              <div className="login-password-field">
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    setInvalid(false);
+                  }}
+                  placeholder="Masukkan kata sandi"
+                  autoComplete="current-password"
+                  aria-invalid={invalid && !password}
+                />
+                <button
+                  className="login-password-toggle"
+                  type="button"
+                  onClick={() => setShowPassword((visible) => !visible)}
+                  aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
+                  aria-pressed={showPassword}
+                >
+                  {showPassword ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+                </button>
+              </div>
               {error && (
                 <p className="form-error" role="alert">
                   {error}

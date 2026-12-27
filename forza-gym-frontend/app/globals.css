@@ -1254,6 +1254,35 @@ button {
   font-size: 11px;
   margin-bottom: 19px;
 }
+.login-password-field {
+  position: relative;
+}
+.login-form-wrap .login-password-field input {
+  padding-right: 48px;
+}
+.login-password-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #a9a9b2;
+  cursor: pointer;
+}
+.login-password-toggle:hover,
+.login-password-toggle:focus-visible {
+  color: #ff8295;
+}
+.login-password-toggle:focus-visible {
+  outline: 2px solid #ff7588;
+  outline-offset: -4px;
+  border-radius: 8px;
+}
 .login-submit {
   width: 100%;
   margin-top: 12px;

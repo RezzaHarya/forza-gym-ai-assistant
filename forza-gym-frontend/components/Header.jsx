@@ -45,7 +45,7 @@ export function PublicHeader({ landing = false }) {
                   rel="noopener noreferrer"
                   onClick={() => setMenuOpen(false)}
                 >
-                  Join Us / Membership
+                  Join Us
                 </a>
               </div>
               <button
